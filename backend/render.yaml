@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: wanzar-be
+    name: wanzar-buzzer-be
     env: python
     plan: free            # ATTENTION : le plan gratuit s'endort ; passer en payant ou « réveiller » 30 min avant
     rootDir: backend
