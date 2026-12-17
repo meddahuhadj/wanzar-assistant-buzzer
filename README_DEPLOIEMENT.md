@@ -1,0 +1,25 @@
+# WANZAR ASSISTANT v4.1 — déploiement
+
+## Contenu
+- `index.html` (+ 2 images) : application complète, à déployer sur Vercel (site statique, HTTPS).
+- `backend/` : serveur de relais temps réel (FastAPI + WebSocket) à déployer sur Render.
+- `tests/test_ws.py` : tests automatiques du serveur.
+
+## Ce qui change par rapport à la v4.0
+1. L'animateur est authentifié : sa console génère une clé secrète (`wanzar2_host_key`, stockée dans son navigateur). Le premier animateur qui se connecte à une salle la réserve ; toute autre clé est refusée.
+2. Chaque tablette est vérifiée par le serveur avec son jeton. Les jetons ne sont jamais rediffusés aux écrans ou aux tablettes.
+3. Anti-triche du buzzer : temps de réaction plausible (minimum 100 ms), borné par le temps réellement écoulé côté serveur, un seul appui par équipe et par ouverture, identité d'équipe issue du jeton. Un appui douteux est marqué `suspect`.
+4. L'API REST `/api/*` exige l'en-tête `X-Admin-Key` (variable `ADMIN_KEY`) ; sans cette variable elle est désactivée. CORS limité à `ALLOWED_ORIGINS`.
+5. Version affichée corrigée (v4.1) ; archive nettoyée (plus de `.env.local`, de `__pycache__` ni de copies de l'application).
+
+## Déploiement
+Serveur : créer le service Render depuis `backend/render.yaml`. Vérifier `https://<service>.onrender.com/health`.
+Application : déployer ce dossier sur Vercel. Si l'adresse du serveur change, ouvrir l'application avec `?ws=wss://<service>.onrender.com`.
+
+## Tests
+`cd backend && pip install -r requirements.txt pytest httpx websockets && ADMIN_KEY=secret pytest ../tests -q`
+
+## Limites connues
+- Le temps de réaction reste mesuré par la tablette : un appareil modifié peut tricher légèrement (au-dessus de 100 ms). Les tablettes doivent rester sous contrôle des organisateurs.
+- L'état de sécurité des salles est en mémoire : après un redémarrage du serveur, l'animateur se reconnecte et republie l'état ; les tablettes réessaient automatiquement.
+- Plan Render gratuit : démarrage à froid. La console animateur n'a pas de mot de passe supplémentaire : ne pas diffuser son adresse.

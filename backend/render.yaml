@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: wanzar-be
+    env: python
+    plan: free            # ATTENTION : le plan gratuit s'endort ; passer en payant ou « réveiller » 30 min avant
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_KEY            # protège l'API REST /api/* (inutile pour la compétition elle-même)
+        generateValue: true
+      - key: ALLOWED_ORIGINS      # domaines autorisés (CORS), séparés par des virgules
+        value: https://wanzar-assistant.vercel.app,https://wanzar-assistant-v41.vercel.app
+      - key: MIN_RT_MS
+        value: "100"
