@@ -386,7 +386,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Math.random().toString(36).slice(2, 8);
 const params = new URLSearchParams(location.search);
 const VIEW = params.get('view') || 'console';
-const WS_BASE = (params.get('ws') || 'wss://wanzar-be.onrender.com').replace(/\/+$/, '');
+const WS_BASE = (params.get('ws') || 'wss://wanzar-buzzer-be.onrender.com').replace(/\/+$/, '');
 const hostKey = (() => { try { let k = localStorage.getItem('wanzar2_host_key'); if (!k || k.length < 24) { k = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('wanzar2_host_key', k); } return k; } catch { return 'k' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); } })();
 const wsUrl = (room, role, team='', token='') => { const q = []; if (team) q.push('team_id=' + encodeURIComponent(team), 'token=' + encodeURIComponent(token)); if (role === 'host') q.push('hk=' + encodeURIComponent(hostKey)); return `${WS_BASE}/ws/${encodeURIComponent(room)}/${role}${q.length ? '?' + q.join('&') : ''}`; };
 
