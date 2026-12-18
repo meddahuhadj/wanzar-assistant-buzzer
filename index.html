@@ -215,6 +215,124 @@ video.hid{display:none}
 .wz3d-console-hero .wz3d-object{transform:scale(.62) rotateX(-13deg) rotateY(-28deg)}
 @keyframes wzOrbit{0%{transform:rotateX(-13deg) rotateY(-28deg)}50%{transform:rotateX(12deg) rotateY(152deg)}100%{transform:rotateX(-13deg) rotateY(332deg)}}
 @media(max-width:850px){.pub-layout{flex-direction:column}}
+
+/* ===== Realistic animated 3D question scenes (CSS3D, no WebGL dependency) ===== */
+.qtype-anim{margin:10px 0;border:1px solid rgba(120,180,255,.25);border-radius:14px;background:linear-gradient(180deg,rgba(10,24,48,.72),rgba(8,16,32,.82));padding:10px;overflow:hidden}
+.qtype-anim-3d{min-height:170px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.qtype-anim-meta{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.82rem;color:var(--mu);margin-top:6px}
+.qtype-ic{font-size:1.1rem}
+.scene3d{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scene3d-cap{font-size:.78rem;color:#bcd7ff;letter-spacing:.04em;text-align:center}
+.globe-wrap{width:180px;height:180px;position:relative;transform-style:preserve-3d;animation:floatY 4s ease-in-out infinite}
+.globe-sphere{position:absolute;inset:0;border-radius:50%;background:
+  radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), rgba(255,255,255,0) 25%),
+  radial-gradient(circle at 70% 75%, rgba(0,0,0,.35), rgba(0,0,0,0) 35%),
+  linear-gradient(135deg,var(--c1),#0a2a52 45%, var(--c2));box-shadow:inset -18px -20px 40px rgba(0,0,0,.45), inset 10px 10px 25px rgba(255,255,255,.12), 0 18px 35px rgba(0,0,0,.45);overflow:hidden;transform-style:preserve-3d;animation:globeSpin 12s linear infinite}
+.globe-grid{position:absolute;inset:-10%;border-radius:50%;background:
+  repeating-linear-gradient(transparent,transparent 16px,rgba(255,255,255,.13) 17px,transparent 18px),
+  repeating-linear-gradient(90deg,transparent,transparent 18px,rgba(255,255,255,.13) 19px,transparent 20px);opacity:.55}
+.globe-grid.g2{transform:rotate(35deg);opacity:.25}
+.globe-land{position:absolute;background:linear-gradient(180deg,#7ee6a0,#2a9b63);border-radius:50%;filter:blur(.2px);opacity:.85}
+.globe-land.l1{width:38%;height:28%;left:22%;top:30%;border-radius:60% 40% 55% 45%}
+.globe-land.l2{width:20%;height:18%;left:58%;top:48%;border-radius:55% 45% 50% 50%}
+.globe-land.l3{width:14%;height:30%;left:48%;top:20%;border-radius:45% 55% 40% 60%}
+.globe-marker{position:absolute;transform:translate(-50%,-100%);z-index:3}
+.globe-marker i{display:block;width:12px;height:12px;background:#ff5a7a;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 0 4px rgba(255,90,122,.18),0 0 18px rgba(255,90,122,.8)}
+.globe-marker span{display:block;margin-top:6px;font-size:.65rem;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:10px;color:#fff;transform:translateX(-20%)}
+.globe-ring{position:absolute;inset:-14%;border-radius:50%;border:2px solid rgba(120,200,255,.25);transform:rotateX(72deg) rotateY(12deg);box-shadow:0 0 18px rgba(120,200,255,.15)}
+@keyframes globeSpin{from{filter:saturate(1) hue-rotate(0deg)}50%{filter:saturate(1.15) hue-rotate(-8deg)}to{filter:saturate(1) hue-rotate(0deg)}}
+@keyframes floatY{0%,100%{transform:translateY(0) rotateX(10deg)}50%{transform:translateY(-8px) rotateX(14deg)}}
+
+.cube-wrap{width:140px;height:140px;perspective:900px}
+.cube{width:110px;height:110px;position:relative;margin:15px auto;transform-style:preserve-3d;animation:cubeSpin 7s linear infinite}
+.cube.slow{animation-duration:10s}
+.cube .face{position:absolute;width:110px;height:110px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02)),linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 0 30px rgba(255,255,255,.1),0 0 18px rgba(47,125,246,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);backdrop-filter:blur(2px)}
+.cube .f1{transform:rotateY(0deg) translateZ(55px)}
+.cube .f2{transform:rotateY(90deg) translateZ(55px)}
+.cube .f3{transform:rotateY(180deg) translateZ(55px)}
+.cube .f4{transform:rotateY(-90deg) translateZ(55px)}
+.cube .f5{transform:rotateX(90deg) translateZ(55px)}
+.cube .f6{transform:rotateX(-90deg) translateZ(55px);background:linear-gradient(135deg,#1d9f75,#2f7df6)}
+@keyframes cubeSpin{0%{transform:rotateX(-18deg) rotateY(0deg)}100%{transform:rotateX(-18deg) rotateY(360deg)}}
+
+.pz-grid{display:grid;grid-template-columns:repeat(3,64px);gap:8px;perspective:800px}
+.pz-tile{height:64px;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;transform-style:preserve-3d;animation:tileFlip 2.4s ease-in-out infinite}
+.pz-tile span{filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+@keyframes tileFlip{0%,70%,100%{transform:rotateY(0deg) translateZ(0)}35%{transform:rotateY(180deg) translateZ(10px)}}
+
+.chrono3d{padding:18px 10px}
+.chrono-line{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:min(520px,95%);position:relative;padding:20px 10px 0}
+.chrono-line:before{content:"";position:absolute;left:5%;right:5%;top:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,#2f7df6,#35e4a2,#fbbf24);box-shadow:0 0 14px rgba(47,125,246,.45)}
+.chrono-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;animation:nodePop 1.8s ease-in-out infinite}
+.chrono-node b{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1),#163a66);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:900;box-shadow:0 8px 16px rgba(0,0,0,.35);z-index:1}
+.chrono-node i{width:8px;height:18px;border-radius:4px;background:rgba(255,255,255,.35)}
+@keyframes nodePop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.qcm-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;perspective:900px}
+.qcm-card{width:86px;height:110px}
+.qcm-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:qcmFlip 3s ease-in-out infinite}
+.qcm-card.good .qcm-inner{animation:none;transform:rotateY(180deg)}
+.qcm-front,.qcm-back{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 14px 24px rgba(0,0,0,.35)}
+.qcm-front{background:linear-gradient(160deg,var(--c1),#132948)}
+.qcm-back{transform:rotateY(180deg);background:linear-gradient(160deg,#1ea97a,var(--c2))}
+@keyframes qcmFlip{0%,65%,100%{transform:rotateY(0)}35%{transform:rotateY(180deg)}}
+
+.word-tiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;perspective:800px}
+.word-tile{width:46px;height:58px;position:relative;transform-style:preserve-3d;animation:wordReveal 2.8s ease-in-out infinite}
+.word-tile span{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;backface-visibility:hidden;border:1px solid rgba(255,255,255,.25)}
+.word-tile .front{background:linear-gradient(160deg,#27466f,#15263f);color:#9ec5ff}
+.word-tile .back{background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;transform:rotateY(180deg)}
+@keyframes wordReveal{0%,60%,100%{transform:rotateY(0)}25%,45%{transform:rotateY(180deg)}}
+
+.audio-bars{display:flex;align-items:flex-end;gap:5px;height:120px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(20,40,80,.4),rgba(0,0,0,.15))}
+.audio-bars i{width:10px;height:var(--h);min-height:12px;border-radius:6px;background:linear-gradient(180deg,#fff,var(--c1));box-shadow:0 0 12px rgba(87,216,255,.35);animation:barDance .8s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes barDance{from{transform:scaleY(.25);opacity:.55}to{transform:scaleY(1);opacity:1}}
+
+.vf-doors{display:flex;gap:26px;justify-content:center;perspective:900px}
+.vf-door{width:120px;height:160px}
+.vf-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s;animation:doorSwing 3.2s ease-in-out infinite}
+.vf-door.false .vf-inner{animation-delay:.4s}
+.vf-front,.vf-back{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 26px rgba(0,0,0,.35)}
+.vf-door.true .vf-front{background:linear-gradient(160deg,#1b8f67,#0f5b43)}
+.vf-door.false .vf-front{background:linear-gradient(160deg,#c94a5d,#7a2333)}
+.vf-back{transform:rotateY(180deg);background:linear-gradient(160deg,#2f7df6,#163f7a);font-size:2.2rem}
+@keyframes doorSwing{0%,70%,100%{transform:rotateY(0)}35%{transform:rotateY(-28deg)}}
+
+.assoc-cols{display:flex;align-items:center;gap:10px;width:min(420px,95%)}
+.assoc-col{display:flex;flex-direction:column;gap:14px;z-index:1}
+.assoc-node{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--c1),#142a46);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 10px 18px rgba(0,0,0,.3);animation:nodePop 1.8s ease-in-out infinite}
+.assoc-lines{flex:1;height:160px}
+.assoc-lines path{fill:none;stroke:#57d8ff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 6;animation:dashFlow 1.6s linear infinite;filter:drop-shadow(0 0 6px rgba(87,216,255,.65))}
+@keyframes dashFlow{to{stroke-dashoffset:-28}}
+
+.ring-wrap{width:170px;height:170px;perspective:800px}
+.ring{width:170px;height:170px;border-radius:50%;background:conic-gradient(from 0deg,var(--c2),var(--c1),#ffd36f,var(--c2));padding:12px;box-shadow:0 0 0 6px rgba(255,90,122,.08),0 18px 34px rgba(0,0,0,.4);animation:ringSpin 2.8s linear infinite;position:relative}
+.ring:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,211,111,.35);animation:ringPulse 1.2s ease-in-out infinite}
+.ring-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#1f3f6a,#091525);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.ring-num{font-size:3.8rem;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(255,90,122,.8);animation:numBeat 1s ease-in-out infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.06);opacity:1}}
+@keyframes numBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.pub-qtype-3d{width:min(760px,92vw);margin:10px auto}
+.pub-qtype-3d .scene3d{min-height:240px}
+.pub-qtype-3d .globe-wrap{width:240px;height:240px}
+.pub-qtype-3d .cube-wrap{width:180px;height:180px}
+.pub-qtype-3d .cube,.pub-qtype-3d .cube .face{width:140px;height:140px}
+.pub-qtype-3d .cube .f1{transform:rotateY(0deg) translateZ(70px)}
+.pub-qtype-3d .cube .f2{transform:rotateY(90deg) translateZ(70px)}
+.pub-qtype-3d .cube .f3{transform:rotateY(180deg) translateZ(70px)}
+.pub-qtype-3d .cube .f4{transform:rotateY(-90deg) translateZ(70px)}
+.pub-qtype-3d .cube .f5{transform:rotateX(90deg) translateZ(70px)}
+.pub-qtype-3d .cube .f6{transform:rotateX(-90deg) translateZ(70px)}
+.pub-qtype-3d .pz-grid{grid-template-columns:repeat(3,92px)}
+.pub-qtype-3d .pz-tile{height:92px;font-size:1.2rem}
+.pub-qtype-pill{display:inline-block;margin:6px auto 0;padding:6px 14px;border-radius:999px;background:rgba(47,125,246,.2);border:1px solid rgba(87,216,255,.35);color:#d8eeff;font-size:.85rem}
+
+@media (prefers-reduced-motion: reduce){
+  .globe-sphere,.globe-wrap,.cube,.pz-tile,.chrono-node,.qcm-inner,.word-tile,.audio-bars i,.vf-inner,.assoc-node,.assoc-lines path,.ring,.ring:before,.ring-num{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -461,25 +579,25 @@ ar: {
     connected: (n, t) => `${n}/${t} متصلة الآن (من ${t} مشاركة)`, restoreAuto: '↺ آخر نسخة تلقائية', autoRestored: 'تمت استعادة النسخة التلقائية', noAuto: 'لا توجد نسخة تلقائية',
   shortcuts: 'اختصارات: N السؤال التالي · G اقرأ+جرس+مؤقت · B جرس · R تصفير · T مؤقت · P الإجابة · 1-7 نقاط · Shift+1-7 خطأ',
   qtype_carte_3d: 'خرائط 3D : طائرة كاميرا تطير نحو موقع ؛ تحديد الولاية / المدينة / المعالم التاريخية',
-  qtype_help_carote3d: '_site ciblé : les équipes doivent identifier la wilaya, la ville ou le site historique montré.',
+  qtype_help_carte_3d: '_site ciblé : les équipes doivent identifier la wilaya, la ville ou le site historique montré.',
   qtype_objet_3d: 'Objets 3D : Objet/monument tournant avec révélation progressive (flou → net, rotation, zoom).',
-  qtype_help_objet3d: '_indices = angles de caméra progressive.',
+  qtype_help_objet_3d: '_indices = angles de caméra progressive.',
   qtype_puzzle_image: 'Puzzle image : Image découpée en tuiles qui se retournent une par une.',
-  qtype_help_puzzle: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
+  qtype_help_puzzle_image: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
   qtype_chronologie: 'Chronologie : Frise temporelle interactive à glisser-déposer.',
   qtype_help_chronologie: 'Glisser les événements dans le bon ordre ; effet de validation animé.',
   qtype_qcm_3d: 'QCM 3D : 4 choix en cubes/cartes 3D qui se retournent ; révélation avec particules.',
-  qtype_help_qcm3d: 'Option « 50/50 » : deux choix explosent.',
-  qtype_motcache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
-  qtype_help_motcache: 'Support RTL correct (lettres arabes liées).',
+  qtype_help_qcm_3d: 'Option « 50/50 » : deux choix explosent.',
+  qtype_mot_cache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
+  qtype_help_mot_cache: 'Support RTL correct (lettres arabes liées).',
   qtype_audio_devine: 'Audio devine : Extrait sonore (hymne, poème, cri d\'animal) avec visualiseur de spectre.',
-  qtype_help_audio: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
-  qtype_vfduel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
-  qtype_help_vfduel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
+  qtype_help_audio_devine: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
+  qtype_vrai_faux_duel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
+  qtype_help_vrai_faux_duel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
   qtype_association: 'Association : Relier deux colonnes (personnage ↔ événement, wilaya ↔ monument) avec lignes animées.',
-  qtype_help_assoc: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
+  qtype_help_association: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
   qtype_compte_a_rebours_dramatique: 'Compte à rebours dramatique : Anneau 3D, accélération sonore et pulsation dans les 3 dernières secondes.',
-  qtype_help_cr: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
+  qtype_help_compte_a_rebours_dramatique: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
 },
 fr: {
   sub: 'Console animateur — compétition des bibliothèques de Saïda (6 sites)',
@@ -526,25 +644,25 @@ fr: {
   connected: (n, t) => `${n}/${t} connectées maintenant (sur ${t} inscrites)`, restoreAuto: '⏪ Dernière sauvegarde auto', autoRestored: 'Sauvegarde automatique restaurée', noAuto: 'Aucune sauvegarde automatique',
   shortcuts: 'Raccourcis : N suivante · G lire+buzzer+chrono · B buzzer · R reset · T chrono · P réponse · 1-7 points · Maj+1-7 faux',
   qtype_carte_3d: 'Carte 3D : Vol de caméra vers un lieu ; les équipes doivent identifier la wilaya, la ville ou le site historique.',
-  qtype_help_carote3d: 'Lieu ciblé : les équipes doivent identifier la wilaya, la ville ou le site montré.',
+  qtype_help_carte_3d: 'Lieu ciblé : les équipes doivent identifier la wilaya, la ville ou le site montré.',
   qtype_objet_3d: 'Objet 3D : Objet/monument tournant avec révélation progressive (flou → net, rotation, zoom).',
-  qtype_help_objet3d: 'Angles de caméra progressifs comme indices.',
+  qtype_help_objet_3d: 'Angles de caméra progressifs comme indices.',
   qtype_puzzle_image: 'Puzzle image : Image découpée en tuiles qui se retournent une par une.',
-  qtype_help_puzzle: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
+  qtype_help_puzzle_image: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
   qtype_chronologie: 'Chronologie : Frise temporelle interactive à glisser-déposer.',
   qtype_help_chronologie: 'Glisser les événements dans le bon ordre ; effet de validation animé.',
   qtype_qcm_3d: 'QCM 3D : 4 choix en cubes/cartes 3D qui se retournent ; révélation avec particules.',
-  qtype_help_qcm3d: 'Option « 50/50 » : deux choix explosent.',
-  qtype_motcache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
-  qtype_help_motcache: 'Support RTL correct (lettres arabes liées).',
+  qtype_help_qcm_3d: 'Option « 50/50 » : deux choix explosent.',
+  qtype_mot_cache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
+  qtype_help_mot_cache: 'Support RTL correct (lettres arabes liées).',
   qtype_audio_devine: 'Audio devine : Extrait sonore (hymne, poème, cri d\'animal) avec visualiseur de spectre animé.',
-  qtype_help_audio: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
-  qtype_vfduel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
-  qtype_help_vfduel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
+  qtype_help_audio_devine: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
+  qtype_vrai_faux_duel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
+  qtype_help_vrai_faux_duel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
   qtype_association: 'Association : Relier deux colonnes (personnage ↔ événement, wilaya ↔ monument) avec lignes animées.',
-  qtype_help_assoc: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
+  qtype_help_association: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
   qtype_compte_a_rebours_dramatique: 'Compte à rebours dramatique : Anneau 3D, accélération sonore et pulsation dans les 3 dernières secondes.',
-  qtype_help_cr: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
+  qtype_help_compte_a_rebours_dramatique: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
 }
 };
 const trL = (lang, k, ...a) => { const v = (DICT[lang] || DICT.ar)[k] ?? DICT.ar[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
@@ -2218,6 +2336,57 @@ function podiumHtml(sorted, L) {
   const order = top.length >= 3 ? [1, 0, 2] : top.map((_, i) => i);
   return `<div class="pub-champ">${L('champion')}</div><div class="podium">${order.map(i => `<div class="pod p${i + 1}"><div class="pn">${esc(top[i].name)}</div><div class="pm">${medals[i]}</div><div class="pb">${top[i].points}</div></div>`).join('')}</div>`;
 }
+
+  /* ===== 3D/animated question renderer (realistic CSS3D + Canvas, WebGL-free fallback) ===== */
+  function _seed(s){ let h=0; s=String(s||'x'); for(let i=0;i<s.length;i++) h=((h<<5)-h)+s.charCodeAt(i)|0; return Math.abs(h); }
+  function qTypeScene(type, q, reveal){
+    const sd=_seed((q&&q.answer||'')+'|'+(q&&q.question||'')+'|'+type);
+    const pal = ['#2f7df6','#35e4a2','#fbbf24','#ff6b81','#9b7bff','#57d8ff'];
+    const c1=pal[sd%pal.length], c2=pal[(sd+2)%pal.length], c3=pal[(sd+4)%pal.length];
+    const safe = s=>esc(String(s||''));
+    const lab = safe((q&&q.answer)||'');
+    const img = (q&&q.image)?`<img src="${esc(q.image)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:screen">`:'';
+    if(type==='carte_3d'){
+      const lat=28+(sd%10), lon=2+(sd%8);
+      return `<div class="scene3d globe"><div class="globe-wrap"><div class="globe-sphere" style="--c1:${c1};--c2:${c2}"><div class="globe-grid"></div><div class="globe-grid g2"></div><div class="globe-land l1"></div><div class="globe-land l2"></div><div class="globe-land l3"></div><div class="globe-marker" style="left:${lon*6}%;top:${lat*2.2}%"><i></i><span>${reveal?lab:'?'}</span></div>${img}</div><div class="globe-ring"></div></div><div class="scene3d-cap">DZ • ${lat}°N ${lon}°E</div></div>`;
+    }
+    if(type==='objet_3d'){
+      return `<div class="scene3d cube3d"><div class="cube-wrap"><div class="cube" style="--c1:${c1};--c2:${c2}"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6">${reveal?lab:'?'}</div>${img}</div></div><div class="scene3d-cap">${reveal?lab:((document.documentElement.lang||'fr')==='ar'?'خمن المجسم':'Devinez l’objet')}</div></div>`;
+    }
+    if(type==='puzzle_image'){
+      let tiles=''; for(let i=0;i<9;i++){ const d=(i*0.12).toFixed(2); tiles+=`<div class="pz-tile" style="animation-delay:${d}s;--c1:${c1};--c2:${c2}"><span>${reveal?(i+1):'?'}</span></div>`; }
+      return `<div class="scene3d puzzle3d"><div class="pz-grid">${tiles}</div><div class="scene3d-cap">${reveal?lab:((document.documentElement.lang||'fr')==='ar'?'اكشف الصورة':'Révélez l’image')}</div></div>`;
+    }
+    if(type==='chronologie'){
+      const steps=((document.documentElement.lang||'fr')==='ar'?['١','٢','٣','٤']:['1','2','3','4']);
+      return `<div class="scene3d chrono3d"><div class="chrono-line">${steps.map((n,i)=>`<div class="chrono-node" style="animation-delay:${i*0.18}s;--c1:${i%2?c2:c1}"><b>${n}</b><i></i></div>`).join('')}</div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'رتّب الأحداث':'Ordonnez les événements'}</div></div>`;
+    }
+    if(type==='qcm_3d'){
+      const opts=['A','B','C','D'];
+      return `<div class="scene3d qcm3d"><div class="qcm-cards">${opts.map((o,i)=>`<div class="qcm-card ${reveal&&i===0?'good':''}" style="animation-delay:${i*0.12}s;--c1:${i===1?c2:c1};--c2:${c3}"><div class="qcm-inner"><div class="qcm-front">${o}</div><div class="qcm-back">${reveal&&i===0?'✓':o}</div></div></div>`).join('')}</div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'اختر الجواب الصحيح':'Choisissez la bonne réponse'}</div></div>`;
+    }
+    if(type==='mot_cache'){
+      const word = String((q&&q.answer)||'WANZAR').replace(/\s+/g,'').slice(0,10);
+      const chars=[...word];
+      return `<div class="scene3d word3d"><div class="word-tiles">${chars.map((ch,i)=>`<div class="word-tile" style="animation-delay:${i*0.12}s;--c1:${c1};--c2:${c2}"><span class="front">?</span><span class="back">${safe(reveal?ch:'?')}</span></div>`).join('')}</div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'اكشف الحروف':'Révélez les lettres'}</div></div>`;
+    }
+    if(type==='audio_devine'){
+      let bars=''; for(let i=0;i<18;i++){ bars+=`<i style="animation-delay:${(i*0.06).toFixed(2)}s;--h:${20+((sd+i*13)%70)}%;--c1:${i%2?c1:c2}"></i>`; }
+      return `<div class="scene3d audio3d"><div class="audio-bars">${bars}</div><div class="scene3d-cap">🔊 ${(document.documentElement.lang||'fr')==='ar'?'استمع وخمّن':'Écoutez et devinez'}</div></div>`;
+    }
+    if(type==='vrai_faux_duel'){
+      const t=(document.documentElement.lang||'fr')==='ar';
+      return `<div class="scene3d vf3d"><div class="vf-doors"><div class="vf-door true"><div class="vf-inner"><div class="vf-front">${t?'صح':'VRAI'}</div><div class="vf-back">✓</div></div></div><div class="vf-door false"><div class="vf-inner"><div class="vf-front">${t?'خطأ':'FAUX'}</div><div class="vf-back">✕</div></div></div></div><div class="scene3d-cap">${t?'اختاروا من اللوحة':'Choisissez sur la tablette'}</div></div>`;
+    }
+    if(type==='association'){
+      const Ls=['A','B','C']; const Rs=['1','2','3'];
+      return `<div class="scene3d assoc3d"><div class="assoc-cols"><div class="assoc-col">${Ls.map((x,i)=>`<div class="assoc-node" style="--c1:${c1};animation-delay:${i*0.1}s">${x}</div>`).join('')}</div><svg class="assoc-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5 18 C 50 18, 50 78, 95 78"/><path d="M5 50 C 50 50, 50 50, 95 50"/><path d="M5 82 C 50 82, 50 22, 95 22"/></svg><div class="assoc-col">${Rs.map((x,i)=>`<div class="assoc-node" style="--c1:${c2};animation-delay:${i*0.1}s">${x}</div>`).join('')}</div></div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'اربِط العناصر':'Reliez les éléments'}</div></div>`;
+    }
+    if(type==='compte_a_rebours_dramatique' || type==='compte_a_rebours'){
+      return `<div class="scene3d ring3d"><div class="ring-wrap"><div class="ring" style="--c1:${c1};--c2:#ff5a7a"><div class="ring-inner"><span class="ring-num">3</span></div></div></div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'العدّ التنازلي':'Compte à rebours'}</div></div>`;
+    }
+    return `<div class="scene3d generic3d"><div class="cube-wrap"><div class="cube slow" style="--c1:${c1};--c2:${c2}"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6">?</div></div></div></div>`;
+  }
 function renderPublic(ps, el) {
   const L = k => trL(ps.lang, k);
   if (ps.bgData) logoCache = ps.bgData;
@@ -2243,12 +2412,17 @@ function renderPublic(ps, el) {
   if (qText) h += `<div class="pub-q">${esc(qText)}</div>`;
   if (!ps.hidden && ps.qImg) h += `<img class="pub-qimg" src="${esc(ps.qImg)}" alt="Illustration">`;
   if (qText && !ps.hidden) {
-    h += `<div class="pub-3d">
-      <div class="wz3d-object ${first ? 'buzzed explore' : 'spin'}" id="wz3dObject">
-        <div class="wz3d-back"></div><div class="wz3d-pages"></div>
-        <div class="wz3d-cover"><span>${first ? '⚡' : '📚'}</span><strong>${first ? esc(first.name) : 'WANZAR<br>SAÏDA'}</strong></div>
-      </div>
-    </div>`;
+    const qt = ps.qType || 'text';
+    if (qt && qt !== 'text') {
+      h += `<div class="pub-qtype-3d">${qTypeScene(qt, {answer: ps.ans||'', question: ps.qText||'', image: ps.qImg||''}, !!ps.ans)}</div>`;
+    } else {
+      h += `<div class="pub-3d">
+        <div class="wz3d-object ${first ? 'buzzed explore' : 'spin'}" id="wz3dObject">
+          <div class="wz3d-back"></div><div class="wz3d-pages"></div>
+          <div class="wz3d-cover"><span>${first ? '⚡' : '📚'}</span><strong>${first ? esc(first.name) : 'WANZAR<br>SAÏDA'}</strong></div>
+        </div>
+      </div>`;
+    }
   }
   if (ps.clues.length) h += `<ul class="pub-clues">${ps.clues.map((c, i) => `<li><b>${i + 1}.</b> ${esc(c)}</li>`).join('')}</ul>`;
   if (ps.ans) h += `<div class="pub-ans">✅ ${esc(ps.ans)}</div>`;
@@ -2908,16 +3082,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           h += `<div class="qtype-badge" style="margin-top:6px;font-size:.7rem;color:var(--mu);opacity:.8">${tr('qtype_' + q.type)}</div>`;
         }
         switch (q.type) {
-          case 'carte_3d': h += `<div class="qtype-carte3d" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🗺️</span> ${tr('qtype_help_carote3d')}</div>`; break;
-          case 'objet_3d': h += `<div class="qtype-objet3d" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔵</span> ${tr('qtype_help_objet3d')}</div>`; break;
-          case 'puzzle_image': h += `<div class="qtype-puzzle" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🧩</span> ${tr('qtype_help_puzzle')}</div>`; break;
-          case 'chronologie': h += `<div class="qtype-chrono" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">⏳</span> ${tr('qtype_help_chronologie')}</div>`; break;
-          case 'qcm_3d': h += `<div class="qtype-qcm3d" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">❓</span> ${tr('qtype_help_qcm3d')}</div>`; break;
-          case 'mot_cache': h += `<div class="qtype-motcache" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔤</span> ${tr('qtype_help_motcache')}</div>`; break;
-          case 'audio_devine': h += `<div class="qtype-audio" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔊</span> ${tr('qtype_help_audio')}</div>`; break;
-          case 'vrai_faux_duel': h += `<div class="qtype-vfduel" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">⚖️</span> ${tr('qtype_help_vfduel')}</div>`; break;
-          case 'association': h += `<div class="qtype-assoc" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔗</span> ${tr('qtype_help_assoc')}</div>`; break;
-          case 'compte_a_rebours_dramatique': case 'compte_a_rebours': h += `<div class="qtype-cr" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">⏲️</span> ${tr('qtype_help_cr')}</div>`; break;
+          default: {
+            const icons={carte_3d:'🗺️',objet_3d:'📦',puzzle_image:'🧩',chronologie:'📅',qcm_3d:'🎲',mot_cache:'🔤',audio_devine:'🔊',vrai_faux_duel:'🚪',association:'🔗',compte_a_rebours_dramatique:'⏳',compte_a_rebours:'⏳'};
+            const ic=icons[q.type]||'✨';
+            const helpKey='qtype_help_'+q.type;
+            h += `<div class="qtype-anim qtype-${esc(q.type)}"><div class="qtype-anim-3d">${qTypeScene(q.type, q, false)}</div><div class="qtype-anim-meta"><span class="qtype-ic">${ic}</span><span>${tr(helpKey) || tr('qtype_'+q.type) || ''}</span></div></div>`;
+          } break;
         }
         if (r.key === 'clues') {
           h += `<ol style="margin:8px 1.4em">${q.clues.map((c, i) => `<li style="opacity:${i < S.clueShown ? 1 : .35}">${esc(c)}</li>`).join('')}</ol>`;
@@ -2982,6 +3152,8 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const clues = Array.isArray(o.clues) ? o.clues : [o.clue1, o.clue2, o.clue3];
     const type = String(o.type || '').trim().toLowerCase() || 'text';
     const verifie = o.verifie || false;
+    const extra = {};
+    ['lat','lon','zoom','label','choices','pairs','items','audio','duration','prompt'].forEach(k=>{ if(o[k]!==undefined && o[k]!=='' && o[k]!==null) extra[k]=o[k]; });
     return {
       round,
       category: CAT_ALIAS[String(o.category || '').trim().toLowerCase()] || 'all',
@@ -2993,7 +3165,8 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       image: String(o.image || o.img || '').trim(),
       group: String(o.group || '').trim(),
       type,
-      verifie
+      verifie,
+      ...extra
     };
   }
   function importBank(text) {
