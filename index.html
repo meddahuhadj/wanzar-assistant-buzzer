@@ -437,7 +437,7 @@ ar: {
   bankInfo: (n, u) => `${n} سؤال في البنك — ${u} مستعمل.`,
   importedReport: (ok, bad) => bad ? `تم استيراد ${ok} سؤالاً (تم تجاهل ${bad}).` : `تم استيراد ${ok} سؤالاً بنجاح.`,
   display: '🖥️ الشاشة العامة', openDisplay: '🖥️ فتح الشاشة العامة', displayHint: 'شارك هذا التبويب في Jitsi ليرى الجميع السؤال والمؤقت والنقاط.',
-  buzzers: '🔔 أجهزة الفرق (الجرس)', copy: 'نسخ', copied: 'تم النسخ', fileWarn: '⚠️ الملف مفتوح محلياً (file://) — ارفعه على استضافة HTTPS لربط اللوحات الست.',
+  buzzers: '🔔 لوحات الفرق (الجرس) / حالة الاتصال', copy: 'نسخ', copied: 'تم النسخ', fileWarn: '⚠️ الملف مفتوح محلياً (file://) — ارفعه على استضافة HTTPS لربط اللوحات الست.',
   peerOn: 'الاتصال بالفرق جاهز (P2P)', peerOff: 'الاتصال بالفرق غير متاح',
   r_intro: 'الافتتاح', r_warmup: 'الإحماء', r_clues: 'ثلاثة أدلة', r_camera: 'التحدي البصري', r_tiebreaker: 'سؤال الحسم', r_outro: 'الختام',
   rule_warmup: '10 نقاط لكل إجابة صحيحة', rule_clues: '30 / 20 / 10 حسب عدد الأدلة', rule_camera: '15 نقطة', rule_tiebreaker: '25 نقطة', rule_none: 'بدون نقاط',
@@ -482,7 +482,7 @@ fr: {
   bankInfo: (n, u) => `${n} questions — ${u} utilisées.`,
   importedReport: (ok, bad) => bad ? `${ok} questions importées (${bad} ignorées).` : `${ok} questions importées avec succès.`,
   display: '🖥️ Écran public', openDisplay: '🖥️ Ouvrir l’écran public', displayHint: 'Partagez cet onglet dans Jitsi : question, vidéo, chrono et scores pour tous.',
-  buzzers: '🔔 Tablettes des équipes (buzzer)', copy: 'Copier', copied: 'Copié', fileWarn: '⚠️ Fichier local (file://) — hébergez-le en HTTPS pour connecter les 6 tablettes.',
+  buzzers: '🔔 Tablettes des équipes (connexion)', copy: 'Copier', copied: 'Copié', fileWarn: '⚠️ Fichier local (file://) — hébergez-le en HTTPS pour connecter les 6 tablettes.',
   peerOn: 'Liaison équipes prête (P2P)', peerOff: 'Liaison équipes indisponible',
   r_intro: 'Ouverture', r_warmup: 'Échauffement', r_clues: '3 indices', r_camera: 'Défi caméra', r_tiebreaker: 'Question de départage', r_outro: 'Clôture',
   rule_warmup: '10 points par bonne réponse', rule_clues: '30 / 20 / 10 selon l’indice', rule_camera: '15 points', rule_tiebreaker: '25 points', rule_none: 'Sans points',
@@ -503,7 +503,7 @@ fr: {
   teamScoreLbl: 'Score équipe', buzzStatusLbl: 'État buzzer', statusOpen: '🟢 OUVERT', statusLocked: '🔴 VERROUILLÉ',
   goBtn: '⚡ Lire + buzzer + chrono', answerNow: '🎤 À VOUS ! Activez votre micro dans Jitsi et répondez',
   testBuzz: '🧪 Test du buzzer', testOn: 'Mode test : demandez à chaque équipe d’appuyer (sans points).', testAgain: '↺ Nouveau test', testEnd: '■ Terminer le test',
-  connected: (n, t) => `${n}/${t} connectées`, restoreAuto: '⏪ Dernière sauvegarde auto', autoRestored: 'Sauvegarde automatique restaurée', noAuto: 'Aucune sauvegarde automatique',
+  connected: (n, t) => `${n}/${t} connectées maintenant (sur ${t} inscrites)`, restoreAuto: '⏪ Dernière sauvegarde auto', autoRestored: 'Sauvegarde automatique restaurée', noAuto: 'Aucune sauvegarde automatique',
   shortcuts: 'Raccourcis : N suivante · G lire+buzzer+chrono · B buzzer · R reset · T chrono · P réponse · 1-7 points · Maj+1-7 faux'
 }
 };
@@ -1873,28 +1873,29 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   }
   const PROMPTS = {
     ar: {
-      intro: n => `قدّم كلمة ترحيب حماسية ومختصرة بالمكتبات المشاركة (${n}) وعرّف بقواعد المسابقة في جملتين.`,
-      warmup: () => 'أعلن انطلاق جولة الإحماء (10 نقاط لكل إجابة صحيحة) بجملتين فقط، ولا تطرح أي سؤال.',
-      clues: () => 'أعلن انطلاق لعبة الثلاثة أدلة (30 نقطة للدليل الأول و20 للثاني و10 للثالث) بجملتين فقط.',
-      camera: () => 'أعلن انطلاق التحدي البصري (15 نقطة لأسرع إجابة صحيحة) واطلب من الفرق التركيز على الشاشة.',
-      tiebreaker: () => 'أعلن سؤال الحسم (25 نقطة) ونبّه أن الإجابة تكون بعد إذن المنشط.',
-      outro: (n, rk) => `اختتم المسابقة بكلمة تقدير قصيرة للمكتبات المشاركة (${n}) وأعلن الترتيب النهائي: ${rk}.`,
-      readQ: q => `اقرأ السؤال التالي حرفياً وبوضوح دون ذكر الإجابة: «${q}»`,
-      readClue: (i, c, v) => `اقرأ الدليل رقم ${i} حرفياً (قيمته ${v} نقطة): «${c}»`,
-      check: (a, y) => `الإجابة الرسمية: «${a}». أجاب الفريق: «${y}». قل بإيجاز هل تُقبل.`
+      intro: (n, rk, ctx) => `رحّب بالمكتبات المشاركة في مسابقة سعيدة الثقافية. ${ctx} اذكر القواعد باختصار في جملتين.`,
+      warmup: (n, rk, ctx) => `أعلن بداية جولة الإحماء (10 نقاط لكل إجابة صحيحة). ${ctx} ذكّر أن الإجابة تكون بعد فتح الجرس.`,
+      clues: (n, rk, ctx) => `أعلن جولة ثلاثة أدلة (30 ثم 20 ثم 10 نقاط). ${ctx} اطلب التركيز.`,
+      camera: (n, rk, ctx) => `أعلن جولة التحدي البصري (15 نقطة). ${ctx} اطلب من الفرق مشاهدة الشاشة.`,
+      tiebreaker: (n, rk, ctx) => `أعلن سؤال الحسم (25 نقطة). ${ctx}`,
+      outro: (n, rk, ctx) => `اختتم المسابقة بكلمة شكر للمكتبات المشاركة. ${ctx} وأعلن الترتيب النهائي: ${rk}.`,
+      readQ: q => `اقرأ السؤال التالي حرفيًا دون إعطاء الإجابة: «${q}»`,
+      readClue: (i, c, v) => `اقرأ الدليل رقم ${i} حرفيًا (قيمته ${v} نقطة): «${c}»`,
+      check: (a, y) => `الإجابة الصحيحة: «${a}». إجابة الفريق: «${y}». قل باختصار هل هي مقبولة أم لا.`
     },
     fr: {
-      intro: n => `Souhaite la bienvenue aux bibliothèques participantes (${n}) avec enthousiasme et rappelle les règles en deux phrases.`,
-      warmup: () => 'Annonce la manche d’échauffement (10 points par bonne réponse) en deux phrases.',
-      clues: () => 'Annonce le jeu des 3 indices (30 pts au 1er, 20 au 2e, 10 au 3e) en deux phrases.',
-      camera: () => 'Annonce le défi visuel (15 points) et demande aux équipes d’observer l’écran.',
-      tiebreaker: () => 'Annonce la question de départage (25 points).',
-      outro: (n, rk) => `Clôture la compétition par un mot de remerciement aux bibliothèques (${n}) et annonce le classement : ${rk}.`,
+      intro: (n, rk, ctx) => `Souhaite la bienvenue aux bibliothèques participantes. ${ctx} Rappelle les règles en deux phrases.`,
+      warmup: (n, rk, ctx) => `Annonce la manche d'échauffement (10 points par bonne réponse). ${ctx}`,
+      clues: (n, rk, ctx) => `Annonce le jeu des 3 indices (30/20/10 points). ${ctx}`,
+      camera: (n, rk, ctx) => `Annonce le défi visuel (15 points). ${ctx}`,
+      tiebreaker: (n, rk, ctx) => `Annonce la question de départage (25 points). ${ctx}`,
+      outro: (n, rk, ctx) => `Clôture la compétition et remercie les bibliothèques participantes. ${ctx} Classement final : ${rk}.`,
       readQ: q => `Lis la question suivante mot pour mot, sans donner la réponse : « ${q} »`,
-      readClue: (i, c, v) => `Lis l’indice n°${i} mot pour mot (valeur ${v} points) : « ${c} »`,
-      check: (a, y) => `Réponse officielle : « ${a} ». L’équipe a répondu : « ${y} ». Dis brièvement si c’est acceptable.`
+      readClue: (i, c, v) => `Lis l'indice n°${i} mot pour mot (valeur ${v} points) : « ${c} »`,
+      check: (a, y) => `Réponse officielle : « ${a} ». L'équipe a répondu : « ${y} ». Dis brièvement si c'est acceptable.`
     }
   };
+  const P = () => PROMPTS[S.lang] || PROMPTS.ar;
   const P = () => PROMPTS[S.lang] || PROMPTS.ar;
 
   // ===== v3.3 : animation rapide, test du buzzer, sauvegarde automatique =====
@@ -1918,11 +1919,24 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       toast(tr('autoRestored') + ' (' + new Date(d.at).toLocaleTimeString() + ')');
     } catch (e) { toast('❌ ' + e.message); }
   }
+  function connectedTeamIds() {
+    const ids = new Set();
+    conns.forEach(c => { if (c.open && c.ok && c.teamId) ids.add(c.teamId); });
+    if (window._wsOnline) window._wsOnline.forEach(id => ids.add(id));
+    return [...ids];
+  }
+  function connectedTeams() { const ids = new Set(connectedTeamIds()); return S.teams.filter(t => ids.has(t.id)); }
+  function teamStatusSummary() {
+    const conn = connectedTeams();
+    const connNames = conn.map(t => t.name);
+    const partNames = S.teams.map(t => t.name);
+    return { connNames, partNames, connCount: conn.length, partCount: S.teams.length };
+  }
   function updateTeamsChip() {
     const el = $('#teamsChip'); if (!el) return;
-    const n = S.teams.filter(t => [...conns].some(c => c.teamId === t.id && c.open) || (window._wsOnline && window._wsOnline.has(t.id))).length;
-    el.textContent = tr('connected', n, S.teams.length);
-    $('#teamsDot').className = 'dot ' + (n === S.teams.length ? 'on' : n > 0 ? 'wa' : 'err');
+    const { connCount, partCount } = teamStatusSummary();
+    el.textContent = tr('connected', connCount, partCount);
+    $('#teamsDot').className = 'dot ' + (connCount === partCount && partCount > 0 ? 'on' : connCount > 0 ? 'wa' : 'err');
   }
   function orderBarHtml() {
     let h = '';
@@ -2136,9 +2150,17 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     box.insertAdjacentHTML('beforeend', `<div class="msg ${role}"><b>${esc(label)}</b><span class="b">${esc(text)}</span></div>`);
     box.scrollTop = box.scrollHeight;
   }
+  function aiContext() {
+    const st = teamStatusSummary();
+    const part = st.partNames.join(S.lang === 'ar' ? '، ' : ', ') || '-';
+    const conn = st.connNames.join(S.lang === 'ar' ? '، ' : ', ') || (S.lang === 'ar' ? 'لا توجد مكتبات متصلة بعد' : 'aucune pour le moment');
+    if (S.lang === 'fr') return `Bibliothèques participantes inscrites (${st.partCount}) : ${part}. Bibliothèques connectées en direct maintenant (${st.connCount}) : ${conn}. Distingue toujours clairement les participantes des connectées.`;
+    return `المكتبات المشاركة المسجلة (${st.partCount}): ${part}. المكتبات المتصلة مباشرة الآن (${st.connCount}): ${conn}. ميّز دائمًا بين المكتبات المشاركة والمكتبات المتصلة فعليًا.`;
+  }
   function systemPrompt() {
-    if (S.lang === 'fr') return `Tu es WANZAR ASSISTANT, l'animateur d'une compétition culturelle entre les bibliothèques de la wilaya de Saïda (équipes : ${S.teams.map(t => t.name).join(', ')}). Lis les questions et indices EXACTEMENT comme fournis, sans inventer de réponse, en 1 à 2 phrases maximum.`;
-    return `أنت WANZAR ASSISTANT، منشّط مسابقة ثقافية بين مكتبات ولاية سعيدة (الفرق: ${S.teams.map(t => t.name).join('، ')}). اقرأ الأسئلة والأدلة حرفياً كما تصلك، دون اختراع إجابات، بجملة أو جملتين على الأكثر.`;
+    const ctx = aiContext();
+    if (S.lang === 'fr') return `Tu es WANZAR ASSISTANT, l'animateur d'une compétition culturelle entre les bibliothèques de la wilaya de Saïda. ${ctx} Lis les questions et indices EXACTEMENT comme fournis, sans inventer de réponse, en 1 à 2 phrases maximum.`;
+    return `أنت WANZAR ASSISTANT، منشّط مسابقة ثقافية بين مكتبات ولاية سعيدة. ${ctx} اقرأ الأسئلة والأدلة حرفيًا كما هي دون اختراع إجابة، وبجملة أو جملتين فقط.`;
   }
   function aiSay(text) {
     if (!AI.running || !AI.session) return false;
@@ -2307,9 +2329,10 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const act = b.dataset.act, id = b.dataset.id;
     switch (act) {
       case 'round': goRound(Number(b.dataset.i)); break;
-      case 'announce': {
-        const r = ROUNDS[S.roundIndex], n = S.teams.map(t => t.name).join(S.lang === 'ar' ? '، ' : ', ');
-        aiOrWarn(P()[r.key](n, ranking())); break;
+            case 'announce': {
+        const r = ROUNDS[S.roundIndex], st = teamStatusSummary();
+        const n = st.partNames.join(S.lang === 'ar' ? '، ' : ', ');
+        aiOrWarn(P()[r.key](n, ranking(), aiContext())); break;
       }
       case 'nextQ': nextQuestion(); break;
       case 'go': goQuestion(); break;
