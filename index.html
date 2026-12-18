@@ -516,120 +516,774 @@ const ROUNDS = [
 const QROUNDS = ['warmup', 'clues', 'camera', 'tiebreaker'];
 
 const ENRICHED_BANK = [
-  {"round": "warmup", "category": "all", "question": "ما اسم الولاية التي تحتضن هذه المسابقة وتقع في الهضاب العليا الغربية؟", "answer": "سعيدة", "clues": [], "points": 0, "note": "محلي — بديهي", "image": "", "group": "saida"},
-  {"round": "warmup", "category": "all", "question": "Quel est le plus grand pays d'Afrique par sa superficie ?", "answer": "L'Algérie", "clues": [], "points": 0, "note": "Géographie", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "في أي تاريخ اندلعت الثورة التحريرية الجزائرية؟", "answer": "1 نوفمبر 1954", "clues": [], "points": 0, "note": "التاريخ الوطني", "image": "", "group": "nov54"},
-  {"round": "warmup", "category": "all", "question": "Quelle est la monnaie nationale de l'Algérie ?", "answer": "Le dinar algérien", "clues": [], "points": 0, "note": "Culture générale", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "ما اسم أعلى قمة جبلية في الجزائر؟", "answer": "جبل تاهات (بالهقار)", "clues": [], "points": 0, "note": "الجغرافيا — حوالي 2908 م", "image": "", "group": "tahat"},
-  {"round": "warmup", "category": "all", "question": "Quelle ville algérienne est surnommée « la ville des ponts suspendus » ?", "answer": "Constantine", "clues": [], "points": 0, "note": "Géographie", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "كم عدد ولايات الجزائر منذ التقسيم الإداري لسنة 2019؟", "answer": "58 ولاية", "clues": [], "points": 0, "note": "التنظيم الإداري", "image": "", "group": "wilayas"},
-  {"round": "warmup", "category": "all", "question": "Quelle est la plus grande wilaya d'Algérie par sa superficie ?", "answer": "Tamanrasset", "clues": [], "points": 0, "note": "Géographie", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "ما اسم الموقع الأثري الروماني الشهير قرب ولاية باتنة؟", "answer": "تيمقاد", "clues": [], "points": 0, "note": "التراث الأثري", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "Quel site romain du littoral, à l'ouest d'Alger, est classé au patrimoine mondial de l'UNESCO ?", "answer": "Tipasa", "clues": [], "points": 0, "note": "Patrimoine", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "ما اسم الولاية التي تضم وادي ميزاب المصنف تراثاً عالمياً؟", "answer": "غرداية", "clues": [], "points": 0, "note": "التراث — اليونسكو", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "Quel fleuve est considéré comme le plus long d'Algérie ?", "answer": "Le Chélif", "clues": [], "points": 0, "note": "Géographie", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "ما اسم القلعة التاريخية بولاية المسيلة المصنفة تراثاً عالمياً؟", "answer": "قلعة بني حماد", "clues": [], "points": 0, "note": "التراث — اليونسكو", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "ما اسم المنطقة الجنوبية الشهيرة بنقوشها الصخرية والمصنفة تراثاً عالمياً؟", "answer": "الطاسيلي ناجر", "clues": [], "points": 0, "note": "التراث الطبيعي والثقافي", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "Quel est le numéro de la wilaya de Saïda dans la numérotation officielle des wilayas ?", "answer": "20", "clues": [], "points": 0, "note": "Culture locale — à vérifier localement", "image": "", "group": "saida"},
-  {"round": "warmup", "category": "all", "question": "ما اسم نظام التصنيف المكتبي العشري الشهير الذي وضعه ملفيل ديوي؟", "answer": "تصنيف ديوي العشري", "clues": [], "points": 0, "note": "علم المكتبات", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "Que signifie le sigle ISBN ?", "answer": "International Standard Book Number (numéro international normalisé du livre)", "clues": [], "points": 0, "note": "Sciences de l'information", "image": "", "group": "isbn"},
-  {"round": "warmup", "category": "all", "question": "ما اسم المؤسسة العلمية الشهيرة ببغداد في العصر العباسي التي ازدهرت فيها الترجمة؟", "answer": "بيت الحكمة", "clues": [], "points": 0, "note": "تاريخ المعرفة", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "Qui a mis au point l'imprimerie à caractères mobiles en Europe au XVe siècle ?", "answer": "Johannes Gutenberg", "clues": [], "points": 0, "note": "Histoire du livre", "image": "", "group": "gutenberg"},
-  {"round": "warmup", "category": "all", "question": "من مؤسِّسة جامعة القرويين بمدينة فاس؟", "answer": "فاطمة الفهرية", "clues": [], "points": 0, "note": "تاريخ المعرفة", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "Quelle est la plus grande bibliothèque du monde par le nombre de documents ?", "answer": "La Bibliothèque du Congrès (États-Unis)", "clues": [], "points": 0, "note": "Culture du livre", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "في أي بلد توجد مكتبة الإسكندرية الحديثة؟", "answer": "مصر", "clues": [], "points": 0, "note": "الثقافة العامة", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "من هو مؤلف رواية «اللاز»؟", "answer": "الطاهر وطار", "clues": [], "points": 0, "note": "الأدب الجزائري", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "من هو مؤلف رواية «ريح الجنوب»؟", "answer": "عبد الحميد بن هدوقة", "clues": [], "points": 0, "note": "الأدب الجزائري", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "Quel écrivain algérien est l'auteur de « La Colline oubliée » ?", "answer": "Mouloud Mammeri", "clues": [], "points": 0, "note": "Littérature", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "Qui a écrit « Le Fils du pauvre » ?", "answer": "Mouloud Feraoun", "clues": [], "points": 0, "note": "Littérature", "image": "", "group": "feraoun"},
-  {"round": "warmup", "category": "kibar", "question": "Qui est l'auteur de « La Grande Maison », premier volet de la trilogie « Algérie » ?", "answer": "Mohammed Dib", "clues": [], "points": 0, "note": "Littérature", "image": "", "group": "dib"},
-  {"round": "warmup", "category": "kibar", "question": "من هي مؤلفة رواية «ذاكرة الجسد»؟", "answer": "أحلام مستغانمي", "clues": [], "points": 0, "note": "الأدب الجزائري", "image": "", "group": "mostaganemi"},
-  {"round": "warmup", "category": "kibar", "question": "من هو الروائي الجزائري صاحب «شرفات بحر الشمال»؟", "answer": "واسيني الأعرج", "clues": [], "points": 0, "note": "الأدب الجزائري", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "Quel romancier algérien a écrit « Meursault, contre-enquête » ?", "answer": "Kamel Daoud", "clues": [], "points": 0, "note": "Littérature", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "Quel auteur algérien est connu pour « Le Serment des barbares » ?", "answer": "Boualem Sansal", "clues": [], "points": 0, "note": "Littérature", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "من هو مؤلف كتاب «مشكلة الثقافة»؟", "answer": "مالك بن نبي", "clues": [], "points": 0, "note": "الفكر", "image": "", "group": "bennabi"},
-  {"round": "warmup", "category": "kibar", "question": "من هو الشاعر الجزائري صاحب ديوان «اللهب المقدس»؟", "answer": "مفدي زكرياء", "clues": [], "points": 0, "note": "الشعر", "image": "", "group": "mufdi"},
-  {"round": "warmup", "category": "kibar", "question": "في أي ولاية وُلد الأمير عبد القادر سنة 1808؟", "answer": "معسكر (قرية القيطنة)", "clues": [], "points": 0, "note": "التاريخ", "image": "", "group": "abdelkader"},
-  {"round": "warmup", "category": "kibar", "question": "Qui a fondé l'Association des oulémas musulmans algériens en 1931 ?", "answer": "Abdelhamid Ben Badis", "clues": [], "points": 0, "note": "Histoire", "image": "", "group": "badis"},
-  {"round": "warmup", "category": "kibar", "question": "من هو مؤلف رواية «الزلزال»؟", "answer": "الطاهر وطار", "clues": [], "points": 0, "note": "الأدب الجزائري", "image": "", "group": ""},
-  {"round": "warmup", "category": "kibar", "question": "Quel écrivain, né à Mondovi (aujourd'hui Dréan), a écrit « L'Étranger » ?", "answer": "Albert Camus", "clues": [], "points": 0, "note": "Littérature", "image": "", "group": "camus"},
-  {"round": "warmup", "category": "nachia", "question": "ما اسم الحيوان الملقب بسفينة الصحراء؟", "answer": "الجمل", "clues": [], "points": 0, "note": "علوم وطبيعة", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "Quel est le plus grand animal du monde ?", "answer": "La baleine bleue", "clues": [], "points": 0, "note": "Sciences & Nature", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "ما الكوكب الأقرب إلى الشمس؟", "answer": "عطارد", "clues": [], "points": 0, "note": "الفلك", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ?", "answer": "Le vert", "clues": [], "points": 0, "note": "Arts", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "كم عدد ألوان قوس قزح؟", "answer": "سبعة ألوان", "clues": [], "points": 0, "note": "علوم", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "Quel organe du corps humain pompe le sang ?", "answer": "Le cœur", "clues": [], "points": 0, "note": "Corps humain", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "ما عاصمة الجزائر؟", "answer": "الجزائر العاصمة", "clues": [], "points": 0, "note": "الجغرافيا", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "Combien de lettres compte l'alphabet arabe ?", "answer": "28 lettres", "clues": [], "points": 0, "note": "Langues", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "كم عدد حروف الأبجدية الفرنسية؟", "answer": "26 حرفاً", "clues": [], "points": 0, "note": "لغات", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "Combien font 7 × 8 ?", "answer": "56", "clues": [], "points": 0, "note": "Mathématiques", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "ما اسم الكوكب الذي يُلقَّب بالكوكب الأحمر؟", "answer": "المريخ", "clues": [], "points": 0, "note": "الفلك", "image": "", "group": ""},
-  {"round": "warmup", "category": "nachia", "question": "Quel est le plus grand océan du monde ?", "answer": "L'océan Pacifique", "clues": [], "points": 0, "note": "Géographie", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "Que signifie le sigle HTML ?", "answer": "HyperText Markup Language", "clues": [], "points": 0, "note": "Informatique", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "كم عدد البتات (bits) في البايت الواحد؟", "answer": "8 بتات", "clues": [], "points": 0, "note": "معلوماتية", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "Quel est le symbole chimique de l'or ?", "answer": "Au", "clues": [], "points": 0, "note": "Chimie", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "من هو العالم الذي يُنسب إليه مصطلح «الخوارزمية»؟", "answer": "الخوارزمي", "clues": [], "points": 0, "note": "تاريخ العلوم", "image": "", "group": "khwarizmi"},
-  {"round": "warmup", "category": "shabab", "question": "Quel scientifique a élaboré la théorie de la relativité ?", "answer": "Albert Einstein", "clues": [], "points": 0, "note": "Sciences", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "ما هو أكبر كوكب في المجموعة الشمسية؟", "answer": "المشتري", "clues": [], "points": 0, "note": "الفلك", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?", "answer": "Le dioxyde de carbone (CO₂)", "clues": [], "points": 0, "note": "Biologie", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "Quel pays a organisé la Coupe du monde de football 2022 ?", "answer": "Le Qatar", "clues": [], "points": 0, "note": "Sport", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "Quel athlète algérien a remporté le 1500 m aux Jeux olympiques de Londres 2012 ?", "answer": "Taoufik Makhloufi", "clues": [], "points": 0, "note": "Sport", "image": "", "group": "makhloufi"},
-  {"round": "warmup", "category": "shabab", "question": "ما اسم العداءة الجزائرية الفائزة بذهبية 1500م في أولمبياد برشلونة 1992؟", "answer": "حسيبة بولمرقة", "clues": [], "points": 0, "note": "الرياضة", "image": "", "group": "boulmerka"},
-  {"round": "warmup", "category": "shabab", "question": "ما المقصود بالاختصار CPU في الحاسوب؟", "answer": "وحدة المعالجة المركزية", "clues": [], "points": 0, "note": "معلوماتية", "image": "", "group": ""},
-  {"round": "warmup", "category": "shabab", "question": "Quel est le rôle principal de la mémoire cache d'un processeur ?", "answer": "Accélérer l'accès aux données et instructions fréquemment utilisées", "clues": [], "points": 0, "note": "Informatique — accepter les reformulations proches", "image": "", "group": ""},
-  {"round": "warmup", "category": "all", "question": "ما اسم الحمام المعدني الشهير بولاية سعيدة؟", "answer": "حمام ربي", "clues": [], "points": 0, "note": "ثقافة ولاية سعيدة", "image": "", "group": "saida"},
-  {"round": "warmup", "category": "all", "question": "Quel est le numéro administratif de la wilaya de Saïda ?", "answer": "20", "clues": [], "points": 0, "note": "Culture de Saïda", "image": "", "group": "saida"},
-  {"round": "warmup", "category": "all", "question": "ما اسم القصر أو الحصن التاريخي الذي أسسه الأمير عبد القادر في سعيدة؟", "answer": "قلعة سعيدة (سعيدة القديمة)", "clues": [], "points": 0, "note": "تاريخ ولاية سعيدة", "image": "", "group": "saida"},
-  {"round": "warmup", "category": "all", "question": "Comment appelle-t-on la mosaïque traditionnelle en terre cuite émaillée très présente dans l'architecture maghrébine ?", "answer": "Le zellige", "clues": [], "points": 0, "note": "Patrimoine & Zellige", "image": "", "group": "zellige"},
-  {"round": "warmup", "category": "all", "question": "ما هي المادة الأساسية التي يُصنع منها الزليج التقليدي؟", "answer": "الطين (الفخار المزجج)", "clues": [], "points": 0, "note": "فن الزليج", "image": "", "group": "zellige"},
-  {"round": "warmup", "category": "all", "question": "Quelle géométrie caractérise principalement les motifs du zellige ?", "answer": "Les motifs géométriques (étoiles, rosaces et entrelacs)", "clues": [], "points": 0, "note": "Art du zellige", "image": "", "group": "zellige"},
-  {"round": "warmup", "category": "all", "question": "بماذا تشتهر مدينة سعيدة من حيث التضاريس والموارد الطبيعية؟", "answer": "بالينابيع والمياه المعدنية والغابات والهضاب العليا", "clues": [], "points": 0, "note": "ثقافة ولاية سعيدة", "image": "", "group": "saida"},
-  {"round": "warmup", "category": "all", "question": "Citez une commune ou daïra de la wilaya de Saïda connue pour sa bibliothèque participante.", "answer": "Youb, Sidi Boubekeur, Doui Thabet, Maamora ou Aïn Soltane", "clues": [], "points": 0, "note": "Culture de Saïda", "image": "", "group": "saida"},
-  {"round": "clues", "category": "all", "question": "", "answer": "الزليج (Zellige)", "clues": ["فن معماري تقليدي يعتمد على قطع صغيرة من الفخار المزجج", "تُرتّب قطعه بدقة لتشكيل نجوم وأشكال هندسية متناسقة", "يُستخدم لتزيين الجدران والنافورات والمساجد والقصور"], "points": 0, "note": "التراث والزليج", "image": "", "group": "zellige"},
-  {"round": "clues", "category": "all", "question": "", "answer": "Le Zellige", "clues": ["Artisanat traditionnel d'Afrique du Nord en terre cuite émaillée", "Chaque pièce est taillée à la main puis assemblée en rosaces géométriques", "Il orne les fontaines, les cours intérieures et les monuments historiques"], "points": 0, "note": "Art & Patrimoine", "image": "", "group": "zellige"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "ابن خلدون", "clues": ["وُلد في تونس سنة 1332", "ألّف كتاب «العبر وديوان المبتدأ والخبر»", "صاحب «المقدمة» التي تُعدّ أساساً لعلم الاجتماع"], "points": 0, "note": "شخصية فكرية", "image": "", "group": "khaldoun"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "مالك بن نبي", "clues": ["مفكر جزائري وُلد في قسنطينة سنة 1905", "صاحب كتاب «مشكلة الثقافة»", "اشتهر بمفهوم «القابلية للاستعمار»"], "points": 0, "note": "الفكر الجزائري", "image": "", "group": "bennabi"},
-  {"round": "clues", "category": "all", "question": "", "answer": "الأمير عبد القادر", "clues": ["وُلد سنة 1808 قرب مدينة معسكر", "قاد المقاومة ضد الاحتلال الفرنسي وبنى مؤسسات الدولة الحديثة", "توفي بدمشق سنة 1883"], "points": 0, "note": "التاريخ الوطني", "image": "", "group": "abdelkader"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "عبد الحميد بن باديس", "clues": ["وُلد بقسنطينة سنة 1889", "أسّس جمعية العلماء المسلمين الجزائريين", "توفي سنة 1940"], "points": 0, "note": "الإصلاح والتاريخ الوطني", "image": "", "group": "badis"},
-  {"round": "clues", "category": "all", "question": "", "answer": "آسيا جبار", "clues": ["روائية ومترجمة وسينمائية جزائرية وُلدت في شرشال سنة 1936", "أول كاتبة من المغرب العربي تنتخب عضواً في الأكاديمية الفرنسية سنة 2005", "من أبرز أعمالها «نساء الجزائر في مخدعهن»"], "points": 0, "note": "شخصية أدبية", "image": "", "group": "djebar"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "أحلام مستغانمي", "clues": ["روائية جزائرية وُلدت في تونس سنة 1953", "أشهر رواياتها «ذاكرة الجسد»", "لها ثلاثية تكملها «فوضى الحواس» و«عابر سرير»"], "points": 0, "note": "الأدب الجزائري", "image": "", "group": "mostaganemi"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "Albert Camus", "clues": ["Né en 1913 à Mondovi, en Algérie", "Auteur de « L'Étranger » et de « La Peste »", "Prix Nobel de littérature en 1957"], "points": 0, "note": "Littérature", "image": "", "group": "camus"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "Kateb Yacine", "clues": ["Né à Constantine en 1929", "Son roman le plus célèbre date de 1956", "Défenseur d'un théâtre populaire en arabe dialectal"], "points": 0, "note": "Littérature algérienne", "image": "", "group": "kateb"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "Yasmina Khadra", "clues": ["Ancien officier de l'armée algérienne né à Kenadsa", "Publie sous un pseudonyme formé de deux prénoms féminins", "Auteur de « Les Hirondelles de Kaboul »"], "points": 0, "note": "Littérature algérienne", "image": "", "group": "khadra"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "Mohammed Dib", "clues": ["Né à Tlemcen en 1920", "Auteur de la trilogie « Algérie »", "Son premier volet s'intitule « La Grande Maison »"], "points": 0, "note": "Littérature algérienne", "image": "", "group": "dib"},
-  {"round": "clues", "category": "kibar", "question": "", "answer": "Mouloud Feraoun", "clues": ["Instituteur et écrivain kabyle", "Auteur du « Fils du pauvre » (1950)", "Assassiné en mars 1962"], "points": 0, "note": "Littérature algérienne", "image": "", "group": "feraoun"},
-  {"round": "clues", "category": "all", "question": "", "answer": "سعيدة (مدينة المياه والحمّامات)", "clues": ["تقع في الهضاب العليا الغربية للجزائر", "تشتهر بمياهها المعدنية والحمّامات كحمام ربي", "رقمها في ترتيب الولايات 20"], "points": 0, "note": "تراث ولاية سعيدة — يُراجَع محلياً", "image": "", "group": "saida"},
-  {"round": "clues", "category": "shabab", "question": "", "answer": "الخوارزمي", "clues": ["عالم رياضيات من بلاد فارس في العصر العباسي", "ألّف كتاب «الجبر والمقابلة»", "اسمه هو أصل كلمة «Algorithme»"], "points": 0, "note": "تاريخ العلوم", "image": "", "group": "khwarizmi"},
-  {"round": "clues", "category": "shabab", "question": "", "answer": "ابن الهيثم", "clues": ["عالم وُلد في البصرة حوالي 965م", "ألّف «كتاب المناظر»", "يُعدّ من مؤسسي علم البصريات"], "points": 0, "note": "تاريخ العلوم", "image": "", "group": ""},
-  {"round": "clues", "category": "shabab", "question": "", "answer": "Johannes Gutenberg", "clues": ["Né à Mayence à la fin du XIVe siècle", "A perfectionné l'imprimerie à caractères mobiles", "Célèbre pour la Bible à 42 lignes"], "points": 0, "note": "Histoire du livre", "image": "", "group": "gutenberg"},
-  {"round": "clues", "category": "shabab", "question": "", "answer": "Marie Curie", "clues": ["Née à Varsovie en 1867", "Découvreuse du polonium et du radium", "Prix Nobel de physique (1903) puis de chimie (1911)"], "points": 0, "note": "Sciences", "image": "", "group": ""},
-  {"round": "clues", "category": "shabab", "question": "", "answer": "Rabah Madjer", "clues": ["Footballeur algérien né à Alger en 1958", "A joué au FC Porto dans les années 1980", "Célèbre pour son but du talon en finale de la Coupe d'Europe des clubs champions 1987"], "points": 0, "note": "Sport", "image": "", "group": "madjer"},
-  {"round": "clues", "category": "shabab", "question": "", "answer": "Hassiba Boulmerka", "clues": ["Athlète algérienne née à Constantine", "Championne du monde du 1500 m en 1991", "Médaillée d'or aux Jeux olympiques de Barcelone en 1992"], "points": 0, "note": "Sport", "image": "", "group": "boulmerka"},
-  {"round": "clues", "category": "all", "question": "", "answer": "Taoufik Makhloufi", "clues": ["Athlète algérien spécialiste du demi-fond", "A couru le 800 m et le 1500 m", "Champion olympique du 1500 m à Londres en 2012"], "points": 0, "note": "Sport", "image": "", "group": "makhloufi"},
-  {"round": "clues", "category": "nachia", "question": "", "answer": "الأسد", "clues": ["حيوان من الثدييات يُلقَّب بملك الغابة", "يعيش في مجموعات تسمى القطيع أو الفخر", "الذكر منه يتميز بعُرف كثيف حول رأسه"], "points": 0, "note": "علوم وطبيعة", "image": "", "group": ""},
-  {"round": "clues", "category": "nachia", "question": "", "answer": "Le soleil", "clues": ["Il est au centre de notre système solaire", "Il nous donne la lumière et la chaleur", "La Terre tourne autour de lui en une année"], "points": 0, "note": "Sciences", "image": "", "group": ""},
-  {"round": "clues", "category": "nachia", "question": "", "answer": "الكتاب", "clues": ["نجده في المكتبات", "له غلاف وصفحات وفهرس", "نقرؤه لنتعلّم ونستمتع"], "points": 0, "note": "ثقافة القراءة", "image": "", "group": ""},
-  {"round": "camera", "category": "all", "question": "ما هو العلم المعروض على الشاشة؟ — Quel drapeau est affiché à l'écran ?", "answer": "علم الجزائر — Drapeau de l'Algérie", "clues": [], "points": 0, "note": "تحدٍّ بصري جاهز — صورة مدمجة", "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='150' height='200' fill='%23006233'/%3E%3Crect x='150' width='150' height='200' fill='%23ffffff'/%3E%3Cmask id='m'%3E%3Crect width='300' height='200' fill='white'/%3E%3Ccircle cx='164' cy='100' r='40' fill='black'/%3E%3C/mask%3E%3Ccircle cx='150' cy='100' r='50' fill='%23d21034' mask='url(%23m)'/%3E%3Cpolygon points='200.8,92.6 186.7,102.8 192.1,119.4 178.0,109.2 163.9,119.4 169.3,102.8 155.2,92.6 172.6,92.6 178.0,76.0 183.4,92.6' fill='%23d21034'/%3E%3C/svg%3E", "group": ""},
-  {"round": "camera", "category": "all", "question": "كم الساعة التي تشير إليها الساعة؟ — Quelle heure indique l'horloge ?", "answer": "3:45 (الثالثة وخمس وأربعون دقيقة)", "clues": [], "points": 0, "note": "تحدٍّ بصري جاهز — صورة مدمجة", "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23ffffff' stroke='%23222' stroke-width='5'/%3E%3Cline x1='100.0' y1='20.0' x2='100.0' y2='12.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='140.0' y1='30.7' x2='144.0' y2='23.8' stroke='%23222' stroke-width='3'/%3E%3Cline x1='169.3' y1='60.0' x2='176.2' y2='56.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='180.0' y1='100.0' x2='188.0' y2='100.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='169.3' y1='140.0' x2='176.2' y2='144.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='140.0' y1='169.3' x2='144.0' y2='176.2' stroke='%23222' stroke-width='3'/%3E%3Cline x1='100.0' y1='180.0' x2='100.0' y2='188.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='60.0' y1='169.3' x2='56.0' y2='176.2' stroke='%23222' stroke-width='3'/%3E%3Cline x1='30.7' y1='140.0' x2='23.8' y2='144.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='20.0' y1='100.0' x2='12.0' y2='100.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='30.7' y1='60.0' x2='23.8' y2='56.0' stroke='%23222' stroke-width='3'/%3E%3Cline x1='60.0' y1='30.7' x2='56.0' y2='23.8' stroke='%23222' stroke-width='3'/%3E%3Ctext x='100' y='32' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold'%3E12%3C/text%3E%3Ctext x='176' y='106' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold'%3E3%3C/text%3E%3Ctext x='100' y='182' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold'%3E6%3C/text%3E%3Ctext x='24' y='106' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold'%3E9%3C/text%3E%3Cline x1='100' y1='100' x2='142.5' y2='117.6' stroke='%23111' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='100' y1='100' x2='30.0' y2='100.0' stroke='%23c00' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='100' cy='100' r='6' fill='%23111'/%3E%3C/svg%3E", "group": ""},
-  {"round": "camera", "category": "all", "question": "ما عنوان الكتاب الذي يرفعه المنشط أمام الكاميرا؟", "answer": "حسب الكتاب المعروض", "clues": [], "points": 0, "note": "حضّر كتاباً مادياً مسبقاً أو ضع رابط صورة في عمود image", "image": "", "group": ""},
-  {"round": "camera", "category": "all", "question": "Quel est le titre de l'ouvrage présenté devant la caméra ?", "answer": "Selon le livre présenté", "clues": [], "points": 0, "note": "Préparez un livre physique ou ajoutez une URL dans la colonne image", "image": "", "group": ""},
-  {"round": "camera", "category": "nachia", "question": "ما الحيوان أو الشيء الظاهر في الصورة المعروضة؟", "answer": "حسب الصورة التي يضيفها المنشط", "clues": [], "points": 0, "note": "أضف رابط صورة في عمود image (مثال: images/chameau.jpg)", "image": "", "group": ""},
-  {"round": "camera", "category": "kibar", "question": "Quel monument ou site de la wilaya est présenté à l'écran ?", "answer": "Selon l'image ajoutée par l'animateur", "clues": [], "points": 0, "note": "Ajoutez une photo locale (images/site.jpg) avant le concours", "image": "", "group": ""},
-  {"round": "tiebreaker", "category": "all", "question": "Quelle est, environ, la superficie de l'Algérie en km² ?", "answer": "Environ 2 381 741 km²", "clues": [], "points": 0, "note": "Départage — accepter ±100 000 km²", "image": "", "group": ""},
-  {"round": "tiebreaker", "category": "all", "question": "كم كان عدد الولايات الجزائرية قبل التقسيم الإداري الأخير (2019)؟", "answer": "48 ولاية", "clues": [], "points": 0, "note": "حسم", "image": "", "group": "wilayas"},
-  {"round": "tiebreaker", "category": "all", "question": "في أي سنة نالت الجزائر استقلالها؟", "answer": "1962 (5 جويلية)", "clues": [], "points": 0, "note": "حسم", "image": "", "group": ""},
-  {"round": "tiebreaker", "category": "all", "question": "Combien de wilayas compte l'Algérie aujourd'hui ?", "answer": "58", "clues": [], "points": 0, "note": "Départage", "image": "", "group": "wilayas"},
-  {"round": "tiebreaker", "category": "all", "question": "Quel est le numéro de la wilaya de Saïda ?", "answer": "20", "clues": [], "points": 0, "note": "Départage — à vérifier localement", "image": "", "group": "saida"},
-  {"round": "tiebreaker", "category": "all", "question": "Combien de chiffres compte un ISBN actuel ?", "answer": "13 chiffres", "clues": [], "points": 0, "note": "Départage", "image": "", "group": "isbn"},
-  {"round": "tiebreaker", "category": "kibar", "question": "في أي عام تأسست جمعية العلماء المسلمين الجزائريين؟", "answer": "1931", "clues": [], "points": 0, "note": "حسم", "image": "", "group": "badis"},
-  {"round": "tiebreaker", "category": "kibar", "question": "En quelle année a été publié le roman « Nedjma » de Kateb Yacine ?", "answer": "1956", "clues": [], "points": 0, "note": "Départage", "image": "", "group": "kateb"},
-  {"round": "tiebreaker", "category": "kibar", "question": "En quelle année Albert Camus a-t-il reçu le prix Nobel de littérature ?", "answer": "1957", "clues": [], "points": 0, "note": "Départage", "image": "", "group": "camus"},
-  {"round": "tiebreaker", "category": "kibar", "question": "في أي عام وُلد الأمير عبد القادر؟", "answer": "1808", "clues": [], "points": 0, "note": "حسم", "image": "", "group": "abdelkader"},
-  {"round": "tiebreaker", "category": "shabab", "question": "في أي سنة فازت الجزائر بأول كأس أمم إفريقيا في تاريخها؟", "answer": "1990", "clues": [], "points": 0, "note": "حسم", "image": "", "group": ""},
-  {"round": "tiebreaker", "category": "shabab", "question": "كم يبلغ ارتفاع جبل تاهات تقريباً بالأمتار؟", "answer": "حوالي 2908 م", "clues": [], "points": 0, "note": "حسم — قبول ±50 م", "image": "", "group": "tahat"},
-  {"round": "tiebreaker", "category": "shabab", "question": "En quelle année Taoufik Makhloufi a-t-il été sacré champion olympique du 1500 m ?", "answer": "2012", "clues": [], "points": 0, "note": "Départage", "image": "", "group": "makhloufi"},
-  {"round": "tiebreaker", "category": "nachia", "question": "كم عدد أيام السنة العادية؟", "answer": "365 يوماً", "clues": [], "points": 0, "note": "حسم", "image": "", "group": ""},
-  {"round": "tiebreaker", "category": "nachia", "question": "Combien de côtés possède un hexagone ?", "answer": "6", "clues": [], "points": 0, "note": "Départage", "image": "", "group": ""}
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "في أي ولاية تقع مدينة سعيدة؟",
+    "answer": "ولاية سعيدة",
+    "clues": [],
+    "points": 0,
+    "note": "تراث سعيدة",
+    "image": "",
+    "group": "saida1"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "ما هو رقم ولاية سعيدة في التقسيم الإداري الوطني؟",
+    "answer": "20",
+    "clues": [],
+    "points": 0,
+    "note": "سعيدة",
+    "image": "",
+    "group": "saida2"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "ما اسم الجبال المشهورة التي تطل على مدينة سعيدة؟",
+    "answer": "جبال الضاية (جبل السيدا)",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا سعيدة",
+    "image": "",
+    "group": "saida3"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "بماذا تشتهر ولاية سعيدة تقليديا من حيث الموارد المائية؟",
+    "answer": "بعيونها ومياهها المعدنية مثل عين تيوت",
+    "clues": [],
+    "points": 0,
+    "note": "تراث سعيدة",
+    "image": "",
+    "group": "saida4"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "ما هو لون الزليج التقليدي المنتشر في العمارة المغاربية؟",
+    "answer": "أزرق وأخضر وأبيض وأصفر (ألوان متعددة)",
+    "clues": [],
+    "points": 0,
+    "note": "الزليج",
+    "image": "",
+    "group": "zellige1"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "من أي مادة يصنع الزليج التقليدي؟",
+    "answer": "من الطين المشوي المطلي بالمينا (الآجر المزجج)",
+    "clues": [],
+    "points": 0,
+    "note": "الزليج",
+    "image": "",
+    "group": "zellige2"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "متى اندلعت الثورة التحريرية الجزائرية؟",
+    "answer": "1 نوفمبر 1954",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "rev1"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "ما هو تاريخ استقلال الجزائر؟",
+    "answer": "5 جويلية 1962",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "rev2"
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "question": "من هو قائد المقاومة الشعبية في المنطقة الغربية الذي اتخذ من سعيدة قاعدة له؟",
+    "answer": "الأمير عبد القادر",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ سعيدة",
+    "image": "",
+    "group": "emir1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ما هي عاصمة الجزائر؟",
+    "answer": "الجزائر العاصمة",
+    "clues": [],
+    "points": 0,
+    "note": "ثقافة عامة",
+    "image": "",
+    "group": "alg1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "كم عدد ألوان علم الجزائر؟",
+    "answer": "ثلاثة ألوان (أخضر، أبيض، أحمر)",
+    "clues": [],
+    "points": 0,
+    "note": "رموز الوطن",
+    "image": "",
+    "group": "flag1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ماذا يمثل الهلال والنجمة في العلم الجزائري؟",
+    "answer": "رمزان للإسلام",
+    "clues": [],
+    "points": 0,
+    "note": "رموز الوطن",
+    "image": "",
+    "group": "flag2"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ما اسم الحيوان الوطني المعروف في الصحراء الجزائرية؟",
+    "answer": "الفنك",
+    "clues": [],
+    "points": 0,
+    "note": "طبيعة الجزائر",
+    "image": "",
+    "group": "fennec"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ما هو البحر الذي يحد الجزائر من الشمال؟",
+    "answer": "البحر الأبيض المتوسط",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا",
+    "image": "",
+    "group": "med"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ما اسم اللباس التقليدي الجزائري المشهور في الأعراس؟",
+    "answer": "الكاراكو أو القفطان أو البلوزة (حسب المنطقة)",
+    "clues": [],
+    "points": 0,
+    "note": "اللباس التقليدي",
+    "image": "",
+    "group": "dress1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "في أي قارة تقع الجزائر؟",
+    "answer": "إفريقيا",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا",
+    "image": "",
+    "group": "africa"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ما اسم أكبر صحراء في العالم توجد بالجزائر؟",
+    "answer": "الصحراء الكبرى",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا",
+    "image": "",
+    "group": "sahara"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "question": "ما هي العملة الوطنية للجزائر؟",
+    "answer": "الدينار الجزائري",
+    "clues": [],
+    "points": 0,
+    "note": "ثقافة عامة",
+    "image": "",
+    "group": "dzd"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "من هو مؤسس الدولة الجزائرية الحديثة وأول مقاوم للاحتلال الفرنسي؟",
+    "answer": "الأمير عبد القادر الجزائري",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "emir2"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "ما اسم المعاهدة التي وقعها الأمير عبد القادر مع فرنسا سنة 1837؟",
+    "answer": "معاهدة تافنة",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "tafna"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "أين تقع جبال الضاية التي كانت ملجأ للمقاومة؟",
+    "answer": "بولاية سعيدة",
+    "clues": [],
+    "points": 0,
+    "note": "سعيدة والمقاومة",
+    "image": "",
+    "group": "dhaya"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "ما اسم الفن المعماري الذي يزين به الجدران والأرضيات بقطع خزفية ملونة؟",
+    "answer": "الزليج",
+    "clues": [],
+    "points": 0,
+    "note": "الزليج",
+    "image": "",
+    "group": "zellige3"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "أي مدينة جزائرية مشهورة بصناعة الزليج والخزف التقليدي؟",
+    "answer": "تلمسان",
+    "clues": [],
+    "points": 0,
+    "note": "الزليج والتراث",
+    "image": "",
+    "group": "tlemcen"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "من هي البطلة الجزائرية الملقبة بلالة فاطمة نسومر؟",
+    "answer": "من قادات المقاومة الشعبية ضد الاستعمار الفرنسي في منطقة القبائل",
+    "clues": [],
+    "points": 0,
+    "note": "المقاومة الشعبية",
+    "image": "",
+    "group": "fatma"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "ما اسم البيان الذي أعلن انطلاق الثورة التحريرية؟",
+    "answer": "بيان أول نوفمبر 1954",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "bayan"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "من هو الشهيد الذي فجر الثورة بتحرير بيان أول نوفمبر؟",
+    "answer": "ديدوش مراد (ضمن مجموعة الـ 22)",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "didouche"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "question": "ما اسم المنطقة التاريخية التي تنتمي إليها سعيدة في الغرب الجزائري؟",
+    "answer": "الهضاب العليا الغربية",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا سعيدة",
+    "image": "",
+    "group": "hautplateau"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "من هو أحمد باي القسنطيني؟",
+    "answer": "آخر بايات قسنطينة وقائد مقاومة شرسة ضد الاحتلال الفرنسي",
+    "clues": [],
+    "points": 0,
+    "note": "المقاومة الشعبية",
+    "image": "",
+    "group": "ahmedbey"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "في أي سنة سقطت قسنطينة بيد الاستعمار الفرنسي؟",
+    "answer": "1837",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "constantine1837"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "ما اسم العاصمة التي أسسها الأمير عبد القادر متنقلة ثم استقرت؟",
+    "answer": "تاقدمت ثم الزمالة",
+    "clues": [],
+    "points": 0,
+    "note": "دولة الأمير",
+    "image": "",
+    "group": "tagdemt"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "ما اسم السجن الصحراوي الذي كان يستعمله الاستعمار لنفي المقاومين؟",
+    "answer": "سجن لامبيز (ببسكرة) أو معتقلات الجنوب",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "prison"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "من هو زيغود يوسف؟",
+    "answer": "قائد هجومات الشمال القسنطيني في 20 أوت 1955",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "zighoud"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "ما اسم المؤتمر الذي نظم الثورة عام 1956؟",
+    "answer": "مؤتمر الصومام",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "soumame"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "ماذا تعني كلمة الزليج في الأصل؟",
+    "answer": "تعني البلاط الصغير المصقول أو المزخرف",
+    "clues": [],
+    "points": 0,
+    "note": "الزليج",
+    "image": "",
+    "group": "zellige4"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "ما اسم عاصمة الأمير عبد القادر الأولى قرب تيارت؟",
+    "answer": "تاقدمت",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "tagdemt2"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "question": "ما اسم النظام الذي قسم الجزائر إلى ولايات تاريخية أثناء الثورة؟",
+    "answer": "تنظيم الولايات الست",
+    "clues": [],
+    "points": 0,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "wilaya6"
+  },
+  {
+    "round": "clues",
+    "category": "all",
+    "question": "",
+    "answer": "الزليج",
+    "clues": [
+      "حرفة تقليدية مغاربية تصنع من قطع خزفية ملونة",
+      "تزين به الجدران والنوافير والأعمدة في العمارة الإسلامية",
+      "يعتمد على أشكال هندسية دقيقة مثل النجوم والمضلعات"
+    ],
+    "points": 0,
+    "note": "الزليج",
+    "image": "",
+    "group": "c_zellige"
+  },
+  {
+    "round": "clues",
+    "category": "all",
+    "question": "",
+    "answer": "الأمير عبد القادر",
+    "clues": [
+      "قائد سياسي وعسكري جزائري من القرن التاسع عشر",
+      "أسس دولة حديثة وقاوم الاستعمار الفرنسي 15 سنة",
+      "ارتبط اسمه بمنطقة سعيدة والغرب الجزائري"
+    ],
+    "points": 0,
+    "note": "تاريخ سعيدة",
+    "image": "",
+    "group": "c_emir"
+  },
+  {
+    "round": "clues",
+    "category": "all",
+    "question": "",
+    "answer": "مقام الشهيد",
+    "clues": [
+      "معلم تذكاري ضخم في الجزائر العاصمة",
+      "يرمز لتضحيات شهداء الثورة التحريرية",
+      "افتتح سنة 1982 ويشبه ثلاث سعفان نخيل"
+    ],
+    "points": 0,
+    "note": "رموز الجزائر",
+    "image": "",
+    "group": "c_makam"
+  },
+  {
+    "round": "clues",
+    "category": "all",
+    "question": "",
+    "answer": "سعيدة",
+    "clues": [
+      "مدينة جزائرية تقع في الهضاب العليا الغربية",
+      "تعرف بعيونها المائية وجبال الضاية",
+      "تحمل رقم الولاية 20"
+    ],
+    "points": 0,
+    "note": "سعيدة",
+    "image": "",
+    "group": "c_saida"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "question": "",
+    "answer": "العلم الجزائري",
+    "clues": [
+      "له لونان أساسيان هما الأخضر والأبيض",
+      "يتوسطه هلال ونجمة حمراء",
+      "يرفع في المدارس والمؤسسات يوميا"
+    ],
+    "points": 0,
+    "note": "رموز الوطن",
+    "image": "",
+    "group": "c_flag"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "question": "",
+    "answer": "الكسكس",
+    "clues": [
+      "أكلة تقليدية مشهورة في المغرب الكبير",
+      "تحضر من سميد القمح أو الشعير",
+      "تقدم غالبا مع المرق والخضر واللحم"
+    ],
+    "points": 0,
+    "note": "التراث الغذائي",
+    "image": "",
+    "group": "c_couscous"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "question": "",
+    "answer": "الخيمة",
+    "clues": [
+      "مسكن تقليدي كان يستعمله الرحل والبدو",
+      "تصنع غالبا من الوبر أو الشعر",
+      "ترمز للضيافة في الثقافة الصحراوية"
+    ],
+    "points": 0,
+    "note": "التراث الصحراوي",
+    "image": "",
+    "group": "c_tent"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "question": "",
+    "answer": "البرنوس",
+    "clues": [
+      "لباس تقليدي جزائري فضفاض",
+      "يلبس فوق الملابس خاصة في الشتاء",
+      "اشتهر به الفرسان والمجاهدون"
+    ],
+    "points": 0,
+    "note": "اللباس التقليدي",
+    "image": "",
+    "group": "c_burnous"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "question": "",
+    "answer": "معاهدة تافنة",
+    "clues": [
+      "وقعت سنة 1837 بين طرفين متحاربين",
+      "كانت بين الأمير عبد القادر وفرنسا",
+      "اعترفت مؤقتا بسلطة الأمير على مناطق واسعة"
+    ],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "c_tafna"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "question": "",
+    "answer": "هجومات الشمال القسنطيني",
+    "clues": [
+      "حدث عسكري كبير خلال الثورة التحريرية",
+      "وقع في 20 أوت 1955",
+      "قاد عملياته الشهيد زيغود يوسف"
+    ],
+    "points": 0,
+    "note": "الثورة",
+    "image": "",
+    "group": "c_zighoud"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "question": "",
+    "answer": "مصباح الجربوع",
+    "clues": [
+      "مناطق تاريخية في سعيدة ارتبطت بالمقاومة الشعبية",
+      "وقعت فيها معارك ضد الاستعمار الفرنسي",
+      "تذكر في تاريخ مقاومة الأمير عبد القادر بالمنطقة"
+    ],
+    "points": 0,
+    "note": "سعيدة",
+    "image": "",
+    "group": "c_jarbou"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "question": "",
+    "answer": "القشابية",
+    "clues": [
+      "لباس تقليدي جزائري مصنوع من الصوف",
+      "يرتبط بمنطقة الأوراس والقبائل",
+      "كان يلبسه المجاهدون لحمايتهم من البرد"
+    ],
+    "points": 0,
+    "note": "التراث",
+    "image": "",
+    "group": "c_kachabia"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "question": "",
+    "answer": "مؤتمر الصومام",
+    "clues": [
+      "انعقد في 20 أوت 1956",
+      "نظم هيكلة جيش التحرير الوطني",
+      "أقر مبدأ القيادة الجماعية وأولوية الداخل على الخارج"
+    ],
+    "points": 0,
+    "note": "الثورة",
+    "image": "",
+    "group": "c_soummam"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "question": "",
+    "answer": "لالة فاطمة نسومر",
+    "clues": [
+      "شخصية نسائية من المقاومة الشعبية الجزائرية",
+      "قاومت الاستعمار الفرنسي في القرن 19",
+      "ارتبط اسمها بمنطقة القبائل ومعركة تازروت"
+    ],
+    "points": 0,
+    "note": "المقاومة",
+    "image": "",
+    "group": "c_fatma"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "question": "",
+    "answer": "عين تيوت",
+    "clues": [
+      "موقع طبيعي معروف بولاية سعيدة",
+      "يشتهر بمياهه المعدنية",
+      "يعد من معالم الاستشفاء والسياحة المحلية"
+    ],
+    "points": 0,
+    "note": "سعيدة",
+    "image": "",
+    "group": "c_tiout"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "question": "",
+    "answer": "الخط العربي",
+    "clues": [
+      "فن جميل يستعمل في تزيين المساجد والمخطوطات",
+      "له أنماط مثل الكوفي والنسخ والثلث",
+      "يظهر كثيرا إلى جانب الزليج في العمارة الإسلامية"
+    ],
+    "points": 0,
+    "note": "الفن الإسلامي",
+    "image": "",
+    "group": "c_calligraphy"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "question": "ما اسم هذا المعلم التاريخي بالجزائر العاصمة؟",
+    "answer": "مقام الشهيد",
+    "clues": [],
+    "points": 0,
+    "note": "معلم وطني",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Martyrs_Memorial._Algiers%2C_Algeria.jpg/640px-Martyrs_Memorial._Algiers%2C_Algeria.jpg",
+    "group": "cam_makam"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "question": "ما اسم هذا الفن التقليدي الظاهر في الصورة؟",
+    "answer": "الزليج",
+    "clues": [],
+    "points": 0,
+    "note": "الزليج",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Zellige-Marrakesh-1.JPG/640px-Zellige-Marrakesh-1.JPG",
+    "group": "cam_zellige"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "question": "من هو هذا القائد التاريخي الجزائري؟",
+    "answer": "الأمير عبد القادر",
+    "clues": [],
+    "points": 0,
+    "note": "تاريخ الجزائر",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Abd_al-Qadir.jpg/480px-Abd_al-Qadir.jpg",
+    "group": "cam_emir"
+  },
+  {
+    "round": "camera",
+    "category": "kibar",
+    "question": "ما اسم هذا الموقع الأثري الروماني المصنف عالميا؟",
+    "answer": "تيمقاد",
+    "clues": [],
+    "points": 0,
+    "note": "تراث الجزائر",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Timgad_Trajan.jpg/640px-Timgad_Trajan.jpg",
+    "group": "cam_timgad"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "question": "في أي سنة اندلعت مقاومة الأمير عبد القادر ضد الاحتلال الفرنسي؟",
+    "answer": "1832",
+    "clues": [],
+    "points": 25,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "tb1"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "question": "كم سنة دامت المقاومة المسلحة للأمير عبد القادر تقريبا؟",
+    "answer": "15 سنة (1832-1847)",
+    "clues": [],
+    "points": 25,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "tb2"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "question": "أين نفي الأمير عبد القادر بعد استسلامه سنة 1847 قبل إطلاق سراحه؟",
+    "answer": "إلى فرنسا (ثم إلى دمشق)",
+    "clues": [],
+    "points": 25,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "tb3"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "question": "ما اسم الولاية التاريخية التي كانت منطقة سعيدة تابعة لها أثناء الثورة؟",
+    "answer": "الولاية الخامسة التاريخية",
+    "clues": [],
+    "points": 25,
+    "note": "الثورة التحريرية",
+    "image": "",
+    "group": "tb4"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "nachia",
+    "question": "من هو بطل الثورة التحريرية الملقب بعقيد السي عمر؟",
+    "answer": "سي الحواس",
+    "clues": [],
+    "points": 25,
+    "note": "الثورة",
+    "image": "",
+    "group": "tb5"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "shabab",
+    "question": "ما اسم المعركة الكبرى التي خاضها الأمير عبد القادر في منطقة سعيدة سنة 1844؟",
+    "answer": "معركة سيدي إبراهيم (أو معارك الضاية)",
+    "clues": [],
+    "points": 25,
+    "note": "سعيدة",
+    "image": "",
+    "group": "tb6"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "shabab",
+    "question": "في أي سنة أقيم مؤتمر الصومام؟",
+    "answer": "1956",
+    "clues": [],
+    "points": 25,
+    "note": "الثورة",
+    "image": "",
+    "group": "tb7"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "question": "ما اسم المدينة التي شهدت مجازر 8 ماي 1945 إلى جانب سطيف وقالمة؟",
+    "answer": "خراطة",
+    "clues": [],
+    "points": 25,
+    "note": "تاريخ الجزائر",
+    "image": "",
+    "group": "tb8"
+  }
 ];
 
 const defaultState = () => ({
@@ -653,7 +1307,7 @@ const S = Object.assign(defaultState(), LS('wanzar2_state', {}));
 const cfg = Object.assign(defaultCfg(), LS('wanzar2_cfg', {}));
 S.teams.forEach(t => { if (!t.token) t.token = uid() + uid(); });
 if (S.bankVer !== '4.0') { S.used = []; S.question = null; S.clueShown = 0; S.bankVer = '4.0'; LSset('wanzar2_state', S); }
-let bank = LS('wanzar33_bank', null) || ENRICHED_BANK.slice();
+let bank = LS('wanzar41_bank', null) || ENRICHED_BANK.slice();
 const save = () => LSset('wanzar2_state', S);
 const saveCfg = () => LSset('wanzar2_cfg', cfg);
 const tr = (k, ...a) => trL(S.lang, k, ...a);
@@ -1118,7 +1772,7 @@ if (VIEW === 'console') {
       Object.assign(S, defaultState(), d.S); S.bankVer = '4.0';
       S.teams.forEach(t => { if (!t.token) t.token = uid() + uid(); });
       if (d.cfg) Object.assign(cfg, d.cfg);
-      if (Array.isArray(d.bank) && d.bank.length) { bank = d.bank; LSset('wanzar33_bank', bank); }
+      if (Array.isArray(d.bank) && d.bank.length) { bank = d.bank; LSset('wanzar41_bank', bank); }
       save(); saveCfg(); syncCfgUI(); applyI18n(); renderAll(); applyBrandImage(S.bgUrl); publish(true); toast(tr('restoredOk'));
     } catch (e) { toast('❌ ' + e.message); }
   }
@@ -1148,7 +1802,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       const parsed = JSON.parse(raw).map(o => normQ(Object.assign({ round: activeRound, category: activeCat }, o))).filter(Boolean);
       if (!parsed.length) throw new Error('0 questions');
       bank = [...parsed, ...bank];
-      LSset('wanzar33_bank', bank);
+      LSset('wanzar41_bank', bank);
       renderBankInfo();
       toast(`✅ +${parsed.length} questions (${activeRound} / ${activeCat})`);
       $('#aiTopicIn').value = '';
@@ -1451,7 +2105,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const out = list.map(normQ).filter(Boolean);
     const ignored = Math.max(0, list.length - out.length);
     if (!out.length) { toast('❌ 0'); return; }
-    bank = out; S.used = []; S.question = null; LSset('wanzar33_bank', bank); save(); renderAll(); publish();
+    bank = out; S.used = []; S.question = null; LSset('wanzar41_bank', bank); save(); renderAll(); publish();
     toast(tr('importedReport', out.length, ignored));
   }
   function downloadTemplate() {
