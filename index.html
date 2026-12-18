@@ -459,7 +459,27 @@ ar: {
   goBtn: '⚡ اقرأ + افتح الجرس + المؤقت', answerNow: '🎤 دورك! فعّل الميكروفون في Jitsi وأجب الآن',
   testBuzz: '🧪 اختبار الجرس', testOn: 'وضع اختبار الجرس: اطلب من كل فريق الضغط (بدون نقاط).', testAgain: '↺ اختبار جديد', testEnd: '■ إنهاء الاختبار',
     connected: (n, t) => `${n}/${t} متصلة الآن (من ${t} مشاركة)`, restoreAuto: '↺ آخر نسخة تلقائية', autoRestored: 'تمت استعادة النسخة التلقائية', noAuto: 'لا توجد نسخة تلقائية',
-  shortcuts: 'اختصارات: N السؤال التالي · G اقرأ+جرس+مؤقت · B جرس · R تصفير · T مؤقت · P الإجابة · 1-7 نقاط · Shift+1-7 خطأ'
+  shortcuts: 'اختصارات: N السؤال التالي · G اقرأ+جرس+مؤقت · B جرس · R تصفير · T مؤقت · P الإجابة · 1-7 نقاط · Shift+1-7 خطأ',
+  qtype_carote3d: 'خرائط 3D : طائرة كاميرا تطير نحو موقع ؛ تحديد الولاية / المدينة / المعالم التاريخية',
+  qtype_help_carote3d: '_site ciblé : les équipes doivent identifier la wilaya, la ville ou le site historique montré.',
+  qtype_objet3d: 'Objets 3D : Objet/monument tournant avec révélation progressive (flou → net, rotation, zoom).',
+  qtype_help_objet3d: '_indices = angles de caméra progressive.',
+  qtype_puzzle: 'Puzzle image : Image découpée en tuiles qui se retournent une par une.',
+  qtype_help_puzzle: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
+  qtype_chronologie: 'Chronologie : Frise temporelle interactive à glisser-déposer.',
+  qtype_help_chronologie: 'Glisser les événements dans le bon ordre ; effet de validation animé.',
+  qtype_qcm3d: 'QCM 3D : 4 choix en cubes/cartes 3D qui se retournent ; révélation avec particules.',
+  qtype_help_qcm3d: 'Option « 50/50 » : deux choix explosent.',
+  qtype_motcache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
+  qtype_help_motcache: 'Support RTL correct (lettres arabes liées).',
+  qtype_audio: 'Audio devine : Extrait sonore (hymne, poème, cri d\'animal) avec visualiseur de spectre.',
+  qtype_help_audio: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
+  qtype_vfduel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
+  qtype_help_vfduel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
+  qtype_assoc: 'Association : Relier deux colonnes (personnage ↔ événement, wilaya ↔ monument) avec lignes animées.',
+  qtype_help_assoc: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
+  qtype_cr: 'Compte à rebours dramatique : Anneau 3D, accélération sonore et pulsation dans les 3 dernières secondes.',
+  qtype_help_cr: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
 },
 fr: {
   sub: 'Console animateur — compétition des bibliothèques de Saïda (6 sites)',
@@ -504,7 +524,27 @@ fr: {
   goBtn: '⚡ Lire + buzzer + chrono', answerNow: '🎤 À VOUS ! Activez votre micro dans Jitsi et répondez',
   testBuzz: '🧪 Test du buzzer', testOn: 'Mode test : demandez à chaque équipe d’appuyer (sans points).', testAgain: '↺ Nouveau test', testEnd: '■ Terminer le test',
   connected: (n, t) => `${n}/${t} connectées maintenant (sur ${t} inscrites)`, restoreAuto: '⏪ Dernière sauvegarde auto', autoRestored: 'Sauvegarde automatique restaurée', noAuto: 'Aucune sauvegarde automatique',
-  shortcuts: 'Raccourcis : N suivante · G lire+buzzer+chrono · B buzzer · R reset · T chrono · P réponse · 1-7 points · Maj+1-7 faux'
+  shortcuts: 'Raccourcis : N suivante · G lire+buzzer+chrono · B buzzer · R reset · T chrono · P réponse · 1-7 points · Maj+1-7 faux',
+  qtype_carote3d: 'Carte 3D : Vol de caméra vers un lieu ; les équipes doivent identifier la wilaya, la ville ou le site historique.',
+  qtype_help_carote3d: 'Lieu ciblé : les équipes doivent identifier la wilaya, la ville ou le site montré.',
+  qtype_objet3d: 'Objet 3D : Objet/monument tournant avec révélation progressive (flou → net, rotation, zoom).',
+  qtype_help_objet3d: 'Angles de caméra progressifs comme indices.',
+  qtype_puzzle: 'Puzzle image : Image découpée en tuiles qui se retournent une par une.',
+  qtype_help_puzzle: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
+  qtype_chronologie: 'Chronologie : Frise temporelle interactive à glisser-déposer.',
+  qtype_help_chronologie: 'Glisser les événements dans le bon ordre ; effet de validation animé.',
+  qtype_qcm3d: 'QCM 3D : 4 choix en cubes/cartes 3D qui se retournent ; révélation avec particules.',
+  qtype_help_qcm3d: 'Option « 50/50 » : deux choix explosent.',
+  qtype_motcache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
+  qtype_help_motcache: 'Support RTL correct (lettres arabes liées).',
+  qtype_audio: 'Audio devine : Extrait sonore (hymne, poème, cri d\'animal) avec visualiseur de spectre animé.',
+  qtype_help_audio: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
+  qtype_vfduel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
+  qtype_help_vfduel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
+  qtype_assoc: 'Association : Relier deux colonnes (personnage ↔ événement, wilaya ↔ monument) avec lignes animées.',
+  qtype_help_assoc: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
+  qtype_cr: 'Compte à rebours dramatique : Anneau 3D, accélération sonore et pulsation dans les 3 dernières secondes.',
+  qtype_help_cr: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
 }
 };
 const trL = (lang, k, ...a) => { const v = (DICT[lang] || DICT.ar)[k] ?? DICT.ar[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
@@ -1273,16 +1313,845 @@ const ENRICHED_BANK = [
     "image": "",
     "group": "tb7"
   },
-  {
+{
     "round": "tiebreaker",
     "category": "kibar",
-    "question": "ما اسم المدينة التي شهدت مجازر 8 ماي 1945 إلى جانب سطيف وقالمة؟",
+    "question": "ما اسم المدينة التي شهدت مجازر 8 ماي 1945 إلى جانب سطيف وطلبمة؟",
     "answer": "خراطة",
     "clues": [],
     "points": 25,
     "note": "تاريخ الجزائر",
     "image": "",
     "group": "tb8"
+  },
+  /* --- Nouvelles questions types 3D interactifs --- */
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "carte_3d",
+    "verifie": false,
+    "question": "",
+    "answer": "Tamanrasset",
+    "clues": [
+      "Wilaya la plus au sud de l'Algérie, connue pour le mont Tahat",
+      "Altitude moyenne de plus de 1 300 mètres",
+      "Ville oasis célèbre pour son soleil et ses pics enneigés"
+    ],
+    "points": 30,
+    "note": "Géographie Algérie",
+    "image": "",
+    "group": "car3d1"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "carte_3d",
+    "verifie": false,
+    "question": "Quel est le nom de cette wilaya algérienne vue du ciel ?",
+    "answer": "Tébessa",
+    "clues": [
+      "Wilaya du nord-est de l'Algérie",
+      "Connue pour ses ruines romaines de Thysdrus",
+      "Frontière avec la Tunisie"
+    ],
+    "points": 15,
+    "note": "Géographie",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Thysdrus_Colosse.jpg/640px-Thysdrus_Colosse.jpg",
+    "group": "car3d2"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "objet_3d",
+    "verifie": false,
+    "question": "",
+    "answer": "Mausolée royal numide",
+    "clues": [
+      "Monument funéraire antique de la civilisation numide",
+      "Situé à proximité de Tamanrasset",
+      "Architecture en pierre calcaire avec toit conique"
+    ],
+    "points": 10,
+    "note": "Patrimoine préhistorique",
+    "image": "",
+    "group": "obj3d1"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "objet_3d",
+    "verifie": false,
+    "question": "Identifiez ce monument algérien emblématique qui tourne lentement.",
+    "answer": "Mémorial des Martyrs (Maqam Echahid)",
+    "clues": [
+      "Monument situé à Alger",
+      "Inauguré en 1982",
+      "Représente trois ailes s'élevant vers le ciel"
+    ],
+    "points": 15,
+    "note": "Symbole national",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Martyrs_Memorial._Algiers%2C_Algeria.jpg/640px-Martyrs_Memorial._Algiers%2C_Algeria.jpg",
+    "group": "obj3d2"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "type": "puzzle_image",
+    "verifie": false,
+    "question": "",
+    "answer": "Drapeau de l'Algérie",
+    "clues": [
+      "Trois couleurs : vert, blanc, rouge",
+      "Une croissante et une étoile",
+      "Symbolise l'indépendance nationale"
+    ],
+    "points": 10,
+    "note": "Symbole national",
+    "image": "https://upload.wikimedia.org/wikipedia/en/flag/Algeria",
+    "group": "puz1"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "puzzle_image",
+    "verifie": false,
+    "question": "",
+    "answer": "Portrait d'Amir Abdelkader",
+    "clues": [
+      "Leader de la résistance algérienne au XIXe siècle",
+      "Connu pour sa chevalerie et sa sagesse",
+      "Exilé au Maroc puis en Turquie"
+    ],
+    "points": 20,
+    "note": "Histoire Algérie",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Abd_al-Qadir.jpg/480px-Abd_al-Qadir.jpg",
+    "group": "puz2"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "puzzle_image",
+    "verifie": false,
+    "question": "Reconstituez ce puzzle pour découvrir l'image.",
+    "answer": "Ville de Constantine",
+    "clues": [
+      "Ville des ponts célèbre",
+      "Située sur une falaise sur l'oued el-Kebir",
+      "Ancienne capitale culturelle de l'Algérie"
+    ],
+    "points": 25,
+    "note": "Géographie",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Constantine_vue_depuis_le_ciel.jpg/640px-Constantine_vue_depuis_le_ciel.jpg",
+    "group": "puz3"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "type": "chronologie",
+    "verifie": false,
+    "question": "",
+    "answer": "Révolution nationale",
+    "clues": [
+      "Événement déclenché le 1er novembre 1954",
+      "A duré 7 ans et demi jusqu'en 1962",
+      "A conduit à l'indépendance de l'Algérie"
+    ],
+    "points": 25,
+    "note": "Histoire nationale",
+    "image": "",
+    "group": "chro1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "chronologie",
+    "verifie": false,
+    "question": "",
+    "answer": "Indépendance Algérie",
+    "clues": [
+      "Célébrée le 5 juillet 1962",
+      "Suite à la guerre de libération",
+      "Signature des accords d'Évian en 1962"
+    ],
+    "points": 10,
+    "note": "Dates clés",
+    "image": "",
+    "group": "chro2"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "chronologie",
+    "question": "",
+    "answer": "Conférence de Casablanca",
+    "clues": [
+      "S'est tenue en octobre 1961",
+      "Réunion de chefs d'État africains",
+      "Discussion sur la libération du Sud-Ouest africain"
+    ],
+    "points": 20,
+    "note": "Histoire africaine",
+    "image": "",
+    "group": "chro3"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "qcm_3d",
+    "verifie": false,
+    "question": "Quelle est la capitale de l'Algérie ?",
+    "choices": [
+      {"label": "Alger", "correct": true},
+      {"label": "Oran", "correct": false},
+      {"label": "Constantine", "correct": false},
+      {"label": "Annaba", "correct": false}
+    ],
+    "answer": "Alger",
+    "clues": [
+      "Ville côtière du nord",
+      "Fraîcheur administrative du pays",
+      "Située sur la baie d'Alger"
+    ],
+    "points": 30,
+    "note": "Géographie",
+    "image": "",
+    "group": "qcm3d1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "qcm_3d",
+    "verifie": false,
+    "question": "Quel est le plus long fleuve d'Afrique ?",
+    "choices": [
+      {"label": "Nil", "correct": true},
+      {"label": "Congo", "correct": false},
+      {"label": "Niger", "correct": false},
+      {"label": " Zambèze", "correct": false}
+    ],
+    "answer": "Nil",
+    "clues": [
+      "Parcourt 6 650 km",
+      "S'écoule du sud au nord",
+      "Forme un delta en Méditerranée"
+    ],
+    "points": 10,
+    "note": "Géographie mondiale",
+    "image": "",
+    "group": "qcm3d2"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "qcm_3d",
+    "question": "Quel sport est le plus pratiqué en Algérie ?",
+    "choices": [
+      {"label": "Football", "correct": true},
+      {"label": "Basket-ball", "correct": false},
+      {"label": "Volley-ball", "correct": false},
+      {"label": "Tennis", "correct": false}
+    ],
+    "answer": "Football",
+    "clues": [
+      "Équipe nationale très suivie",
+      "Ligue professionnelle très populaire",
+      "Tournois dans toutes les villes"
+    ],
+    "points": 20,
+    "note": "Sport",
+    "image": "",
+    "group": "qcm3d3"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "mot_cache",
+    "question": "",
+    "answer": "Algérie",
+    "clues": [
+      "Pays d'Afrique du Nord",
+      "6 lettres arabes",
+      "Commence par alif-lam"
+    ],
+    "points": 10,
+    "note": "Culture générale",
+    "image": "",
+    "group": "mot1"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "mot_cache",
+    "question": "Devoilez les lettres pour former un mot français : _ _ _ _ _ _",
+    "answer": "Paris",
+    "clues": [
+      "Capale de la France",
+      "Ville lumière",
+      "Tour Eiffel"
+    ],
+    "points": 15,
+    "note": "Culture générale",
+    "image": "",
+    "group": "mot2"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "mot_cache",
+    "question": "",
+    "answer": "Islam",
+    "clues": [
+      "Religion monothéiste",
+      "5 piliers fondamentaux",
+      "Plus de 1,8 milliard de croyants"
+    ],
+    "points": 20,
+    "note": "Religion",
+    "image": "",
+    "group": "mot3"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "audio_devine",
+    "question": "Écoutez cet extrait et identifiez la source.",
+    "answer": "Hymne national algérien",
+    "clues": [
+      "Chant patriotique officiel",
+      "Paroles de Moufdi Zaki",
+      "Mélodie célèbre lors des cérémonies officielles"
+    ],
+    "points": 25,
+    "note": "Symboles nationaux",
+    "image": "",
+    "group": "aud1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "audio_devine",
+    "question": "Identifiez ce célèbre poème arabe lu lors des événements culturels.",
+    "answer": "Poème de Ibn Khaldoun",
+    "clues": [
+      "Auteur historique du Muqaddima",
+      "Œuvre majeure de la historiographie arabe",
+      "Lu lors des académies culturelles"
+    ],
+    "points": 10,
+    "note": "Sciences humaines",
+    "image": "",
+    "group": "aud2"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "vrai_faux_duel",
+    "question": "Vrai ou faux : La ville de Timgad a été fondée par les Romains au Ier siècle après J.-C.",
+    "answer": "vrai",
+    "clues": [
+      "Site archéologique classé à l'UNESCO",
+      "Fondée par l'empereur Trajan",
+      "Située dans la wilaya de Constantine"
+    ],
+    "points": 15,
+    "note": "Histoire romaine",
+    "image": "",
+    "group": "vfd1"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "type": "vrai_faux_duel",
+    "question": "Vrai ou faux : Le zellige est une forme d'artisanat marocain qui n'existe pas en Algérie.",
+    "answer": "faux",
+    "clues": [
+      "Le zellige existe aussi en Algérie",
+      "Présent dans l'architecture algérienne ancienne",
+      "Utilisé dans les mosquées et palais"
+    ],
+    "points": 10,
+    "note": "Patrimoine partagé",
+    "image": "",
+    "group": "vfd2"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "type": "vrai_faux_duel",
+    "question": "Vrai ou faux : L'oasis de Tozez se trouve dans la wilaya de Tamanrasset.",
+    "answer": "faux",
+    "clues": [
+      "Tozez se trouve dans la wilaya d'Adrar",
+      "Tamanrasset est plus au sud",
+      "Les deux wilayas font partie du Sahara algérien"
+    ],
+    "points": 25,
+    "note": "Géographie Sahara",
+    "image": "",
+    "group": "vfd3"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "association",
+    "question": "",
+    "answer": "Mise en correspondance",
+    "clues": [
+      "Associer chaque personnage à son événement historique",
+      "Personnages : Amir Abdelkader, Lalla Fatma N'Soumer, Abdelhamid Ibn Badis",
+      "Événements : Guerre de 1830, Resistance populaire, Réforme religieuse"
+    ],
+    "points": 20,
+    "note": "Culture générale",
+    "image": "",
+    "group": "assoc1"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "type": "association",
+    "question": "",
+    "answer": "Wilaya ↔ Monument",
+    "clues": [
+      "Associer chaque wilaya à son monument emblématique",
+      "Wilayas : Saïda, Constantine, Tlemcen",
+      "Monuments : Château de Ben Aïssa, Mosquée de Sidi Boumediene, Mausolée de Sidi Bougara"
+    ],
+    "points": 15,
+    "note": "Géographie Algérie",
+    "image": "",
+    "group": "assoc2"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "association",
+    "question": "",
+    "answer": "Personnage ↔ Action",
+    "clues": [
+      "Associer chaque chef de résistance à son action célèbre",
+      "Personnages : Djoudi, Didouche Mourad, Lalla Setti",
+      "Actions : Fleur du combat, Déclencheur de la révolution, Poète de la résistance"
+    ],
+    "points": 25,
+    "note": "Histoire de la résistance",
+    "image": "",
+    "group": "assoc3"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "type": "compte_a_rebours_dramatique",
+    "question": "",
+    "answer": "Fin de la manche",
+    "clues": [
+      "Chronomètre activé à la fin de la partie",
+      "Pulsation accélérée dans les 3 dernières secondes",
+      "Sonnerie alerte pour signaler la fin"
+    ],
+    "points": 30,
+    "note": "Habillage final",
+    "image": "",
+    "group": "cr1"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "compte_a_rebours_dramatique",
+    "question": "",
+    "answer": "Dernière minute",
+    "clues": [
+      "Compte à rebours de 10 secondes",
+      "Effet visuel d'anneau qui diminue",
+      "Accélération sonore progressive"
+    ],
+    "points": 10,
+    "note": "Animation de fin",
+    "image": "",
+    "group": "cr2"
+  },
+  /* Questions supplémentaires pour atteindre 40+ */
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "carte_3d",
+    "verifie": false,
+    "question": "Quel est le nom de cette wilaya algérienne du centre vue du ciel ?",
+    "answer": "M'Sila",
+    "clues": [
+      "Wilaya du centre-est de l'Algérie",
+      "Connue pour ses oliveraies et ses anciennes ksour",
+      "Située sur les bords du fleuve Oued M'Sila"
+    ],
+    "points": 15,
+    "note": "Géographie",
+    "image": "",
+    "group": "car3d3"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "type": "objet_3d",
+    "verifie": false,
+    "question": "",
+    "answer": "Ksar traditionnel",
+    "clues": [
+      "Ancienne forteresse ou village fortifié",
+      "En pisé ou en argile séchée au soleil",
+      "Symboles de l'architecture pré-saharienne"
+    ],
+    "points": 10,
+    "note": "Architecture traditionnelle",
+    "image": "",
+    "group": "obj3d3"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "objet_3d",
+    "verifie": false,
+    "question": "Identifiez cet objet rituel algérien en rotation.",
+    "answer": "Mismar (encensoir traditionnel)",
+    "clues": [
+      "Utilisé lors des cérémonies religieuses",
+      "Fabriqué en laiton ou en cuivre",
+      "Design caractéristique de la région du Maghreb"
+    ],
+    "points": 15,
+    "note": "Traditions religieuses",
+    "image": "",
+    "group": "obj3d4"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "puzzle_image",
+    "verifie": false,
+    "question": "",
+    "answer": "Mille Algerien (Smalgh)",
+    "clues": [
+      "Plat traditionnel algérien à base de pâte séchée",
+      "Servi lors des grandes occasions familiales",
+      "Accompagné généralement de sauce tomate et oignon"
+    ],
+    "points": 20,
+    "note": "Patrimoine culinaire",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Couscous_alg%C3%A9rien.jpg/640px-Couscous_alg%C3%A9rien.jpg",
+    "group": "puz4"
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "type": "puzzle_image",
+    "verifie": false,
+    "question": "",
+    "answer": "Mausolée de Djerba",
+    "clues": [
+      "Site archéologique tuniso-algérien",
+      "Hypogée préhistorique classé à l'UNESCO",
+      "Découvert dans les années 1960"
+    ],
+    "points": 10,
+    "note": "Histoire régionale",
+    "image": "",
+    "group": "puz5"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "chronologie",
+    "verifie": false,
+    "question": "",
+    "answer": "Guerre d'Algérie",
+    "clues": [
+      "Conflit armé de 1954 à 1962",
+      "A fait plus d'1 million de martyrs",
+      "A conduit à l'indépendance totale"
+    ],
+    "points": 25,
+    "note": "Histoire nationale",
+    "image": "",
+    "group": "chro4"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "type": "chronologie",
+    "question": "",
+    "answer": "Révoltes de 1871",
+    "clues": [
+      "Soulèvement contre la colonisation française",
+      "Mené par Mokrane Ait Hamouda",
+      "Affected plusieurs wilayas du nord"
+    ],
+    "points": 10,
+    "note": "Histoire coloniale",
+    "image": "",
+    "group": "chro5"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "chronologie",
+    "question": "",
+    "answer": "Printemps berbère 1980",
+    "clues": [
+      " Série de manifestations en Algérie",
+      "Débuté en Kabylie en octobre 1980",
+      "Plaidoyer pour la reconnaissance culturelle"
+    ],
+    "points": 20,
+    "note": "Histoire récente",
+    "image": "",
+    "group": "chro6"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "qcm_3d",
+    "verifie": false,
+    "question": "Quel est le plus grand lac d'Algérie ?",
+    "choices": [
+      {"label": "Lac des Oiseaux", "correct": true},
+      {"label": "Lac de Tlemsen", "correct": false},
+      {"label": "Lac de Chott Meriem", "correct": false},
+      {"label": "Lac de Reprisse", "correct": false}
+    ],
+    "answer": "Lac des Oiseaux",
+    "clues": [
+      "Situé dans la wilaya de Mascara",
+      "Lac naturel d'eau douce",
+      "Refuge pour de nombreuses espèces d'oiseaux"
+    ],
+    "points": 30,
+    "note": "Géographie",
+    "image": "",
+    "group": "qcm3d4"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "qcm_3d",
+    "verifie": false,
+    "question": "Quelle est la devise de l'Algérie ?",
+    "choices": [
+      {"label": "Unité, liberté, travail", "correct": true},
+      {"label": "Paix et solidarité", "correct": false},
+      {"label": "Progrès et honneur", "correct": false},
+      {"label": "Dignité et patrie", "correct": false}
+    ],
+    "answer": "Unité, liberté, travail",
+    "clues": [
+      "Trois mots-clés de la République",
+      "Inscription sur le sceau national",
+      "Hymne national y fait référence"
+    ],
+    "points": 10,
+    "note": "Symboles nationaux",
+    "image": "",
+    "group": "qcm3d5"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "qcm_3d",
+    "question": "Quel est l'oiseau national de l'Algérie ?",
+    "choices": [
+      {"label": "Faucon", "correct": true},
+      {"label": "Aigle", "correct": false},
+      {"label": "Hibou", "correct": false},
+      {"label": "Corneille", "correct": false}
+    ],
+    "answer": "Faucon",
+    "clues": [
+      "Oiseau de proie présent dans tout le pays",
+      "Symbolise la force et la liberté",
+      "Protégé par la législation nationale"
+    ],
+    "points": 20,
+    "note": "Faune algérienne",
+    "image": "",
+    "group": "qcm3d6"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "mot_cache",
+    "verifie": false,
+    "question": "",
+    "answer": "Constantine",
+    "clues": [
+      "Ville des sept ponts",
+      "Située sur une falaise profonde",
+      "Capitale culturelle de l'Est algérien"
+    ],
+    "points": 10,
+    "note": "Géographie",
+    "image": "",
+    "group": "mot4"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "mot_cache",
+    "question": "Devoilez les lettres pour former un mot arabe : _ _ _ _ _ _ _",
+    "answer": "جزائر (Algérie)",
+    "clues": [
+      "Pays d'Afrique du Nord",
+      "Six lettres dans le mot arabe",
+      "Commence par alif followed by jim"
+    ],
+    "points": 15,
+    "note": "Culture générale",
+    "image": "",
+    "group": "mot5"
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "mot_cache",
+    "question": "",
+    "answer": "Christianisme",
+    "clues": [
+      "Religion monothéiste Abrahamique",
+      "Plus de 2,4 milliards de croyants dans le monde",
+      "Basé sur la vie et les enseignements de Jésus"
+    ],
+    "points": 20,
+    "note": "Religion comparée",
+    "image": "",
+    "group": "mot6"
+  },
+  {
+    "round": "camera",
+    "category": "all",
+    "type": "audio_devine",
+    "verifie": false,
+    "question": "Écoutez cet extrait et identifiez la source : célèbre poème de medieval arabe.",
+    "answer": "Poème de Ibn Abi al-Da'wa",
+    "clues": [
+      "Poème classique du patrimoine islamique",
+      "Souvent récité lors des rassemblements religieux",
+      "Thèmes de la nature et de la spiritualité"
+    ],
+    "points": 25,
+    "note": "Patrimoine islamique",
+    "image": "",
+    "group": "aud3"
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "vrai_faux_duel",
+    "verifie": false,
+    "question": "Vrai ou faux : La ville de Alger a été fondée par les Phéniciens vers 1000 avant J.-C.",
+    "answer": "vrai",
+    "clues": [
+      "Histoire ancienne de la capitale",
+      "Origines médiévales de la ville",
+      "Occupée par de nombreuses civilisations"
+    ],
+    "points": 15,
+    "note": "Histoire ancienne",
+    "image": "",
+    "group": "vfd4"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "type": "vrai_faux_duel",
+    "question": "Vrai ou faux : Le nombre de wilayas en Algérie est passé de 7 à 48 depuis l'indépendance.",
+    "answer": "vrai",
+    "clues": [
+      "Réorganisation administrative progressive",
+      "Nouvelle loi sur les wilayas en 1983",
+      "Création continue des nouvelles wilayas"
+    ],
+    "points": 10,
+    "note": "Administratif",
+    "image": "",
+    "group": "vfd5"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "type": "vrai_faux_duel",
+    "question": "Vrai ou faux : Le désert du Sahara algérien couvre plus de 80% du territoire national.",
+    "answer": "vrai",
+    "clues": [
+      "Le plus grand désert du monde par superficie",
+      "S'étend sur toute la région sud du pays",
+      "Ressources hydrauliques importantes"
+    ],
+    "points": 25,
+    "note": "Géographie Sahara",
+    "image": "",
+    "group": "vfd6"
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "association",
+    "question": "",
+    "answer": "Personnage ↔ Lieu emblématique",
+    "clues": [
+      "Associer chaque résistants à son lieu de bataille célèbre",
+      "Personnages : Joiailler, Si Lakhdar, Lalla Setti",
+      "Lieux : Mont Chelia, Mont Roknia, Col de"
+    ],
+    "points": 20,
+    "note": "Histoire locale",
+    "image": "",
+    "group": "assoc4"
+  },
+  {
+    "round": "warmup",
+    "category": "kibar",
+    "type": "association",
+    "question": "",
+    "answer": "Wilaya ↔ Ressource naturelle",
+    "clues": [
+      "Associer chaque wilaya à sa ressource principale",
+      "Wilayas : Tamanrasset (hydrocarbures), Ghardaïa (olives), Skikda (pétrole)",
+      "Ressources : Gaz, Phosphate, Agrumes"
+    ],
+    "points": 15,
+    "note": "Économie",
+    "image": "",
+    "group": "assoc5"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "all",
+    "type": "compte_a_rebours_dramatique",
+    "verifie": false,
+    "question": "",
+    "answer": "Fin d'animation",
+    "clues": [
+      "Habillage sonore et visuel de fin de partie",
+      "Pulsation cardiaque accélérée dans les 3 dernières secondes",
+      "Effet de lumière stroboscopique"
+    ],
+    "points": 30,
+    "note": "Animation dramatique",
+    "image": "",
+    "group": "cr3"
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "compte_a_rebours_dramatique",
+    "question": "",
+    "answer": "Temps imparti",
+    "clues": [
+      "Compte à rebours de départ de 5 secondes",
+      "Signal sonore de pré-attention",
+      "Affichage numérique grand format"
+    ],
+    "points": 10,
+    "note": "Configuration technique",
+    "image": "",
+    "group": "cr4"
   }
 ];
 
@@ -1601,16 +2470,17 @@ if (VIEW === 'console') {
     const isData = String(S.bgUrl || '').startsWith('data:');
     const hide = !!(isQ && q && !revealed);
     const jitsiUrl = `https://${cfg.domain}/${encodeURIComponent(cfg.room)}#config.prejoinPageEnabled=false&config.startWithAudioMuted=true&config.startWithVideoMuted=true`;
-    return Object.assign({
+return Object.assign({
       lang: S.lang, theme: S.theme, bgUrl: isData ? '' : (S.bgUrl || DEFAULT_BG), bgIsData: isData,
       jitsiEmbed: !!cfg.jitsiEmbed, jitsiUrl,
-      round: r.key, roundTitle: `${r.icon} ${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
+      round: r.key, roundTitle: `${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
       value: isQ ? currentValue() : 0,
       qText: isQ && q && !hide ? q.question : '',
       qImg: isQ && q && !hide ? (q.image || '') : '',
+      qType: isQ && q ? q.type || 'text' : 'text',
       clues: isQ && q && r.key === 'clues' && !hide ? q.clues.slice(0, S.clueShown) : [],
       ans: isQ && q && pubAnswer ? q.answer : '',
-      timer: { running: timer.running, remainingMs: timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.remaining, total: timer.total },
+      timer: { running: timer.running, remainingMs: timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.total },
       teams: S.teams.map(t => ({ id: t.id, name: t.name, points: t.points })),
       buzz: { open: buzz.open, order: buzz.order.slice(), locked: buzz.locked.slice(), openId: buzz.openId }
     }, isData && full ? { bgData: S.bgUrl } : {});
@@ -2033,6 +2903,22 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
         h += `<div class="qbox">`;
         if (q.question) h += `<div class="qtext">${esc(q.question)}</div>`;
         if (q.image) h += `<img class="qimg" src="${esc(q.image)}" alt="Question">`;
+        if (q.type) {
+          h += `<input type="hidden" id="qType" value="${esc(q.type)}">`;
+          h += `<div class="qtype-badge" style="margin-top:6px;font-size:.7rem;color:var(--mu);opacity:.8">${tr('qtype_' + q.type)}</div>`;
+        }
+        switch (q.type) {
+          case 'carte_3d': h += `<div class="qtype-carte3d" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🗺️</span> ${tr('qtype_help_carote3d')}</div>`; break;
+          case 'objet_3d': h += `<div class="qtype-objet3d" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔵</span> ${tr('qtype_help_objet3d')}</div>`; break;
+          case 'puzzle_image': h += `<div class="qtype-puzzle" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🧩</span> ${tr('qtype_help_puzzle')}</div>`; break;
+          case 'chronologie': h += `<div class="qtype-chrono" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">⏳</span> ${tr('qtype_help_chronologie')}</div>`; break;
+          case 'qcm_3d': h += `<div class="qtype-qcm3d" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">❓</span> ${tr('qtype_help_qcm3d')}</div>`; break;
+          case 'mot_cache': h += `<div class="qtype-motcache" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔤</span> ${tr('qtype_help_motcache')}</div>`; break;
+          case 'audio_devine': h += `<div class="qtype-audio" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔊</span> ${tr('qtype_help_audio')}</div>`; break;
+          case 'vrai_faux_duel': h += `<div class="qtype-vfduel" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">⚖️</span> ${tr('qtype_help_vfduel')}</div>`; break;
+          case 'association': h += `<div class="qtype-assoc" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">🔗</span> ${tr('qtype_help_assoc')}</div>`; break;
+          case 'compte_a_rebours': h += `<div class="qtype-cr" style="margin:8px 0;border:1px dashed var(--bd);border-radius:8;padding:8px;background:rgba(10,22,45,.3);min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-size:1.2rem;color:var(--ok)">⏲️</span> ${tr('qtype_help_cr')}</div>`; break;
+        }
         if (r.key === 'clues') {
           h += `<ol style="margin:8px 1.4em">${q.clues.map((c, i) => `<li style="opacity:${i < S.clueShown ? 1 : .35}">${esc(c)}</li>`).join('')}</ol>`;
           h += `<button class="btn" data-act="clue" ${S.clueShown >= q.clues.length ? 'disabled' : ''}>${esc(tr('showClue'))} (${S.clueShown}/${q.clues.length})</button> `;
@@ -2094,6 +2980,8 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const round = ROUND_ALIAS[String(o.round || '').trim().toLowerCase()];
     if (!round || !String(o.answer || '').trim()) return null;
     const clues = Array.isArray(o.clues) ? o.clues : [o.clue1, o.clue2, o.clue3];
+    const type = String(o.type || '').trim().toLowerCase() || 'text';
+    const verifie = o.verifie || false;
     return {
       round,
       category: CAT_ALIAS[String(o.category || '').trim().toLowerCase()] || 'all',
@@ -2103,7 +2991,9 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       points: Number(o.points) || 0,
       note: String(o.note || o.source || '').trim(),
       image: String(o.image || o.img || '').trim(),
-      group: String(o.group || '').trim()
+      group: String(o.group || '').trim(),
+      type,
+      verifie
     };
   }
   function importBank(text) {
@@ -2123,7 +3013,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   }
   function downloadTemplate() {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const rows = [['round', 'category', 'question', 'answer', 'clue1', 'clue2', 'clue3', 'points', 'note', 'image', 'group'], ...ENRICHED_BANK.map(b => [b.round, b.category, b.question, b.answer, b.clues[0] || '', b.clues[1] || '', b.clues[2] || '', b.points || '', b.note || '', b.image || '', b.group || ''])];
+    const rows = [['round', 'category', 'question', 'answer', 'clue1', 'clue2', 'clue3', 'points', 'note', 'image', 'group', 'type'], ...ENRICHED_BANK.map(b => [b.round, b.category, b.question, b.answer, b.clues[0] || '', b.clues[1] || '', b.clues[2] || '', b.points || '', b.note || '', b.image || '', b.group || '', b.type || 'text'])];
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
     a.download = 'wanzar-questions-saida.csv'; a.click();
   }
