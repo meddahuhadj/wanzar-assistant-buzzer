@@ -96,6 +96,19 @@ label{display:block;font-size:.8rem;color:var(--mu);margin:6px 0 3px}
 .qnote{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(59,130,246,.14);border:1px dashed #3b82f6;font-size:.85rem}
 .ans{display:inline-block;padding:2px 10px;border-radius:8px;background:rgba(34,197,94,.22);border:1px solid var(--ok);margin-top:6px}
 .ans.hid{filter:blur(7px);cursor:pointer;user-select:none}
+.shortcuts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.78rem;color:var(--mu);line-height:1.55}
+.shortcuts .sc-head{font-weight:700;color:var(--mu)}
+.shortcuts .sc-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:rgba(56,189,248,.10);border:1px solid rgba(125,211,252,.22);unicode-bidi:isolate;white-space:nowrap}
+.shortcuts .sc-chip b{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;color:#bfe6ff}
+.answer-card{margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(16,73,48,.42),rgba(6,38,28,.50));border:1px solid rgba(52,211,153,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.answer-card.masked{border-style:dashed;background:linear-gradient(180deg,rgba(30,58,72,.42),rgba(8,25,36,.50))}
+.answer-card .ac-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.answer-card .ac-lbl{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#9ff0c8;font-weight:700}
+.answer-card.masked .ac-lbl{color:#9cc4d8}
+.answer-card .ac-val{margin-top:10px;font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:800;color:#eafff5;line-height:1.5;cursor:pointer}
+.answer-card.masked .ac-val{color:#8fb3c4;letter-spacing:.35em}
+.answer-card .ac-note{margin-top:8px;font-size:.8rem;color:#a7c7b9;display:inline-flex;align-items:center;gap:6px}
+.answer-card .ac-toggle{min-height:34px;padding:6px 12px}
 .timerbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .timerbox #ctimer{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;font-variant-numeric:tabular-nums;min-width:90px;color:#fff}
 .timerbox input{width:80px}
@@ -2641,7 +2654,7 @@ applyBrandImage(S.bgUrl);
 
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
-let answerVisible = false, revealed = false, pubAnswer = false;
+let answerVisible = true, revealed = false, pubAnswer = false;
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -3383,12 +3396,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     bank.forEach((q, i) => { if (q.round === r.key && !S.used.includes(i) && !(q.group && usedGroups.has(q.group)) && (S.catFilter === 'all' || q.category === 'all' || q.category === S.catFilter)) pool.push(i); });
     if (!pool.length) { toast(tr('noQ')); return; }
     const idx = pool[Math.floor(Math.random() * pool.length)];
-    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false;
+    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = true; revealed = false; pubAnswer = false;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderStage(); renderBankInfo(); publish();
   }
   function goRound(i) {
-    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false;
+    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = true; revealed = false; pubAnswer = false;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderRounds(); renderStage(); publish();
   }
@@ -3480,7 +3493,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const r = ROUNDS[S.roundIndex]; if (!QR(r)) return;
     if (!S.question) nextQuestion();
     const q = S.question; if (!q) return;
-    revealed = true; answerVisible = false; pubAnswer = false;
+    revealed = true; answerVisible = true; pubAnswer = false;
     let txt = q.question;
     if (r.key === 'clues') { if (S.clueShown === 0) S.clueShown = 1; txt = q.clues[S.clueShown - 1] || ''; }
     save();
@@ -3538,6 +3551,22 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     $('#roundsBar').innerHTML = ROUNDS.map((r, i) => `<button class="btn ${i === S.roundIndex ? 'sel' : ''}" data-act="round" data-i="${i}">${r.icon} ${esc(tr('r_' + r.key))}</button>`).join('');
   }
   function ruleText(r) { return r.pts === 0 ? tr('rule_none') : tr('rule_' + r.key); }
+  function shortcutsHtml() {
+    const raw = String(tr('shortcuts') || '').trim();
+    if (!raw) return '';
+    const chunks = raw.split('·').map(s => s.trim()).filter(Boolean);
+    let head = '';
+    if (chunks.length) {
+      const m = /^([^:]+):\s*(.*)$/.exec(chunks[0]);
+      if (m) { head = m[1].trim(); if (m[2]) chunks[0] = m[2]; else chunks.shift(); }
+    }
+    const key = /^([A-Za-z0-9]+(?:\+[A-Za-z0-9]+)*(?:-\d)?)\s+(.*)$/;
+    const chips = chunks.map(c => {
+      const m = key.exec(c);
+      return m ? `<span class="sc-chip"><b dir="ltr">${esc(m[1])}</b><span>${esc(m[2])}</span></span>` : `<span class="sc-chip">${esc(c)}</span>`;
+    }).join('');
+    return `<div class="shortcuts">${head ? `<span class="sc-head">⌨️ ${esc(head)}</span>` : ''}${chips}</div>`;
+  }
   function renderStage() {
     const r = ROUNDS[S.roundIndex], q = S.question, isQ = QR(r);
     let h = `<div class="row" style="justify-content:space-between"><h2>${r.icon} ${esc(tr('r_' + r.key))}</h2><span class="muted">${esc(ruleText(r))}</span></div>`;
@@ -3547,32 +3576,31 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       h += `<button class="btn primary" data-act="nextQ">${esc(tr('nextQ'))}</button>`;
     }
     h += '</div>';
-    if (isQ) h += `<p class="muted" style="margin-top:6px;font-size:.78rem">${esc(tr('shortcuts'))}</p>`;
+    if (isQ) h += shortcutsHtml();
     if (!isQ || !q) h += orderBarHtml();
     if (isQ) {
       if (!q) h += `<p class="muted" style="margin:12px 0">${esc(tr('noQuestion'))}</p>`;
       else {
+        const qtIcons = {carte_3d:'🗺️',objet_3d:'📦',puzzle_image:'🧩',chronologie:'📅',qcm_3d:'🎲',mot_cache:'🔤',audio_devine:'🔊',vrai_faux_duel:'🚪',association:'🔗',compte_a_rebours_dramatique:'⏳',compte_a_rebours:'⏳'};
+        const is3d = !!(q.type && qtIcons[q.type]);
         h += `<div class="qbox">`;
         if (q.question) h += `<div class="qtext">${esc(q.question)}</div>`;
         if (q.image) h += `<img class="qimg" src="${esc(q.image)}" alt="Question">`;
-        if (q.type && q.type !== 'text') {
+        if (is3d) {
+          const helpKey = 'qtype_help_' + q.type, help = tr(helpKey);
           h += `<input type="hidden" id="qType" value="${esc(q.type)}">`;
-          h += `<div class="qtype-badge" style="margin-top:6px;font-size:.7rem;color:var(--mu);opacity:.8">${tr('qtype_' + q.type)}</div>`;
-        }
-        switch (q.type) {
-          default: {
-            const icons={carte_3d:'🗺️',objet_3d:'📦',puzzle_image:'🧩',chronologie:'📅',qcm_3d:'🎲',mot_cache:'🔤',audio_devine:'🔊',vrai_faux_duel:'🚪',association:'🔗',compte_a_rebours_dramatique:'⏳',compte_a_rebours:'⏳'};
-            const ic=icons[q.type]||'✨';
-            const helpKey='qtype_help_'+q.type;
-            h += `<div class="qtype-anim qtype-${esc(q.type)}"><div class="qtype-anim-3d">${qTypeScene(q.type, q, false)}</div><div class="qtype-anim-meta"><span class="qtype-ic">${ic}</span><span>${tr(helpKey) || tr('qtype_'+q.type) || ''}</span></div></div>`;
-          } break;
+          h += `<div class="qtype-badge" style="margin-top:6px;font-size:.7rem;color:var(--mu);opacity:.8">${esc(tr('qtype_' + q.type))}</div>`;
+          h += `<div class="qtype-anim qtype-${esc(q.type)}"><div class="qtype-anim-3d">${qTypeScene(q.type, q, false)}</div><div class="qtype-anim-meta"><span class="qtype-ic">${qtIcons[q.type]}</span>${help && help !== helpKey ? `<span>${esc(help)}</span>` : ''}</div></div>`;
         }
         if (r.key === 'clues') {
           h += `<ol style="margin:8px 1.4em">${q.clues.map((c, i) => `<li style="opacity:${i < S.clueShown ? 1 : .35}">${esc(c)}</li>`).join('')}</ol>`;
           h += `<button class="btn" data-act="clue" ${S.clueShown >= q.clues.length ? 'disabled' : ''}>${esc(tr('showClue'))} (${S.clueShown}/${q.clues.length})</button> `;
         }
-        h += `<div style="margin-top:8px"><span class="muted">${esc(tr('answer'))}: </span><span class="ans ${answerVisible ? '' : 'hid'}" data-act="toggleAns">${esc(q.answer)}</span></div>`;
-        if (q.note) h += `<div class="qnote"><b>${esc(tr('noteLbl'))}:</b> ${esc(q.note)}</div>`;
+        h += `<div class="answer-card ${answerVisible ? '' : 'masked'}">
+          <div class="ac-head"><span class="ac-lbl">✅ ${esc(tr('answer'))}</span><button class="btn ac-toggle" data-act="toggleAns">${answerVisible ? '🙈' : '👁'}</button></div>
+          <div class="ac-val" data-act="toggleAns">${answerVisible ? esc(q.answer) : '••••••'}</div>
+          ${q.note ? `<div class="ac-note">📚 ${esc(q.note)}</div>` : ''}
+        </div>`;
         h += `<div class="row" style="margin-top:10px"><button class="btn primary" data-act="go">${esc(tr('goBtn'))}</button><button class="btn" data-act="aiRead">${esc(tr('aiRead'))}</button><button class="btn" data-act="ttsRead">${esc(tr('ttsRead'))}</button><button class="btn ${revealed ? 'sel' : ''}" data-act="reveal">${esc(revealed ? tr('hideBtn') : tr('revealBtn'))}</button><button class="btn ${pubAnswer ? 'sel' : ''}" data-act="pubAns">${esc(tr('pubAnsBtn'))}</button></div></div>`;
         h += `<div class="timerbox"><span class="muted">${esc(tr('timer'))}</span><span id="ctimer">${fmt(timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.remaining)}</span>
           <input type="number" id="tsec" min="3" max="600" value="${S.timerSec}"><span class="muted">${esc(tr('sec'))}</span>
