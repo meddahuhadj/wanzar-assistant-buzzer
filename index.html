@@ -2654,7 +2654,7 @@ applyBrandImage(S.bgUrl);
 
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
-let answerVisible = true, revealed = false, pubAnswer = false;
+let answerVisible = false, revealed = false, pubAnswer = false;
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -3140,7 +3140,7 @@ return Object.assign({
       round: r.key, roundTitle: `${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
       value: isQ ? currentValue() : 0,
       qText: isQ && q && !hide ? q.question : '',
-      qImg: isQ && q && !hide ? (q.image || '') : '',
+      qImg: isQ && q && !hide && !(isAutoImg(q.image) && !pubAnswer) ? (q.image || '') : '',
       qType: isQ && q ? q.type || 'text' : 'text',
       clues: isQ && q && r.key === 'clues' && !hide ? q.clues.slice(0, S.clueShown) : [],
       ans: isQ && q && pubAnswer ? q.answer : '',
@@ -3368,7 +3368,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function award(teamId, delta, reason) {
     const t = S.teams.find(x => x.id === teamId); if (!t || !delta) return;
     t.points += delta;
-    if (reason === 'correct' && delta > 0) { pubAnswer = true; buzz.open = false; clearTimeout(buzz.winT); buzz.winT = null; stopTimer(); }
+    if (reason === 'correct' && delta > 0) { pubAnswer = true; answerVisible = true; buzz.open = false; clearTimeout(buzz.winT); buzz.winT = null; stopTimer(); }
     S.log.push({ ts: Date.now(), teamId, team: t.name, round: ROUNDS[S.roundIndex].key, delta, reason });
     save(); autoBackup(); renderScores(); renderStage(); publish();
     if (reason === 'correct' && delta > 0 && cfg.aiComment) {
@@ -3396,12 +3396,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     bank.forEach((q, i) => { if (q.round === r.key && !S.used.includes(i) && !(q.group && usedGroups.has(q.group)) && (S.catFilter === 'all' || q.category === 'all' || q.category === S.catFilter)) pool.push(i); });
     if (!pool.length) { toast(tr('noQ')); return; }
     const idx = pool[Math.floor(Math.random() * pool.length)];
-    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = true; revealed = false; pubAnswer = false;
+    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderStage(); renderBankInfo(); publish();
   }
   function goRound(i) {
-    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = true; revealed = false; pubAnswer = false;
+    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderRounds(); renderStage(); publish();
   }
@@ -3493,7 +3493,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const r = ROUNDS[S.roundIndex]; if (!QR(r)) return;
     if (!S.question) nextQuestion();
     const q = S.question; if (!q) return;
-    revealed = true; answerVisible = true; pubAnswer = false;
+    revealed = true; answerVisible = false; pubAnswer = false;
     let txt = q.question;
     if (r.key === 'clues') { if (S.clueShown === 0) S.clueShown = 1; txt = q.clues[S.clueShown - 1] || ''; }
     save();
@@ -3524,7 +3524,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       case 'KeyB': if (QR(r) && S.question) openBuzz(); break;
       case 'KeyR': resetBuzz(); break;
       case 'KeyT': if (timer.running) stopTimer(); else if (QR(r) && S.question) { startTimer(Math.max(3, Number(S.timerSec) || 20)); renderStage(); } break;
-      case 'KeyP': if (QR(r) && S.question) { pubAnswer = !pubAnswer; renderStage(); publish(); } break;
+      case 'KeyP': if (QR(r) && S.question) { pubAnswer = !pubAnswer; answerVisible = pubAnswer; renderStage(); publish(); } break;
       case 'KeyF': toggleFullscreen(); break;
       case 'KeyL': { cfg.lightMode = !cfg.lightMode; if (cfg.lightMode) { cfg.animMode = 'reduced'; cfg.lightFx = false; } else { cfg.animMode = 'full'; } saveCfg(); syncCfgUI(); publish(); toast(cfg.lightMode ? (S.lang==='ar'?'الوضع الخفيف: مفعل':'Mode léger : activé') : (S.lang==='ar'?'الوضع الخفيف: متوقف':'Mode léger : désactivé')); break; }
       default: return;
@@ -3585,7 +3585,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
         const is3d = !!(q.type && qtIcons[q.type]);
         h += `<div class="qbox">`;
         if (q.question) h += `<div class="qtext">${esc(q.question)}</div>`;
-        if (q.image) h += `<img class="qimg" src="${esc(q.image)}" alt="Question">`;
+        if (q.image && (!isAutoImg(q.image) || answerVisible || pubAnswer)) h += `<img class="qimg" src="${esc(q.image)}" alt="Question">`;
         if (is3d) {
           const helpKey = 'qtype_help_' + q.type, help = tr(helpKey);
           h += `<input type="hidden" id="qType" value="${esc(q.type)}">`;
@@ -3651,6 +3651,13 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   }
   const ROUND_ALIAS = { warmup: 'warmup', 'إحماء': 'warmup', 'الإحماء': 'warmup', echauffement: 'warmup', 'échauffement': 'warmup', clues: 'clues', 'أدلة': 'clues', 'ثلاثة أدلة': 'clues', indices: 'clues', camera: 'camera', 'كاميرا': 'camera', tiebreaker: 'tiebreaker', 'حسم': 'tiebreaker', 'departage': 'tiebreaker', 'départage': 'tiebreaker' };
   const CAT_ALIAS = { all: 'all', '': 'all', 'الكل': 'all', tous: 'all', nachia: 'nachia', 'ناشئة': 'nachia', 'الناشئة': 'nachia', shabab: 'shabab', 'شباب': 'shabab', 'الشباب': 'shabab', kibar: 'kibar', 'كبار': 'kibar', 'الكبار': 'kibar' };
+  function isAutoImg(src) {
+    const s = String(src || '');
+    if (!/^data:image\/svg\+xml/i.test(s)) return false;
+    let d = s;
+    try { d = decodeURIComponent(s.replace(/^data:image\/svg\+xml[^,]*,/i, '')); } catch {}
+    return d.includes('WANZAR') && d.includes('Sa\u00efda');
+  }
   function makeBankImage(label, type) {
   const escXml = v => String(v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
   const t = escXml(type || 'text'), l = escXml(String(label || 'WANZAR').slice(0, 26));
@@ -3937,7 +3944,7 @@ function normQ(o) {
       case 'award': award(id, Number(b.dataset.v), Number(b.dataset.v) > 0 ? 'correct' : 'penalty'); break;
       case 'adj': award(id, Number(b.dataset.v), 'manual'); break;
       case 'reveal': revealed = !revealed; renderStage(); publish(); break;
-      case 'pubAns': pubAnswer = !pubAnswer; renderStage(); publish(); break;
+      case 'pubAns': pubAnswer = !pubAnswer; answerVisible = pubAnswer; renderStage(); publish(); break;
       case 'ttsRead': {
         const q = S.question; if (!q) break;
         const r = ROUNDS[S.roundIndex]; revealed = true;
