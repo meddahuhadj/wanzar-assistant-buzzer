@@ -183,14 +183,6 @@
     "artist": "Nora Mahfouf",
     "query": "Lac des oiseaux El Tarf"
   },
-  "aud3": {
-    "file": "aud3.jpg",
-    "title": "File:Nizami's Divan - Nasta'liq calligraphy style.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Nizami%27s_Divan_-_Nasta%27liq_calligraphy_style.jpg",
-    "license": "Public domain",
-    "artist": "Calligrapher: Abu al-Ma'ali (Abu al-Ma'ali 'Izz al-Din 'Abd al-Wahhab Zanjani (d. 606/1292), a disciple of Yaqut al-Musta'simi (Huart 1972, 82)) - Poet :Nizami (d. 614 H./1218 AD)",
-    "query": "File:Nizami's Divan - Nasta'liq calligraphy style.jpg"
-  },
   "saida_heritage_04": {
     "file": "saida_heritage_04.png",
     "title": "File:Quern Stone.png",
@@ -342,5 +334,29 @@
     "license": "CC BY-SA 3.0",
     "artist": "Bachounda",
     "query": "File:Alger - vue du Maqam E'chahid (Mémorial du Martyr) depuis la rue Didouche Mourad (2006).jpg"
+  },
+  "sci_culture_01_audio": {
+    "file": "audio/sci_culture_01.mp3",
+    "title": "File:The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
+    "license": "CC0",
+    "artist": "Atcovi",
+    "query": "audio"
+  },
+  "algerie_musique_01_audio": {
+    "file": "audio/algerie_musique_01.mp3",
+    "title": "File:Oud music by Andy R. Jordan 1V2 short.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_short.mp3",
+    "license": "CC BY-SA 3.0",
+    "artist": "Andy R. Jordan",
+    "query": "audio"
+  },
+  "aud3": {
+    "file": "aud3.jpg",
+    "title": "File:Birmingham Quran manuscript full.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_full.jpg",
+    "license": "Public domain",
+    "artist": "AnonymousUnknown author",
+    "query": "Quran manuscript"
   }
 }

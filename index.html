@@ -176,6 +176,10 @@ video.hid{display:none}
 @keyframes buzzWinPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes buzzWinGlow{0%,100%{box-shadow:0 0 10px rgba(74,222,128,.25)}50%{box-shadow:0 0 30px rgba(74,222,128,.6),0 0 0 6px rgba(74,222,128,.12)}}
 @keyframes buzzHit{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.3) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.pub-audio{display:flex;justify-content:center;margin:1vmin 0}
+.pub-audio-btn{font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:800;padding:.5em 1.5em;border-radius:999px;border:2px solid rgba(231,185,91,.65);background:linear-gradient(135deg,rgba(231,185,91,.28),rgba(25,185,178,.22));color:var(--wz-cream,#f7dca2);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pub-audio-btn:hover{border-color:var(--wz-gold,#e7b95b)}
+.pub-audio-btn:active{transform:scale(.97)}
 .pub-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1vmin;background:rgba(15,42,75,.75);backdrop-filter:blur(8px);padding:1.2vmin 1.6vmin;border-radius:18px;border:1px solid rgba(190,220,255,.25)}
 .sc{display:flex;align-items:center;gap:1vmin;font-size:clamp(.95rem,1.8vw,1.35rem);background:rgba(9,26,50,.55);padding:6px 12px;border-radius:12px}
 .sc .nm{width:44%;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -900,7 +904,7 @@ ar: {
   c_all: 'الكل', c_nachia: 'الناشئة', c_shabab: 'الشباب', c_kibar: 'الكبار', pts: 'نقطة', whoAmI: 'من أنا؟',
   answer: 'الإجابة', noteLbl: 'مرجع للمنشط', showAns: 'اضغط لإظهار الإجابة', showClue: 'إظهار الدليل التالي', aiRead: '🔊 WANZAR يقرأ', noQuestion: 'اختر السؤال التالي للبدء.',
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
-  timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
+  timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
@@ -967,7 +971,7 @@ fr: {
   c_all: 'Toutes', c_nachia: 'Jeunesse', c_shabab: 'Jeunes', c_kibar: 'Adultes', pts: 'pts', whoAmI: 'Qui suis-je ?',
   answer: 'Réponse', noteLbl: 'Note animateur', showAns: 'Cliquer pour voir la réponse', showClue: 'Révéler l’indice suivant', aiRead: '🔊 WANZAR lit', noQuestion: 'Choisissez la question suivante pour commencer.',
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
-  timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
+  timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
@@ -2182,7 +2186,8 @@ const ENRICHED_BANK = [
     "points": 25,
     "note": "Symboles nationaux",
     "image": "camera/aud1.png",
-    "group": "aud1"
+    "group": "aud1",
+    "audio": "camera/audio/aud1.mp3"
   },
   {
     "round": "warmup",
@@ -2621,17 +2626,18 @@ const ENRICHED_BANK = [
     "category": "all",
     "type": "audio_devine",
     "verifie": false,
-    "question": "Écoutez cet extrait et identifiez la source : célèbre poème de medieval arabe.",
-    "answer": "Poème de Ibn Abi al-Da'wa",
+    "question": "استمع: ما اسم الكتاب المقدس الذي تُتلى منه هذه الآيات؟",
+    "answer": "القرآن الكريم",
     "clues": [
       "Poème classique du patrimoine islamique",
       "Souvent récité lors des rassemblements religieux",
       "Thèmes de la nature et de la spiritualité"
     ],
     "points": 25,
-    "note": "Patrimoine islamique",
+    "note": "التراث الإسلامي",
     "image": "camera/aud3.jpg",
-    "group": "aud3"
+    "group": "aud3",
+    "audio": "camera/audio/aud3.mp3"
   },
   {
     "round": "clues",
@@ -3429,7 +3435,8 @@ const ENRICHED_BANK = [
     "note": "الموسيقى",
     "image": "camera/algerie_musique_01.jpg",
     "group": "algerie_musique_01",
-    "verifie": true
+    "verifie": true,
+    "audio": "camera/audio/algerie_musique_01.mp3"
   },
   {
     "round": "tiebreaker",
@@ -4501,7 +4508,8 @@ const ENRICHED_BANK = [
     "note": "الثقافة",
     "image": "camera/sci_culture_01.jpg",
     "group": "sci_culture_01",
-    "verifie": true
+    "verifie": true,
+    "audio": "camera/audio/sci_culture_01.mp3"
   },
   {
     "round": "tiebreaker",
@@ -5115,7 +5123,7 @@ function renderPublic(ps, el) {
   else if (ps.round === 'clues' && !qText) qText = L('whoAmI');
 
   const showJitsi = VIEW === 'display' && ps.jitsiEmbed && ps.jitsiUrl;
-  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.qText,ps.qImg,ps.qType,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name),showJitsi,ps.jitsiUrl,ps.timer.total>0]);
+  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name),showJitsi,ps.jitsiUrl,ps.timer.total>0]);
   const prevSig = el.dataset.sig;
   const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points));
   if (prevSig === sig && el.dataset.scoresSig !== scoresSig) {
@@ -5149,6 +5157,7 @@ function renderPublic(ps, el) {
       </div>`;
     }
   }
+  if (ps.audio) h += `<div class="pub-audio"><button id="pubAudioBtn" class="pub-audio-btn" type="button">&#9654; ${esc(L('playAudio'))}</button></div>`;
   if (ps.clues.length) h += `<ul class="pub-clues">${ps.clues.map((c, i) => `<li><b>${i + 1}.</b> ${esc(c)}</li>`).join('')}</ul>`;
   if (ps.ans) h += `<div class="pub-ans">&#10003; ${esc(ps.ans)}</div>`;
   if (ps.timer.total > 0) h += `<div class="pub-timer" id="pubTimer"><span id="pubTimerTxt"></span></div>`;
@@ -5179,6 +5188,17 @@ function renderPublic(ps, el) {
     }
   }
   el.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(() => n.classList.remove('bump'), 420); } });
+  const aBtn = el.querySelector('#pubAudioBtn');
+  let aEl = document.getElementById('pubAudioPlayer');
+  if (aBtn) {
+    if (!aEl) { aEl = document.createElement('audio'); aEl.id = 'pubAudioPlayer'; aEl.preload = 'auto'; document.body.appendChild(aEl); }
+    if (aEl.dataset.src !== ps.audio) { aEl.pause(); aEl.src = ps.audio; aEl.dataset.src = ps.audio; }
+    aBtn.onclick = () => {
+      if (aEl.paused) { aEl.currentTime = 0; aEl.play().catch(() => {}); aBtn.innerHTML = '&#10074;&#10074; ' + esc(L('pauseAudio')); }
+      else { aEl.pause(); aBtn.innerHTML = '&#9654; ' + esc(L('playAudio')); }
+    };
+    aEl.onended = () => { aBtn.innerHTML = '&#9654; ' + esc(L('playAudio')); };
+  } else if (aEl && !aEl.paused) aEl.pause();
   wzFxUpdate(ps);
   pubTick();
 }
@@ -5396,6 +5416,7 @@ return Object.assign({
       value: isQ ? currentValue() : 0,
       qText: isQ && q && !hide ? q.question : '',
       qImg: isQ && q && !hide && !(isAutoImg(q.image) && !pubAnswer) ? (q.image || '') : '',
+      audio: isQ && q && !hide ? (q.audio || '') : '',
       qType: isQ && q ? q.type || 'text' : 'text',
       clues: isQ && q && r.key === 'clues' && !hide ? q.clues.slice(0, S.clueShown) : [],
       ans: isQ && q && pubAnswer ? q.answer : '',
