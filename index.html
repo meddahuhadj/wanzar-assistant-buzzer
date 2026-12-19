@@ -152,6 +152,7 @@ video.hid{display:none}
 .pub-top{display:flex;justify-content:space-between;align-items:center;gap:2vmin;flex-wrap:wrap}
 .pub-brand{display:flex;align-items:center;gap:1.5vmin}
 .pub-round{font-size:clamp(1.3rem,3.2vw,2.6rem);font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.pub-year{display:block;margin-top:.15em;font-size:clamp(.7rem,1.5vw,1.05rem);font-weight:700;letter-spacing:.18em;color:var(--wz-gold-soft);opacity:.9;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .pub-val{font-size:clamp(1.1rem,2.6vw,2rem);background:#f59e0b;color:#1c1917;border-radius:999px;padding:.2em .9em;font-weight:800}
 .pub-layout{flex:1;display:flex;gap:2vmin;margin:1.5vmin 0;min-height:0}
 .pub-layout.with-jitsi .pub-stage-col{flex:1.15}
@@ -388,6 +389,7 @@ video.hid{display:none}
 @keyframes wzCurtainL{0%{transform:translateX(-105%)}20%{transform:translateX(0)}70%{transform:translateX(0)}100%{transform:translateX(-105%)}}
 @keyframes wzCurtainR{0%{transform:translateX(105%)}20%{transform:translateX(0)}70%{transform:translateX(0)}100%{transform:translateX(105%)}}
 @keyframes wzCurtainTitle{0%{opacity:0;transform:scale(.7) translateY(20px)}20%{opacity:1;transform:scale(1) translateY(0)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-10px)}}
+#wzCurtain .wz-curtain-sub{display:block;margin-top:10px;font-size:clamp(15px,1.8vw,28px);font-weight:700;letter-spacing:.22em;color:var(--wz-cream);text-shadow:0 2px 14px rgba(0,0,0,.65);opacity:.92}
 /* light mode (perf) */
 body.wz-lightfx #wzFx .wz-fx-zellige,body.wz-lightfx #wzFx .wz-fx-sheen{animation:none !important}
 body.wz-lightfx #wzFx canvas{display:none !important}
@@ -649,6 +651,7 @@ body.pubmode{overflow-x:hidden}
 </style>
 </head>
 <body>
+<div id="wzIntro" aria-hidden="true"><div class="wz-intro-glow"></div><div class="wz-intro-book"><img src="wanzar-speaking.jpg" alt="WANZAR"></div><div class="wz-intro-title"><span>SAÏDA</span><b>2026/2027</b></div></div>
 <div id="toast"></div>
 
 <!-- ================= CONSOLE ANIMATEUR ================= -->
@@ -807,7 +810,6 @@ body.pubmode{overflow-x:hidden}
 <div id="publicView" hidden>
   <div id="wzFx" aria-hidden="true"><div class="wz-fx-zellige"></div><div class="wz-fx-sheen"></div><canvas id="wzDust"></canvas><div class="wz-shockwave"></div></div>
   <div id="wzCurtain" aria-hidden="true"><div class="wz-curtain-l"></div><div class="wz-curtain-r"></div><div class="wz-curtain-title" id="wzCurtainTitle"></div></div>
-  <div id="wzIntro" aria-hidden="true"><div class="wz-intro-glow"></div><div class="wz-intro-book"><img src="wanzar-speaking.jpg" alt="WANZAR"></div><div class="wz-intro-title"><span>SAÏDA</span><b>2026</b></div></div>
   <div id="soundBanner" hidden></div>
   <div id="teamBar" hidden>
     <div class="teamhead">
@@ -4834,6 +4836,17 @@ function beepAll(freq, dur) { wzFxSfx(freq, dur, 'sine'); if (window.sendDisplay
 
 let wzFxState = null;
 function wzFxSettings() { try { return Object.assign({ animMode: 'full', lightFx: false, lightMode: false, sfxVolume: 0.5 }, JSON.parse(localStorage.getItem('wanzar2_cfg') || '{}')); } catch { return { animMode: 'full', lightFx: false, lightMode: false, sfxVolume: 0.5 }; } }
+function playIntro() {
+  const intro = $('#wzIntro');
+  if (!intro) return;
+  const dismiss = () => intro.classList.add('done');
+  if (wzFxSettings().animMode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) dismiss();
+  else {
+    intro.classList.add('play');
+    setTimeout(dismiss, 5200);
+    intro.addEventListener('click', dismiss, { once: true });
+  }
+}
 function wzFxSfx(freq, dur, type) {
   const cfg = wzFxSettings(); if (cfg.animMode === 'off' || cfg.sfxVolume <= 0) return;
   try {
@@ -4936,7 +4949,7 @@ function wzFxUpdate(ps) {
     const prevRound = root.dataset.roundKey || '';
     root.dataset.roundKey = roundKey;
     if (prevRound && prevRound !== roundKey && root.dataset.mode === 'full') {
-      const title = $('#wzCurtainTitle'); if (title) title.textContent = ps.roundTitle || '';
+      const title = $('#wzCurtainTitle'); if (title) title.innerHTML = `${esc(ps.roundTitle || '')}<span class="wz-curtain-sub">SAÏDA 2026/2027</span>`;
       curtain.classList.remove('play'); void curtain.offsetWidth; curtain.classList.add('play');
       clearTimeout(curtain._t); curtain._t = setTimeout(()=>curtain.classList.remove('play'), 1250);
       wzFxOud([392, 494, 587, 784]);
@@ -5093,7 +5106,7 @@ function renderPublic(ps, el) {
   if (prevSig === sig) { pubTick(); wzFxUpdate(ps); return; }
   el.dataset.sig = sig; el.dataset.scoresSig = scoresSig;
 
-  let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}</div></div>${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
+  let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div>${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
   h += `<div class="pub-layout ${showJitsi ? 'with-jitsi' : ''}"><div class="pub-stage-col">`;
   if (ps.final) { h += `<div class="pub-final-decor" aria-hidden="true"></div>`; h += podiumHtml(sorted, L); }
   if (qText) h += `<div class="pub-q" data-round="${esc(ps.round)}">${esc(qText)}</div>`;
@@ -5106,7 +5119,7 @@ function renderPublic(ps, el) {
       h += `<div class="pub-3d">
         <div class="wz3d-object ${first ? 'buzzed explore' : 'spin'}" id="wz3dObject">
           <div class="wz3d-back"></div><div class="wz3d-pages"></div>
-          <div class="wz3d-cover"><span>${first ? '&#9995;' : '&#128218;'}</span><strong>${first ? esc(first.name) : 'WANZAR<br>SAÏDA'}</strong></div>
+          <div class="wz3d-cover"><span>${first ? '&#9995;' : '&#128218;'}</span><strong>${first ? esc(first.name) : 'SAÏDA<br>2026/2027'}</strong></div>
         </div>
       </div>`;
     }
@@ -5170,18 +5183,7 @@ if (VIEW === 'display' || VIEW === 'team') {
   const reqWake = async () => { try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch {} };
   reqWake(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reqWake(); });
   document.addEventListener('pointerdown', () => { try { uiCtx = uiCtx || new (window.AudioContext || window.webkitAudioContext)(); uiCtx.resume(); } catch {} });
-  if (VIEW === 'display') {
-    const intro = $('#wzIntro');
-    if (intro) {
-      const dismiss = () => intro.classList.add('done');
-      if (wzFxSettings().animMode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) dismiss();
-      else {
-        intro.classList.add('play');
-        setTimeout(dismiss, 5200);
-        intro.addEventListener('click', dismiss, { once: true });
-      }
-    }
-  }
+  if (VIEW === 'display') playIntro();
   let lastPS = null;
   const onState = ps => { lastPS = ps; renderPublic(ps, pubEl); updateBuzzBtn(); };
 
@@ -5210,7 +5212,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       }
     });
     if (window.opener) window.opener.postMessage({ wanzar: 'hello' }, '*');
-    pubEl.innerHTML = `<div class="pub-stage-col" style="align-items:center"><img id="pubLogo" class="pub-logo" style="width:160px;height:160px" src="${esc(DEFAULT_BG)}" alt="Logo"><div class="pub-q">WANZAR — WILAYA DE SAÏDA</div></div>`;
+    pubEl.innerHTML = `<div class="pub-stage-col" style="align-items:center"><img id="pubLogo" class="pub-logo" style="width:160px;height:160px" src="${esc(DEFAULT_BG)}" alt="Logo"><div class="pub-q">SAÏDA 2026/2027</div></div>`;
   } else {
     window.addEventListener('beforeunload', e => { e.preventDefault(); e.returnValue = ''; });
     document.addEventListener('contextmenu', e => e.preventDefault());
@@ -5343,6 +5345,7 @@ function updateBuzzBtn() { if (typeof window.updateBuzzBtn === 'function') windo
 
 if (VIEW === 'console') {
   $('#consoleView').hidden = false;
+  playIntro();
   $('#fsConsoleBtn').onclick = toggleFullscreen;
   $('#consoleLogo').onclick = () => $('#bgFile').click();
   let displayWin = null;
