@@ -590,6 +590,35 @@ body.pubmode{overflow-x:hidden}
   .racer .rtrack i{left:calc(100% - 1.15em)}
 }
 
+/* ===== TABLETTES ÉQUIPES ===== */
+#buzzBtn{
+  position:relative;z-index:0;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  color:var(--wz-cream)!important;font-size:clamp(22px,4.6vw,44px);padding:clamp(44px,12vmin,110px) 18px;max-width:560px;margin-inline:auto;
+}
+#buzzBtn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  clip-path:polygon(50% 0%,63.01% 18.59%,85.36% 14.64%,81.41% 36.99%,100% 50%,81.41% 63.01%,85.36% 85.36%,63.01% 81.41%,50% 100%,36.99% 81.41%,14.64% 85.36%,18.59% 63.01%,0% 50%,18.59% 36.99%,14.64% 14.64%,36.99% 18.59%);
+  background:linear-gradient(135deg,#4b6270,#263a49);
+  transition:background .2s;
+}
+#buzzBtn.ready{color:#04251c!important;animation:none!important}
+#buzzBtn.ready::before{background:linear-gradient(135deg,#43e6b4,var(--wz-emerald));animation:wzStarPulse 1.15s ease-in-out infinite}
+@keyframes wzStarPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(43,189,143,.4))}50%{filter:drop-shadow(0 0 28px rgba(43,189,143,.95))}}
+#buzzBtn.mine{color:var(--wz-night)!important;animation:wzPressedPop .5s var(--wz-bounce)!important}
+#buzzBtn.mine::before{background:linear-gradient(135deg,var(--wz-gold-soft),var(--wz-gold))}
+#buzzBtn:active::before{transform:scale(.97)}
+.pressed-now{display:flex;align-items:center;justify-content:center;gap:2vmin;background:radial-gradient(circle at 50% 40%,rgba(231,185,91,.28),rgba(10,22,34,.85));border:2px solid var(--wz-gold);border-radius:18px;padding:2vmin;font-weight:900;color:var(--wz-gold-soft);animation:wzPressedPop .5s var(--wz-bounce) both}
+.pressed-now .hand{font-size:clamp(2.4rem,9vw,5rem);line-height:1}
+.pressed-now b{font-size:clamp(3rem,14vw,8rem);line-height:1;color:#fff;text-shadow:0 0 24px rgba(231,185,91,.8);font-variant-numeric:tabular-nums}
+.pressed-now i{font-style:normal;font-size:clamp(1rem,3.4vw,1.6rem);max-width:40%}
+@keyframes wzPressedPop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pubmode .pub-jitsi-col{border:3px solid transparent!important;border-image:var(--zellige-band) 8 round!important;box-shadow:0 0 0 1px rgba(231,185,91,.45),0 12px 32px rgba(0,0,0,.5)}
+#publicView[data-win="1"] .pub-jitsi-col{box-shadow:0 0 0 2px var(--wz-terracotta),0 12px 32px rgba(0,0,0,.5)}
+#publicView[data-win="2"] .pub-jitsi-col{box-shadow:0 0 0 2px var(--wz-emerald),0 12px 32px rgba(0,0,0,.5)}
+#publicView[data-win="3"] .pub-jitsi-col{box-shadow:0 0 0 2px var(--wz-gold),0 12px 32px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){#buzzBtn.ready::before{animation:none!important}.pressed-now{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -770,6 +799,7 @@ body.pubmode{overflow-x:hidden}
     <div id="teamQ" class="team-q" hidden></div>
     <div id="answerNow" class="answer-now" hidden></div>
     <button id="buzzBtn" disabled></button>
+    <div id="pressedNow" class="pressed-now" hidden></div>
     <div class="team-mini-rank" id="teamRankBar"></div>
   </div>
   <div id="pub" style="flex:1;display:flex;flex-direction:column"></div>
@@ -2850,7 +2880,7 @@ function wzFxUpdate(ps) {
   document.body.classList.toggle('wz-lightfx', !!cfg.lightMode || cfg.animMode === 'off');
   if (wzFxState && typeof wzFxState.ensure === 'function') wzFxState.ensure();
   const pv = $('#publicView');
-  if (pv) pv.classList.toggle('wz-winner', phase === 'winner');
+  if (pv) { pv.classList.toggle('wz-winner', phase === 'winner'); pv.dataset.win = root.dataset.win || ''; }
 
   const roundKey = String(ps.round || '') + '|' + String(ps.roundTitle || '');
   const curtain = $('#wzCurtain');
@@ -3124,7 +3154,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       const L = k => trL(ps.lang, k);
       document.documentElement.dir = ps.lang === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = ps.lang;
-      if (ps.buzz.open && ps.buzz.openId !== openSeen) { openSeen = ps.buzz.openId; openedAt = performance.now(); localPressed = false; beepLocal(660, 0.08); }
+      if (ps.buzz.open && ps.buzz.openId !== openSeen) { openSeen = ps.buzz.openId; openedAt = performance.now(); localPressed = false; beepLocal(660, 0.08); if (navigator.vibrate) navigator.vibrate([80, 40, 80]); }
       if (!ps.buzz.open) localPressed = false;
       const t = ps.teams.find(x => x.id === teamId);
       if (t) { $('#teamName').textContent = t.name; $('#teamScoreVal').textContent = t.points + ' ' + L('pts'); }
@@ -3140,11 +3170,16 @@ if (VIEW === 'display' || VIEW === 'team') {
 
       btn.classList.toggle('mine', rank >= 0);
       btn.classList.toggle('ready', ps.buzz.open && rank < 0 && !isLocked && !localPressed);
-      if (rank >= 0) { btn.disabled = true; btn.textContent = '⚡ ' + L('pressedTxt') + (rank + 1); }
+      if (rank >= 0) { btn.disabled = true; btn.textContent = '⚡ ' + (rank + 1); }
       else if (isLocked) { btn.disabled = true; btn.textContent = '🔒 ' + L('lockedTxt'); }
       else if (localPressed && ps.buzz.open) { btn.disabled = true; btn.textContent = '… ' + L('sentTxt'); }
       else if (ps.buzz.open) { btn.disabled = false; btn.textContent = '🔔 ' + L('pressTxt'); }
       else { btn.disabled = true; btn.textContent = '⏳ ' + L('waitTxt'); }
+      const pn = $('#pressedNow');
+      if (pn) {
+        if (rank >= 0) { pn.hidden = false; pn.innerHTML = `<span class="hand">✋</span><b>${rank + 1}</b><i>${esc(L('pressedTxt'))}</i>`; }
+        else pn.hidden = true;
+      }
 
       const an = $('#answerNow');
       if (rank === 0) {
