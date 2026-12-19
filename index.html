@@ -234,7 +234,11 @@ video.hid{display:none}
 .wz3d-cover{position:absolute;inset:0;background:linear-gradient(145deg,#f5bd55,#b75b24 60%,#733b2b);border:3px solid #ffe2a0;border-radius:7px 13px 13px 7px;box-shadow:inset 8px 0 12px #63361b66,8px 12px 22px #0008;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#42240f;text-align:center;padding:10px;backface-visibility:hidden}
 .wz3d-cover strong{font-size:16px;text-shadow:0 1px #fff5;line-height:1.2}.wz3d-cover span{font-size:34px;margin-bottom:6px}
 .wz3d-pages{position:absolute;top:5px;bottom:5px;left:-12px;width:14px;background:repeating-linear-gradient(0deg,#fff4d7 0 3px,#d8c39b 4px 5px);transform:rotateY(-90deg);transform-origin:right;border-radius:3px}
-.wz3d-back{position:absolute;inset:0;background:linear-gradient(135deg,#174e76,#0b253f);border:2px solid #8bdcf4;transform:translateZ(-13px);border-radius:8px}
+.wz3d-back{position:absolute;inset:0;background:linear-gradient(135deg,#174e76,#0b253f);border:2px solid #8bdcf4;transform:translateZ(-13px) rotateY(180deg);border-radius:8px;backface-visibility:hidden;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.wz3d-back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.wz3d-back b{position:relative;z-index:1;width:100%;padding:7px 2px;text-align:center;font-size:12px;letter-spacing:.05em;color:#fff6e6;background:linear-gradient(180deg,transparent,rgba(7,21,34,.88));text-shadow:0 1px 6px rgba(0,0,0,.85);font-family:'Amiri','Outfit',serif}
+.wz3d-back::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 35%,rgba(255,246,230,.28) 50%,transparent 65%);transform:translateX(-120%);animation:wzBackSheen 4.5s ease-in-out infinite}
+@keyframes wzBackSheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .wz3d-orbit{position:absolute;width:220px;height:90px;border:1px solid #4dd9ff99;border-radius:50%;transform:rotateX(68deg) rotateZ(-12deg);box-shadow:0 0 18px #16b9e855}
 .pub-3d{width:min(210px,40vw);height:175px;margin:2px auto 12px;display:grid;place-items:center;perspective:800px}
 .pub-3d .wz3d-object{transform:scale(.82) rotateX(-15deg) rotateY(-28deg)}
@@ -393,7 +397,7 @@ video.hid{display:none}
 /* light mode (perf) */
 body.wz-lightfx #wzFx .wz-fx-zellige,body.wz-lightfx #wzFx .wz-fx-sheen{animation:none !important}
 body.wz-lightfx #wzFx canvas{display:none !important}
-body.wz-lightfx .wz3d-object.spin,body.wz-lightfx .podium,body.wz-lightfx .pub-timer.low{animation:none !important}
+body.wz-lightfx .wz3d-object.spin,body.wz-lightfx .podium,body.wz-lightfx .pub-timer.low,body.wz-lightfx .wz3d-back::after{animation:none !important}
 body.wz-lightfx .qtype-anim-3d *{animation-duration:0s !important;transition-duration:0s !important}
 /* podium enhancement */
 .podium{perspective:1000px;transform-style:preserve-3d;animation:wzOrbitSlow 22s ease-in-out infinite alternate;gap:3vmin}
@@ -487,7 +491,7 @@ body.pubmode #publicView.wz-winner:before{opacity:.55;animation:wzWinnerFlash 1s
 .team-mini-rank .rank-pill.top1{border-color:var(--wz-gold);color:var(--wz-gold-soft)}
 #consoleView{position:relative;z-index:var(--wz-z-content)}
 @media (prefers-reduced-motion: reduce){
-  #wzFx .wz-fx-zellige,#wzFx .wz-fx-sheen,#wzFx .wz-shockwave,.podium,.pod .pb,.pod .pm,.pub-timer.low,#buzzBtn:not(:disabled):not(.mine),#wzCurtain .wz-curtain-l,#wzCurtain .wz-curtain-r,#wzCurtain .wz-curtain-title,.pub-q,.pub-champ{animation:none !important}
+  #wzFx .wz-fx-zellige,#wzFx .wz-fx-sheen,#wzFx .wz-shockwave,.podium,.pod .pb,.pod .pm,.pub-timer.low,#buzzBtn:not(:disabled):not(.mine),#wzCurtain .wz-curtain-l,#wzCurtain .wz-curtain-r,#wzCurtain .wz-curtain-title,.pub-q,.pub-champ,.wz3d-back::after{animation:none !important}
   #wzCurtain .wz-curtain-l,#wzCurtain .wz-curtain-r{display:none}
 }
 
@@ -683,8 +687,8 @@ body.pubmode{overflow-x:hidden}
     <div class="wz3d-stage">
       <div class="wz3d-orbit"></div>
       <div class="wz3d-object spin">
-        <div class="wz3d-back"></div><div class="wz3d-pages"></div>
-        <div class="wz3d-cover"><span>🏆</span><strong>SAÏDA<br>2026</strong></div>
+        <div class="wz3d-back"><img src="wanzar-speaking.jpg" alt=""><b>SAÏDA 2026/2027</b></div><div class="wz3d-pages"></div>
+        <div class="wz3d-cover"><span>🏆</span><strong>SAÏDA<br>2026/2027</strong></div>
       </div>
     </div>
   </section>
@@ -5118,7 +5122,7 @@ function renderPublic(ps, el) {
     } else {
       h += `<div class="pub-3d">
         <div class="wz3d-object ${first ? 'buzzed explore' : 'spin'}" id="wz3dObject">
-          <div class="wz3d-back"></div><div class="wz3d-pages"></div>
+          <div class="wz3d-back"><img src="wanzar-speaking.jpg" alt=""><b>SAÏDA 2026/2027</b></div><div class="wz3d-pages"></div>
           <div class="wz3d-cover"><span>${first ? '&#9995;' : '&#128218;'}</span><strong>${first ? esc(first.name) : 'SAÏDA<br>2026/2027'}</strong></div>
         </div>
       </div>`;
