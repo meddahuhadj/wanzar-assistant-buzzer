@@ -528,6 +528,68 @@ h1{background:linear-gradient(90deg,var(--wz-cream),var(--wz-gold),#8fdcbf);-web
 .brand-logo,.pub-logo,.team-logo{object-fit:cover;object-position:center 42%;border-color:var(--wz-gold)}
 .brand-logo{box-shadow:0 0 0 2px rgba(14,124,90,.35),0 8px 22px rgba(0,0,0,.45)}
 
+/* ===== SPECTACLE PUBLIC ===== */
+body.pubmode{overflow-x:hidden}
+#wzIntro{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(10,22,34,.72),rgba(6,14,23,.97));perspective:1200px;transition:opacity .8s ease,visibility .8s}
+#wzIntro.play{display:grid}
+#wzIntro.done{opacity:0;visibility:hidden;pointer-events:none}
+#wzIntro .wz-intro-glow{position:absolute;width:min(80vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(231,185,91,.30),transparent 60%);animation:wzIntroGlow 2.4s ease-out both}
+#wzIntro .wz-intro-book{position:relative;width:min(62vw,520px);aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:2px solid rgba(231,185,91,.6);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 80px rgba(231,185,91,.25);transform-origin:center;animation:wzBookOpen 2.4s var(--wz-ease) both}
+#wzIntro .wz-intro-book img{width:100%;height:100%;object-fit:cover;display:block}
+#wzIntro .wz-intro-book::after{content:"✦ ✧ ✦";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(2rem,6vw,5rem);color:var(--wz-gold-soft);text-shadow:0 0 30px rgba(231,185,91,.9);animation:wzStarsBurst 2.2s .5s ease-out both;pointer-events:none}
+#wzIntro .wz-intro-title{position:absolute;bottom:12vh;font-family:'Amiri','Outfit',serif;font-size:clamp(3rem,9vw,8rem);font-weight:700;color:var(--wz-cream);letter-spacing:.06em;text-shadow:0 4px 30px rgba(0,0,0,.8);animation:wzTitleIn 1.2s 1.4s var(--wz-bounce) both}
+#wzIntro .wz-intro-title b{color:var(--wz-gold);margin-inline-start:.25em}
+@keyframes wzBookOpen{0%{transform:rotateX(55deg) scale(.55);opacity:0;filter:brightness(.4)}45%{opacity:1}70%{transform:rotateX(0) scale(1.02);filter:brightness(1.25)}100%{transform:rotateX(0) scale(1);filter:brightness(1)}}
+@keyframes wzIntroGlow{0%{transform:scale(.2);opacity:0}50%{opacity:1}100%{transform:scale(1.6);opacity:.35}}
+@keyframes wzStarsBurst{0%{opacity:0;transform:scale(.2) rotate(-20deg)}40%{opacity:1}100%{opacity:0;transform:scale(2.2) rotate(10deg)}}
+@keyframes wzTitleIn{0%{opacity:0;transform:translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
+#wzFx[data-round="warmup"] .wz-fx-zellige{background:
+  radial-gradient(circle at 50% 88%,rgba(231,185,91,.32),transparent 45%),
+  radial-gradient(circle at 20% 20%,rgba(192,90,46,.24),transparent 40%),
+  radial-gradient(circle at 82% 26%,rgba(43,189,143,.20),transparent 42%),
+  linear-gradient(180deg,rgba(27,79,138,.30),rgba(10,22,34,.60))}
+#wzFx[data-round="clues"] .wz-fx-zellige{background:
+  radial-gradient(1.5px 1.5px at 12% 24%,#fff8e1 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 32% 62%,#fff8e1 50%,transparent 51%),
+  radial-gradient(2px 2px at 58% 18%,#f7dca2 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 74% 54%,#fff8e1 50%,transparent 51%),
+  radial-gradient(2px 2px at 88% 32%,#f7dca2 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 44% 82%,#fff8e1 50%,transparent 51%),
+  radial-gradient(circle at 78% 12%,rgba(231,185,91,.28),transparent 22%),
+  linear-gradient(180deg,rgba(6,14,23,.88),rgba(10,22,34,.94))}
+#wzFx[data-round="camera"] .wz-fx-zellige{background:
+  radial-gradient(circle at 50% 55%,rgba(14,124,90,.32),transparent 42%),
+  repeating-radial-gradient(circle at 50% 55%,rgba(231,185,91,.10) 0 1px,transparent 1px 46px),
+  linear-gradient(180deg,rgba(10,22,34,.62),rgba(6,14,23,.92))}
+#wzFx[data-round="tiebreaker"] .wz-fx-zellige{background:
+  radial-gradient(circle at 25% 30%,rgba(231,185,91,.36),transparent 18%),
+  radial-gradient(circle at 75% 40%,rgba(192,90,46,.32),transparent 16%),
+  radial-gradient(circle at 55% 75%,rgba(14,124,90,.30),transparent 20%),
+  radial-gradient(circle at 12% 68%,rgba(43,189,143,.24),transparent 14%),
+  linear-gradient(180deg,rgba(10,22,34,.78),rgba(6,14,23,.96))}
+.pub-stage-col{position:relative}
+.pub-final-decor{position:absolute;inset:0;z-index:0;border-radius:26px;background:url("wanzar-speaking.jpg") center 38%/cover no-repeat;opacity:.16;filter:saturate(.9) blur(1px);pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 58%,#000 28%,transparent 74%);mask-image:radial-gradient(circle at 50% 58%,#000 28%,transparent 74%);animation:wzFinalFade 2.4s var(--wz-ease) both}
+@keyframes wzFinalFade{0%{opacity:0;transform:scale(1.06)}100%{opacity:.16;transform:scale(1)}}
+.pub-race{display:flex;flex-direction:column;gap:.6vmin;max-width:1050px;margin:0 auto;width:100%}
+.racer{display:flex;align-items:center;gap:1vmin;background:rgba(10,22,34,.76);border:1px solid rgba(231,185,91,.28);border-radius:12px;padding:.3em .8em;direction:ltr}
+.racer.win{border-color:var(--wz-gold);box-shadow:0 0 18px rgba(231,185,91,.22)}
+.racer .rname{min-width:9em;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;direction:rtl;text-align:right;font-size:clamp(.85rem,1.6vw,1.15rem)}
+.racer .rtrack{position:relative;flex:1;height:.8em;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+.racer .rtrack::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;background:repeating-linear-gradient(0deg,var(--wz-gold) 0 3px,transparent 3px 6px);opacity:.8}
+.racer .rtrack i{position:absolute;top:50%;left:0;width:1.15em;height:1.15em;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#f7dca2 45%,#e7b95b 70%,transparent 72%);box-shadow:0 0 12px rgba(231,185,91,.85);animation:wzRace 1.7s var(--wz-ease) both;animation-delay:calc(var(--i) * .16s)}
+.racer .rtrack i::before{content:"";position:absolute;top:50%;right:100%;width:4em;height:2px;transform:translateY(-50%);background:linear-gradient(270deg,rgba(231,185,91,.8),transparent);border-radius:999px}
+@keyframes wzRace{from{left:0}to{left:calc(100% - 1.15em)}}
+.racer .rrank{min-width:2.4em;text-align:center;font-weight:900;color:var(--wz-gold-soft)}
+.sc.lead .nm::before{content:"♛ ";color:var(--wz-gold);text-shadow:0 0 10px rgba(231,185,91,.55)}
+.sc.lead{box-shadow:0 0 18px rgba(231,185,91,.25)}
+.pod .pm{position:relative;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+.pod .pm::before{content:"";position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(231,185,91,.35),transparent 65%)}
+@media (prefers-reduced-motion:reduce){
+  #wzIntro .wz-intro-book,#wzIntro .wz-intro-glow,#wzIntro .wz-intro-book::after,#wzIntro .wz-intro-title,.racer .rtrack i,.pub-final-decor{animation:none !important}
+  #wzIntro .wz-intro-title{opacity:1}
+  .racer .rtrack i{left:calc(100% - 1.15em)}
+}
+
 </style>
 </head>
 <body>
@@ -688,6 +750,7 @@ h1{background:linear-gradient(90deg,var(--wz-cream),var(--wz-gold),#8fdcbf);-web
 <div id="publicView" hidden>
   <div id="wzFx" aria-hidden="true"><div class="wz-fx-zellige"></div><div class="wz-fx-sheen"></div><canvas id="wzDust"></canvas><div class="wz-shockwave"></div></div>
   <div id="wzCurtain" aria-hidden="true"><div class="wz-curtain-l"></div><div class="wz-curtain-r"></div><div class="wz-curtain-title" id="wzCurtainTitle"></div></div>
+  <div id="wzIntro" aria-hidden="true"><div class="wz-intro-glow"></div><div class="wz-intro-book"><img src="wanzar-speaking.jpg" alt="WANZAR"></div><div class="wz-intro-title"><span>SAÏDA</span><b>2026</b></div></div>
   <div id="soundBanner" hidden></div>
   <div id="teamBar" hidden>
     <div class="teamhead">
@@ -2782,6 +2845,7 @@ function wzFxUpdate(ps) {
   const reduced = cfg.animMode === 'reduced' || cfg.lightMode || matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.dataset.mode = cfg.animMode === 'off' ? 'off' : reduced ? 'reduced' : 'full';
   root.dataset.phase = phase;
+  root.dataset.round = String(ps.round || '');
   root.dataset.win = winner === 'none' ? '' : winner.replace(/\D+/g, '').slice(-1) || '1';
   document.body.classList.toggle('wz-lightfx', !!cfg.lightMode || cfg.animMode === 'off');
   if (wzFxState && typeof wzFxState.ensure === 'function') wzFxState.ensure();
@@ -2807,7 +2871,7 @@ function wzFxUpdate(ps) {
   }
 
   if (phase === 'podium' && root.dataset.lastPhase !== 'podium' && root.dataset.mode === 'full') {
-    wzFxBurstConfetti(90);
+    wzFxBurstConfetti(150);
     wzFxSfx(523,.1,'sine'); setTimeout(()=>wzFxSfx(784,.12,'sine'),120); setTimeout(()=>wzFxSfx(1046,.25,'triangle'),260);
   }
   root.dataset.lastWinner = winner;
@@ -2932,7 +2996,7 @@ function renderPublic(ps, el) {
 
   let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}</div></div>${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
   h += `<div class="pub-layout ${showJitsi ? 'with-jitsi' : ''}"><div class="pub-stage-col">`;
-  if (ps.final) h += podiumHtml(sorted, L);
+  if (ps.final) { h += `<div class="pub-final-decor" aria-hidden="true"></div>`; h += podiumHtml(sorted, L); }
   if (qText) h += `<div class="pub-q" data-round="${esc(ps.round)}">${esc(qText)}</div>`;
   if (!ps.hidden && ps.qImg) h += `<img class="pub-qimg" src="${esc(ps.qImg)}" alt="Illustration">`;
   if (qText && !ps.hidden) {
@@ -2953,6 +3017,8 @@ function renderPublic(ps, el) {
   if (ps.timer.total > 0) h += `<div class="pub-timer" id="pubTimer"><span id="pubTimerTxt"></span></div>`;
   if (first) h += `<div class="pub-buzz win"> ${esc(first.name)} ${L('buzzWin')}</div>`;
   else if (ps.buzz.open) h += `<div class="pub-buzz open"> ${L('buzzOpenTxt')}</div>`;
+  const racers = (ps.buzz.order || []).map((id, i) => ({ t: ps.teams.find(x => x.id === id), i })).filter(x => x.t);
+  if (racers.length) h += `<div class="pub-race">${racers.map(({ t, i }) => `<div class="racer ${i === 0 ? 'win' : ''}" style="--i:${i}"><span class="rname">${esc(t.name)}</span><span class="rtrack"><i></i></span><span class="rrank">#${i + 1}</span></div>`).join('')}</div>`;
   h += `</div>`;
   if (showJitsi) {
     h += `<div class="pub-jitsi-col" id="jitsiContainer"></div>`;
@@ -3000,6 +3066,18 @@ if (VIEW === 'display' || VIEW === 'team') {
   const reqWake = async () => { try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch {} };
   reqWake(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reqWake(); });
   document.addEventListener('pointerdown', () => { try { uiCtx = uiCtx || new (window.AudioContext || window.webkitAudioContext)(); uiCtx.resume(); } catch {} });
+  if (VIEW === 'display') {
+    const intro = $('#wzIntro');
+    if (intro) {
+      const dismiss = () => intro.classList.add('done');
+      if (wzFxSettings().animMode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) dismiss();
+      else {
+        intro.classList.add('play');
+        setTimeout(dismiss, 5200);
+        intro.addEventListener('click', dismiss, { once: true });
+      }
+    }
+  }
   let lastPS = null;
   const onState = ps => { lastPS = ps; renderPublic(ps, pubEl); updateBuzzBtn(); };
 
