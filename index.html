@@ -2583,19 +2583,41 @@ const defaultCfg = () => ({
   model: 'gemini-2.5-flash-native-audio-preview-09-2025',
   inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8
 });
-const S = Object.assign(defaultState(), LS('wanzar2_state', {}));
-const cfg = Object.assign(defaultCfg(), LS('wanzar2_cfg', {}));
+const wzCp1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2C6: 0x88, 0x2030: 0x89, 0x160: 0x8A, 0x2039: 0x8B, 0x152: 0x8C, 0x17D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2DC: 0x98, 0x2122: 0x99, 0x161: 0x9A, 0x203A: 0x9B, 0x153: 0x9C, 0x17E: 0x9E, 0x178: 0x9F };
+const wzFixTxt = x => {
+  if (typeof x !== 'string' || !/[\u00C3\u00C2\u00D8\u00D9\u00F0\u00E2\u00EF]/.test(x)) return x;
+  for (let k = 0; k < 3; k++) {
+    const bytes = [];
+    let bad = false;
+    for (const ch of x) {
+      const cp = ch.codePointAt(0);
+      if (cp <= 0xFF) bytes.push(cp);
+      else if (wzCp1252[cp] != null) bytes.push(wzCp1252[cp]);
+      else { bad = true; break; }
+    }
+    if (bad) break;
+    let next;
+    try { next = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes)); } catch { break; }
+    if (next === x) break;
+    x = next;
+  }
+  return x;
+};
+const wzFixDeep = v => typeof v === 'string' ? wzFixTxt(v) : Array.isArray(v) ? v.map(wzFixDeep) : (v && typeof v === 'object') ? Object.fromEntries(Object.entries(v).map(([k, y]) => [k, wzFixDeep(y)])) : v;
+const wzLoad = (k, d) => { const raw = LS(k, d); const fix = wzFixDeep(raw); if (raw != null && JSON.stringify(fix) !== JSON.stringify(raw)) LSset(k, fix); return fix; };
+const S = Object.assign(defaultState(), wzLoad('wanzar2_state', {}));
+const cfg = Object.assign(defaultCfg(), wzLoad('wanzar2_cfg', {}));
 S.teams.forEach(t => { if (!t.token) t.token = uid() + uid(); });
 if (S.bankVer !== '4.0') { S.used = []; S.question = null; S.clueShown = 0; S.bankVer = '4.0'; LSset('wanzar2_state', S); }
 const BANK_KEY = 'wanzar41_bank_v42';
 const bankInvalid = a => !Array.isArray(a) || !a.length || a.some(q => !String(q && q.question || '').trim() || !String(q && q.answer || '').trim());
 const bankImagesMissing = a => Array.isArray(a) && a.some(q => !String(q && q.image || '').trim() || /^https?:\/\//i.test(String(q && q.image || '')));
-let bank = LS(BANK_KEY, null);
+let bank = wzLoad(BANK_KEY, null);
 if (!Array.isArray(bank) || !bank.length || bankImagesMissing(bank)) {
   if (!bankInvalid(bank)) {
     bank = bank.map(q => { const n = Object.assign({}, q); if (bankImagesMissing([n])) n.image = makeBankImage(n.answer || n.question, n.type || 'text'); return n; });
   } else {
-    const oldBank = LS('wanzar41_bank', null);
+    const oldBank = wzLoad('wanzar41_bank', null);
     if (!bankInvalid(oldBank)) {
       bank = oldBank.map(q => { const n = Object.assign({}, q); if (bankImagesMissing([n])) n.image = makeBankImage(n.answer || n.question, n.type || 'text'); return n; });
     } else {
