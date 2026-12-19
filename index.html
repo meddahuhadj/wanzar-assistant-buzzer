@@ -639,6 +639,12 @@ body.pubmode{overflow-x:hidden}
 .pub-preview{position:relative;width:100%;max-width:640px;margin-inline:auto;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid rgba(231,185,91,.3);background:#060e17}
 .pub-preview-inner{position:absolute;top:0;left:0;width:263%;height:263%;transform:scale(.38);transform-origin:top left}
 [dir="rtl"] .pub-preview-inner{left:auto;right:0;transform-origin:top right}
+.badge-chip{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin-inline-start:.35em;border-radius:50%;background:rgba(231,185,91,.18);border:1px solid rgba(231,185,91,.45);font-size:.85em;vertical-align:middle}
+.sc .nm .badge-chip{width:1.2em;height:1.2em;font-size:.9em;margin-inline-start:.25em}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
+.choice{padding:10px 14px;border-radius:10px;background:rgba(27,79,138,.22);border:1px solid rgba(231,185,91,.3);font-weight:600;transition:opacity .3s,filter .3s}
+.choice.gone{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
+.qcm-card.gone{opacity:.15;filter:grayscale(1);transform:scale(.85);pointer-events:none}
 
 </style>
 </head>
@@ -887,6 +893,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
+  badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
   aiOff: 'WANZAR غير متصل — تابع يدوياً.', noTabAudio: 'لم يتم التقاط صوت التبويب.',
@@ -953,6 +960,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
+  badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
   aiOff: 'WANZAR non connecté — continuez en manuel.', noTabAudio: 'Audio de l’onglet non capté.',
@@ -2745,7 +2753,7 @@ const defaultState = () => ({
     { id: 't6', name: 'مكتبة سيدي بوبكر', points: 0 },
     { id: 't7', name: 'مكتبة المعمورة', points: 0 }
   ],
-  roundIndex: 0, question: null, clueShown: 0, catFilter: 'all', used: [], log: [], timerSec: 20
+  roundIndex: 0, question: null, clueShown: 0, catFilter: 'all', used: [], log: [], timerSec: 20, bestRt: {}
 });
 const defaultCfg = () => ({
   domain: 'meet.jit.si', room: 'Competition-Bibliotheques-Saida', jitsiEmbed: false,
@@ -2811,7 +2819,7 @@ applyBrandImage(S.bgUrl);
 
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
-let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question';
+let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -2843,6 +2851,28 @@ function wzFxSfx(freq, dur, type) {
     g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.04, dur));
     o.connect(g); g.connect(uiCtx.destination); o.start(t); o.stop(t + Math.max(0.06, dur + 0.02));
   } catch {}
+}
+function wzFxOud(freqs) {
+  const cfg = wzFxSettings(); if (cfg.animMode === 'off' || cfg.sfxVolume <= 0) return;
+  try {
+    uiCtx = uiCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (uiCtx.state === 'suspended') uiCtx.resume();
+    const t0 = uiCtx.currentTime + 0.02;
+    freqs.forEach((f, i) => {
+      const t = t0 + i * 0.13, o = uiCtx.createOscillator(), g = uiCtx.createGain(), lp = uiCtx.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.value = f;
+      lp.type = 'lowpass'; lp.frequency.value = 1800;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.001, cfg.sfxVolume * 0.10), t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(lp); lp.connect(g); g.connect(uiCtx.destination);
+      o.start(t); o.stop(t + 0.55);
+    });
+  } catch {}
+}
+function wzFxBuzzer() {
+  wzFxSfx(196, .18, 'square');
+  wzFxSfx(98, .24, 'sawtooth');
 }
 function wzFxInit() {
   if (wzFxState || VIEW === 'console') return;
@@ -2915,7 +2945,7 @@ function wzFxUpdate(ps) {
       const title = $('#wzCurtainTitle'); if (title) title.textContent = ps.roundTitle || '';
       curtain.classList.remove('play'); void curtain.offsetWidth; curtain.classList.add('play');
       clearTimeout(curtain._t); curtain._t = setTimeout(()=>curtain.classList.remove('play'), 1250);
-      wzFxSfx(220, .08, 'triangle'); setTimeout(()=>wzFxSfx(440,.18,'sine'), 120);
+      wzFxOud([392, 494, 587, 784]);
     }
   }
 
@@ -2956,6 +2986,27 @@ function wzFxBurstConfetti(n) {
 }
 
 let pubT = null, logoCache = '', currentJitsiUrl = '';
+function computeBadges() {
+  const out = {};
+  const add = (id, b) => { (out[id] = out[id] || []).push(b); };
+  const br = S.bestRt || {};
+  const fastest = Object.entries(br).filter(([, ms]) => ms < 1e9).sort((a, b) => a[1] - b[1])[0];
+  if (fastest) add(fastest[0], { k: 'fastest', icon: '⚡' });
+  const tally = {};
+  S.log.forEach(l => {
+    const t = tally[l.teamId] = tally[l.teamId] || { plus: 0, minus: 0, seq: [] };
+    if (l.delta > 0) t.plus += l.delta; else if (l.delta < 0) t.minus += -l.delta;
+    t.seq.push(l.delta);
+  });
+  Object.entries(tally).forEach(([id, t]) => {
+    if (t.plus >= 30 && t.minus === 0) add(id, { k: 'flawless', icon: '🎯' });
+    const firstNeg = t.seq.findIndex(d => d < 0);
+    if (firstNeg >= 0 && t.seq.slice(firstNeg).some(d => d > 0) && (t.plus - t.minus) >= 30) add(id, { k: 'comeback', icon: '🚀' });
+  });
+  return out;
+}
+const badgeIcons = (list, lang) => (list || []).map(b => `<span class="badge-chip" title="${esc(trL(lang || 'ar', 'badge_' + b.k))}">${b.icon}</span>`).join('');
+
 function podiumHtml(sorted, L) {
   const medals = ['🥇', '🥈', '🥉'];
   const top = sorted.slice(0, 3);
@@ -2965,7 +3016,7 @@ function podiumHtml(sorted, L) {
 
   /* ===== 3D/animated question renderer (realistic CSS3D + Canvas, WebGL-free fallback) ===== */
   function _seed(s){ let h=0; s=String(s||'x'); for(let i=0;i<s.length;i++) h=((h<<5)-h)+s.charCodeAt(i)|0; return Math.abs(h); }
-  function qTypeScene(type, q, reveal){
+  function qTypeScene(type, q, reveal, fifty){
     const sd=_seed((q&&q.answer||'')+'|'+(q&&q.question||'')+'|'+type);
     const pal = ['#2f7df6','#35e4a2','#fbbf24','#ff6b81','#9b7bff','#57d8ff'];
     const c1=pal[sd%pal.length], c2=pal[(sd+2)%pal.length], c3=pal[(sd+4)%pal.length];
@@ -2989,7 +3040,7 @@ function podiumHtml(sorted, L) {
     }
     if(type==='qcm_3d'){
       const opts=['A','B','C','D'];
-      return `<div class="scene3d qcm3d"><div class="qcm-cards">${opts.map((o,i)=>`<div class="qcm-card ${reveal&&i===0?'good':''}" style="animation-delay:${i*0.12}s;--c1:${i===1?c2:c1};--c2:${c3}"><div class="qcm-inner"><div class="qcm-front">${o}</div><div class="qcm-back">${reveal&&i===0?'✓':o}</div></div></div>`).join('')}</div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'اختر الجواب الصحيح':'Choisissez la bonne réponse'}</div></div>`;
+      return `<div class="scene3d qcm3d"><div class="qcm-cards">${opts.map((o,i)=>`<div class="qcm-card ${reveal&&i===0?'good':''} ${fifty&&fifty.includes(i)?'gone':''}" style="animation-delay:${i*0.12}s;--c1:${i===1?c2:c1};--c2:${c3}"><div class="qcm-inner"><div class="qcm-front">${o}</div><div class="qcm-back">${reveal&&i===0?'✓':o}</div></div></div>`).join('')}</div><div class="scene3d-cap">${(document.documentElement.lang||'fr')==='ar'?'اختر الجواب الصحيح':'Choisissez la bonne réponse'}</div></div>`;
     }
     if(type==='mot_cache'){
       const word = String((q&&q.answer)||'WANZAR').replace(/\s+/g,'').slice(0,10);
@@ -3040,7 +3091,7 @@ function renderPublic(ps, el) {
     const oldScores = {}; el.querySelectorAll('.sc[data-team]').forEach(n => { oldScores[n.dataset.team] = n.querySelector('.v').textContent; });
     const scoresEl = el.querySelector('.pub-scores');
     if (scoresEl) {
-      scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
+      scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
       scoresEl.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(()=>n.classList.remove('bump'), 500); } });
     }
     pubTick(); wzFxUpdate(ps); return;
@@ -3077,7 +3128,7 @@ function renderPublic(ps, el) {
   if (showJitsi) {
     h += `<div class="pub-jitsi-col" id="jitsiContainer"></div>`;
   }
-  h += `</div><div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+  h += `</div><div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
 
   const oldFrame = $('#jitsiFrame');
   const oldScores = {}; el.querySelectorAll('.sc[data-team]').forEach(n => { oldScores[n.dataset.team] = n.querySelector('.v').textContent; });
@@ -3099,6 +3150,7 @@ function renderPublic(ps, el) {
   wzFxUpdate(ps);
   pubTick();
 }
+let heartSec = -1;
 function pubTick() {
   if (!pubT) return;
   const rem = pubT.running ? Math.max(0, pubT.remainingMs - (Date.now() - pubT.recv)) : pubT.remainingMs;
@@ -3109,6 +3161,10 @@ function pubTick() {
     el.style.setProperty('--wz-timer-p', String(Math.max(0, Math.min(1, pubT.total ? rem / pubT.total : 1))));
     el.classList.toggle('low', pubT.running && rem <= 5000 && rem > 0);
   });
+  const sec = Math.ceil(rem / 1000);
+  if (VIEW !== 'console' && pubT.running && rem > 0 && rem <= 5000) {
+    if (sec !== heartSec) { heartSec = sec; wzFxSfx(58, .12, 'sine'); setTimeout(() => wzFxSfx(46, .16, 'sine'), 150); }
+  } else heartSec = -1;
 }
 
 if (VIEW === 'display' || VIEW === 'team') {
@@ -3178,7 +3234,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       const L = k => trL(ps.lang, k);
       document.documentElement.dir = ps.lang === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = ps.lang;
-      if (ps.buzz.open && ps.buzz.openId !== openSeen) { openSeen = ps.buzz.openId; openedAt = performance.now(); localPressed = false; beepLocal(660, 0.08); if (navigator.vibrate) navigator.vibrate([80, 40, 80]); }
+      if (ps.buzz.open && ps.buzz.openId !== openSeen) { openSeen = ps.buzz.openId; openedAt = performance.now(); localPressed = false; wzFxOud([659, 880]); if (navigator.vibrate) navigator.vibrate([80, 40, 80]); }
       if (!ps.buzz.open) localPressed = false;
       const t = ps.teams.find(x => x.id === teamId);
       if (t) { $('#teamName').textContent = t.name; $('#teamScoreVal').textContent = t.points + ' ' + L('pts'); }
@@ -3251,7 +3307,7 @@ if (VIEW === 'display' || VIEW === 'team') {
         if(btn.disabled || !teamWs || teamWs.readyState!==WebSocket.OPEN || !lastPS) return;
         const rt=Math.max(0,Math.round(performance.now()-openedAt));
         try { teamWs.send(JSON.stringify({type:'buzz',rt,open_id:openSeen})); } catch { return; }
-        localPressed=true; beepLocal(1000,.1); if(navigator.vibrate) navigator.vibrate(90);
+        localPressed=true; wzFxBuzzer(); if(navigator.vibrate) navigator.vibrate(90);
         btn.disabled=true; updateBuzzBtn();
       };
       btn.addEventListener('pointerdown',e=>{e.preventDefault();press();});
@@ -3280,7 +3336,7 @@ if (VIEW === 'display' || VIEW === 'team') {
         if (btn.disabled || !conn || !conn.open || !lastPS) return;
         const rt = Math.max(0, Math.round(performance.now() - openedAt));
         try { conn.send({ type: 'buzz', rt, openId: openSeen }); } catch { return; }
-        localPressed = true; beepLocal(1000, 0.1);
+        localPressed = true; wzFxBuzzer();
         if (navigator.vibrate) navigator.vibrate(90);
         btn.disabled = true; updateBuzzBtn();
       };
@@ -3323,6 +3379,7 @@ return Object.assign({
       ans: isQ && q && pubAnswer ? q.answer : '',
       timer: { running: timer.running, remainingMs: timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.total },
       teams: S.teams.map(t => ({ id: t.id, name: t.name, points: t.points })),
+      badges: computeBadges(),
       buzz: { open: buzz.open, order: buzz.order.slice(), locked: buzz.locked.slice(), openId: buzz.openId }
     }, isData && full ? { bgData: S.bgUrl } : {});
   }
@@ -3440,8 +3497,9 @@ return Object.assign({
   function declareBuzz() {
     buzz.winT = null;
     buzz.pending.sort((a, b) => a.rt - b.rt || a.at - b.at);
-    buzz.pending.forEach(p => { buzz.rts[p.teamId] = p.rt; });
+    buzz.pending.forEach(p => { buzz.rts[p.teamId] = p.rt; const br = S.bestRt = S.bestRt || {}; if (p.rt < 1e9 && (br[p.teamId] == null || p.rt < br[p.teamId])) br[p.teamId] = p.rt; });
     buzz.order = buzz.pending.map(p => p.teamId); buzz.pending = []; buzz.declared = true;
+    save();
     if (!buzz.order.length) return;
     beepAll(880, 0.35);
     const t = S.teams.find(x => x.id === buzz.order[0]);
@@ -3578,12 +3636,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     bank.forEach((q, i) => { if (q.round === r.key && !S.used.includes(i) && !(q.group && usedGroups.has(q.group)) && (S.catFilter === 'all' || q.category === 'all' || q.category === S.catFilter)) pool.push(i); });
     if (!pool.length) { toast(tr('noQ')); return; }
     const idx = pool[Math.floor(Math.random() * pool.length)];
-    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false;
+    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = [];
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderStage(); renderBankInfo(); publish();
   }
   function goRound(i) {
-    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false;
+    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = [];
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderRounds(); renderStage(); publish();
   }
@@ -3675,7 +3733,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const r = ROUNDS[S.roundIndex]; if (!QR(r)) return;
     if (!S.question) nextQuestion();
     const q = S.question; if (!q) return;
-    revealed = true; answerVisible = false; pubAnswer = false;
+    revealed = true; answerVisible = false; pubAnswer = false; fifty = [];
     let txt = q.question;
     if (r.key === 'clues') { if (S.clueShown === 0) S.clueShown = 1; txt = q.clues[S.clueShown - 1] || ''; }
     save();
@@ -3765,6 +3823,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       else {
         const qtIcons = {carte_3d:'🗺️',objet_3d:'📦',puzzle_image:'🧩',chronologie:'📅',qcm_3d:'🎲',mot_cache:'🔤',audio_devine:'🔊',vrai_faux_duel:'🚪',association:'🔗',compte_a_rebours_dramatique:'⏳',compte_a_rebours:'⏳'};
         const is3d = !!(q.type && qtIcons[q.type]);
+        const canFifty = q.type === 'qcm_3d' || (Array.isArray(q.choices) && q.choices.length >= 3);
         h += `<div class="stage-tabs">
           <button class="btn ${stageTab === 'question' ? 'sel' : ''}" data-act="stageTab" data-tab="question">${esc(tr('tabQuestion'))}</button>
           <button class="btn ${stageTab === 'buzzer' ? 'sel' : ''}" data-act="stageTab" data-tab="buzzer">${esc(tr('tabBuzzer'))}</button>
@@ -3777,8 +3836,9 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           const helpKey = 'qtype_help_' + q.type, help = tr(helpKey);
           h += `<input type="hidden" id="qType" value="${esc(q.type)}">`;
           h += `<div class="qtype-badge" style="margin-top:6px;font-size:.7rem;color:var(--mu);opacity:.8">${esc(tr('qtype_' + q.type))}</div>`;
-          h += `<div class="qtype-anim qtype-${esc(q.type)}"><div class="qtype-anim-3d">${qTypeScene(q.type, q, false)}</div><div class="qtype-anim-meta"><span class="qtype-ic">${qtIcons[q.type]}</span>${help && help !== helpKey ? `<span>${esc(help)}</span>` : ''}</div></div>`;
+          h += `<div class="qtype-anim qtype-${esc(q.type)}"><div class="qtype-anim-3d">${qTypeScene(q.type, q, false, fifty)}</div><div class="qtype-anim-meta"><span class="qtype-ic">${qtIcons[q.type]}</span>${help && help !== helpKey ? `<span>${esc(help)}</span>` : ''}</div></div>`;
         }
+        if (Array.isArray(q.choices) && q.choices.length) h += `<div class="choices">${q.choices.map((c, i) => `<div class="choice ${fifty.includes(i) ? 'gone' : ''}">${esc(c)}</div>`).join('')}</div>`;
         if (r.key === 'clues') {
           h += `<ol style="margin:8px 1.4em">${q.clues.map((c, i) => `<li style="opacity:${i < S.clueShown ? 1 : .35}">${esc(c)}</li>`).join('')}</ol>`;
           h += `<button class="btn" data-act="clue" ${S.clueShown >= q.clues.length ? 'disabled' : ''}>${esc(tr('showClue'))} (${S.clueShown}/${q.clues.length})</button> `;
@@ -3788,7 +3848,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           <div class="ac-val" data-act="toggleAns">${answerVisible ? esc(q.answer) : '••••••'}</div>
           ${q.note ? `<div class="ac-note">📚 ${esc(q.note)}</div>` : ''}
         </div>`;
-        h += `<div class="row" style="margin-top:10px"><button class="btn primary" data-act="go">${esc(tr('goBtn'))}</button><button class="btn" data-act="aiRead">${esc(tr('aiRead'))}</button><button class="btn" data-act="ttsRead">${esc(tr('ttsRead'))}</button><button class="btn ${revealed ? 'sel' : ''}" data-act="reveal">${esc(revealed ? tr('hideBtn') : tr('revealBtn'))}</button><button class="btn ${pubAnswer ? 'sel' : ''}" data-act="pubAns">${esc(tr('pubAnsBtn'))}</button></div></div></div>`;
+        h += `<div class="row" style="margin-top:10px"><button class="btn primary" data-act="go">${esc(tr('goBtn'))}</button><button class="btn" data-act="aiRead">${esc(tr('aiRead'))}</button><button class="btn" data-act="ttsRead">${esc(tr('ttsRead'))}</button>${canFifty ? `<button class="btn" data-act="fifty" ${fifty.length ? 'disabled' : ''}>50/50</button>` : ''}<button class="btn ${revealed ? 'sel' : ''}" data-act="reveal">${esc(revealed ? tr('hideBtn') : tr('revealBtn'))}</button><button class="btn ${pubAnswer ? 'sel' : ''}" data-act="pubAns">${esc(tr('pubAnsBtn'))}</button></div></div></div>`;
         h += `<div class="stage-panel ${stageTab === 'buzzer' ? 'active' : ''}" data-panel="buzzer">`;
         h += `<div class="timerbox"><span class="muted">${esc(tr('timer'))}</span><span id="ctimer">${fmt(timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.remaining)}</span>
           <input type="number" id="tsec" min="3" max="600" value="${S.timerSec}"><span class="muted">${esc(tr('sec'))}</span>
@@ -3814,8 +3874,9 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   }
   function renderScores() {
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
+    const badges = computeBadges();
     $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
-      `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard"><b>${i + 1}. ${esc(t.name)}</b><span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button></span></div>`).join('')}</div>`;
+      `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard"><b>${i + 1}. ${esc(t.name)}</b> ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button></span></div>`).join('')}</div>`;
   }
   function renderBankInfo() { $('#bankInfo').textContent = tr('bankInfo', bank.length, S.used.length); }
   function updatePresetDesc() {
@@ -4135,6 +4196,16 @@ function normQ(o) {
       case 'award': award(id, Number(b.dataset.v), Number(b.dataset.v) > 0 ? 'correct' : 'penalty'); break;
       case 'adj': award(id, Number(b.dataset.v), 'manual'); break;
       case 'reveal': revealed = !revealed; renderStage(); publish(); break;
+      case 'fifty': {
+        const q = S.question; if (!q || fifty.length) break;
+        if (q.type === 'qcm_3d' && !Array.isArray(q.choices)) fifty = [1, 2, 3].sort(() => Math.random() - .5).slice(0, 2).sort((a, b) => a - b);
+        else if (Array.isArray(q.choices)) {
+          const wrong = q.choices.map((c, i) => i).filter(i => String(q.choices[i]).trim() !== String(q.answer).trim());
+          fifty = wrong.sort(() => Math.random() - .5).slice(0, 2).sort((a, b) => a - b);
+        }
+        renderStage();
+        break;
+      }
       case 'pubAns': pubAnswer = !pubAnswer; answerVisible = pubAnswer; renderStage(); publish(); break;
       case 'ttsRead': {
         const q = S.question; if (!q) break;
