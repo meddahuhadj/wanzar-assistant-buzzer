@@ -619,6 +619,27 @@ body.pubmode{overflow-x:hidden}
 #publicView[data-win="3"] .pub-jitsi-col{box-shadow:0 0 0 2px var(--wz-gold),0 12px 32px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){#buzzBtn.ready::before{animation:none!important}.pressed-now{animation:none!important}}
 
+/* ===== CONSOLE CHEF D'ORCHESTRE ===== */
+.rbar{display:flex;flex-wrap:nowrap;gap:0;position:relative;align-items:stretch;overflow-x:auto;padding:4px 0}
+.round-step{flex:1 1 0;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mu);padding:10px 4px;position:relative;border-radius:12px;cursor:pointer}
+.round-step .rs-ico{font-size:1.3rem;line-height:1;filter:grayscale(.7);opacity:.7}
+.round-step .rs-lbl{font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.round-step::before{content:"";position:absolute;top:24px;inset-inline-start:-50%;width:100%;height:2px;background:rgba(231,185,91,.18)}
+.round-step:first-child::before{display:none}
+.round-step.done{color:var(--wz-turquoise-2)}
+.round-step.done .rs-ico{filter:none;opacity:1}
+.round-step.done::before{background:linear-gradient(90deg,var(--wz-emerald),var(--wz-gold))}
+.round-step.sel{color:var(--wz-gold-soft);background:radial-gradient(circle at 50% 20%,rgba(231,185,91,.20),transparent 70%)!important}
+.round-step.sel .rs-ico{filter:none;opacity:1;transform:scale(1.15)}
+.round-step.sel::after{content:"";position:absolute;bottom:0;width:60%;height:3px;border-radius:999px;background:var(--wz-gold);box-shadow:0 0 12px rgba(231,185,91,.6)}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.stage-tabs .btn{min-height:36px;padding:7px 14px}
+.stage-panel{display:none}
+.stage-panel.active{display:block}
+.pub-preview{position:relative;width:100%;max-width:640px;margin-inline:auto;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid rgba(231,185,91,.3);background:#060e17}
+.pub-preview-inner{position:absolute;top:0;left:0;width:263%;height:263%;transform:scale(.38);transform-origin:top left}
+[dir="rtl"] .pub-preview-inner{left:auto;right:0;transform-origin:top right}
+
 </style>
 </head>
 <body>
@@ -751,6 +772,7 @@ body.pubmode{overflow-x:hidden}
   </details>
 
   <section class="card"><div class="rbar" id="roundsBar"></div></section>
+  <section class="card" id="pubPreviewCard"><h3 data-i18n="pubPreviewLbl"></h3><div class="pub-preview"><div class="pub-preview-inner" id="pubPreviewInner"></div></div></section>
   <section class="card" id="stage"></section>
   <section class="card" id="scoreCard"></section>
 
@@ -862,6 +884,7 @@ ar: {
   announce: 'إعلان الفقرة (WANZAR)', nextQ: 'السؤال التالي ▶', noQ: 'لا توجد أسئلة متبقية لهذه الجولة/الفئة', category: 'الفئة',
   c_all: 'الكل', c_nachia: 'الناشئة', c_shabab: 'الشباب', c_kibar: 'الكبار', pts: 'نقطة', whoAmI: 'من أنا؟',
   answer: 'الإجابة', noteLbl: 'مرجع للمنشط', showAns: 'اضغط لإظهار الإجابة', showClue: 'إظهار الدليل التالي', aiRead: '🔊 WANZAR يقرأ', noQuestion: 'اختر السؤال التالي للبدء.',
+  tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
@@ -927,6 +950,7 @@ fr: {
   announce: 'Annonce de la manche (WANZAR)', nextQ: 'Question suivante ▶', noQ: 'Plus de questions pour cette manche/catégorie', category: 'Catégorie',
   c_all: 'Toutes', c_nachia: 'Jeunesse', c_shabab: 'Jeunes', c_kibar: 'Adultes', pts: 'pts', whoAmI: 'Qui suis-je ?',
   answer: 'Réponse', noteLbl: 'Note animateur', showAns: 'Cliquer pour voir la réponse', showClue: 'Révéler l’indice suivant', aiRead: '🔊 WANZAR lit', noQuestion: 'Choisissez la question suivante pour commencer.',
+  tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
@@ -2787,7 +2811,7 @@ applyBrandImage(S.bgUrl);
 
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
-let answerVisible = false, revealed = false, pubAnswer = false;
+let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question';
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -3312,6 +3336,11 @@ return Object.assign({
     if (wsHost && wsHost.readyState === WebSocket.OPEN) {
       try { wsHost.send(JSON.stringify({type:'state', ps, reg: S.teams.map(t => ({ id: t.id, token: t.token || '' }))})); } catch {}
     }
+    renderPubPreview();
+  }
+  function renderPubPreview() {
+    const el = $('#pubPreviewInner'); if (!el) return;
+    try { renderPublic(buildPublic(), el); } catch {}
   }
   window.addEventListener('message', e => {
     if (e.data && e.data.wanzar === 'hello') { displayWin = e.source; publish(true); }
@@ -3701,7 +3730,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     $('#teamList').innerHTML = S.teams.map(t => `<div class="teamrow"><input type="text" data-tid="${t.id}" value="${esc(t.name)}" placeholder="${esc(tr('teamPh'))}"><button class="btn" data-act="delTeam" data-id="${t.id}">✕</button></div>`).join('');
   }
   function renderRounds() {
-    $('#roundsBar').innerHTML = ROUNDS.map((r, i) => `<button class="btn ${i === S.roundIndex ? 'sel' : ''}" data-act="round" data-i="${i}">${r.icon} ${esc(tr('r_' + r.key))}</button>`).join('');
+    $('#roundsBar').innerHTML = ROUNDS.map((r, i) => `<button class="round-step ${i === S.roundIndex ? 'sel' : ''} ${i < S.roundIndex ? 'done' : ''}" data-act="round" data-i="${i}"><span class="rs-ico">${r.icon}</span><span class="rs-lbl">${esc(tr('r_' + r.key))}</span></button>`).join('');
   }
   function ruleText(r) { return r.pts === 0 ? tr('rule_none') : tr('rule_' + r.key); }
   function shortcutsHtml() {
@@ -3736,7 +3765,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       else {
         const qtIcons = {carte_3d:'🗺️',objet_3d:'📦',puzzle_image:'🧩',chronologie:'📅',qcm_3d:'🎲',mot_cache:'🔤',audio_devine:'🔊',vrai_faux_duel:'🚪',association:'🔗',compte_a_rebours_dramatique:'⏳',compte_a_rebours:'⏳'};
         const is3d = !!(q.type && qtIcons[q.type]);
-        h += `<div class="qbox">`;
+        h += `<div class="stage-tabs">
+          <button class="btn ${stageTab === 'question' ? 'sel' : ''}" data-act="stageTab" data-tab="question">${esc(tr('tabQuestion'))}</button>
+          <button class="btn ${stageTab === 'buzzer' ? 'sel' : ''}" data-act="stageTab" data-tab="buzzer">${esc(tr('tabBuzzer'))}</button>
+          <button class="btn ${stageTab === 'scores' ? 'sel' : ''}" data-act="stageTab" data-tab="scores">${esc(tr('scoreboard'))}</button>
+        </div>`;
+        h += `<div class="stage-panel ${stageTab === 'question' ? 'active' : ''}" data-panel="question"><div class="qbox">`;
         if (q.question) h += `<div class="qtext">${esc(q.question)}</div>`;
         if (q.image && (!isAutoImg(q.image) || answerVisible || pubAnswer)) h += `<img class="qimg" src="${esc(q.image)}" alt="Question">`;
         if (is3d) {
@@ -3754,7 +3788,8 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           <div class="ac-val" data-act="toggleAns">${answerVisible ? esc(q.answer) : '••••••'}</div>
           ${q.note ? `<div class="ac-note">📚 ${esc(q.note)}</div>` : ''}
         </div>`;
-        h += `<div class="row" style="margin-top:10px"><button class="btn primary" data-act="go">${esc(tr('goBtn'))}</button><button class="btn" data-act="aiRead">${esc(tr('aiRead'))}</button><button class="btn" data-act="ttsRead">${esc(tr('ttsRead'))}</button><button class="btn ${revealed ? 'sel' : ''}" data-act="reveal">${esc(revealed ? tr('hideBtn') : tr('revealBtn'))}</button><button class="btn ${pubAnswer ? 'sel' : ''}" data-act="pubAns">${esc(tr('pubAnsBtn'))}</button></div></div>`;
+        h += `<div class="row" style="margin-top:10px"><button class="btn primary" data-act="go">${esc(tr('goBtn'))}</button><button class="btn" data-act="aiRead">${esc(tr('aiRead'))}</button><button class="btn" data-act="ttsRead">${esc(tr('ttsRead'))}</button><button class="btn ${revealed ? 'sel' : ''}" data-act="reveal">${esc(revealed ? tr('hideBtn') : tr('revealBtn'))}</button><button class="btn ${pubAnswer ? 'sel' : ''}" data-act="pubAns">${esc(tr('pubAnsBtn'))}</button></div></div></div>`;
+        h += `<div class="stage-panel ${stageTab === 'buzzer' ? 'active' : ''}" data-panel="buzzer">`;
         h += `<div class="timerbox"><span class="muted">${esc(tr('timer'))}</span><span id="ctimer">${fmt(timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.remaining)}</span>
           <input type="number" id="tsec" min="3" max="600" value="${S.timerSec}"><span class="muted">${esc(tr('sec'))}</span>
           <button class="btn primary" data-act="tstart">${esc(tr('start'))}</button><button class="btn" data-act="tstop">${esc(tr('stop'))}</button>
@@ -3771,8 +3806,10 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
               <button class="btn ok" data-act="award" data-id="${t.id}" data-v="${val}">${esc(tr('award'))} +${val}</button>
             </span></div>`;
         }).join('');
+        h += `</div>`;
       }
     }
+    const scEl = $('#scoreCard'); if (scEl) scEl.hidden = isQ ? stageTab !== 'scores' : false;
     $('#stage').innerHTML = h;
   }
   function renderScores() {
@@ -4065,6 +4102,7 @@ function normQ(o) {
     const act = b.dataset.act, id = b.dataset.id;
     switch (act) {
       case 'round': goRound(Number(b.dataset.i)); break;
+      case 'stageTab': stageTab = b.dataset.tab || 'question'; renderStage(); break;
             case 'announce': {
         const r = ROUNDS[S.roundIndex], st = teamStatusSummary();
         const n = st.partNames.join(S.lang === 'ar' ? '، ' : ', ');
@@ -4185,7 +4223,7 @@ function normQ(o) {
     aiOrWarn(P().check(q.answer, y)); $('#saidIn').value = '';
   };
 
-  syncCfgUI(); applyI18n(); renderAll(); refreshSinks(); initPeer(); updateAIButton();
+  syncCfgUI(); applyI18n(); renderAll(); renderPubPreview(); refreshSinks(); initPeer(); updateAIButton();
 }
 </script>
 </body>
