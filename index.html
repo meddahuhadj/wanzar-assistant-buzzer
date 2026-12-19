@@ -445,6 +445,10 @@ body.wz-lightfx .qtype-anim-3d *{animation-duration:0s !important;transition-dur
 @keyframes wzParallax{from{transform:translate3d(-1.4%,-1%,0) scale(1.08) rotate(-.3deg)}to{transform:translate3d(1.4%,1%,0) scale(1.12) rotate(.3deg)}}
 @keyframes wzSheen{0%,100%{transform:translateX(-65%);opacity:.2}50%{transform:translateX(65%);opacity:.65}}
 @keyframes wzShock{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.7)}}
+/* mode stade : secousse d'écran */
+@keyframes wzShake{0%,100%{transform:translate(0,0)}10%{transform:translate(-9px,4px)}20%{transform:translate(8px,-6px)}30%{transform:translate(-7px,-4px)}40%{transform:translate(7px,5px)}50%{transform:translate(-5px,3px)}60%{transform:translate(4px,-2px)}70%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}90%{transform:translate(-1px,1px)}}
+#publicView.wz-shake,#pubPreviewInner.wz-shake{animation:wzShake .65s cubic-bezier(.36,.07,.19,.97)}
+@media (prefers-reduced-motion: reduce){#publicView.wz-shake,#pubPreviewInner.wz-shake{animation:none}}
 #publicView{position:relative;z-index:var(--wz-z-content)}
 #publicView>#pub{position:relative;z-index:var(--wz-z-content)}
 body.pubmode #publicView:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:var(--wz-z-fx);opacity:0;transition:opacity var(--wz-med) var(--wz-ease);background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--wz-win-a) 34%,transparent),rgba(7,21,34,.86) 72%)}
@@ -775,6 +779,7 @@ body.pubmode{overflow-x:hidden}
         <select id="animSel"><option value="full">Complet</option><option value="reduced">Réduit</option><option value="off">Désactivé</option></select>
         <label class="chk"><input type="checkbox" id="lightFxChk"><span>Effets lumineux</span></label>
         <label class="chk"><input type="checkbox" id="lightModeChk"><span>Mode léger (coupe particules/parallaxe)</span></label>
+        <label class="chk"><input type="checkbox" id="stadiumChk"><span>Mode stade (confettis, secousse, foule)</span></label>
         <label for="sfxVol">Volume des sons (0–100 %)</label>
         <input type="number" id="sfxVol" min="0" max="100" step="5">
         <p class="muted">Raccourcis : L = mode léger (perf) · F = plein écran · P = révéler la réponse.</p>
@@ -4652,7 +4657,8 @@ const defaultState = () => ({
 const defaultCfg = () => ({
   domain: 'meet.jit.si', room: 'Competition-Bibliotheques-Saida', jitsiEmbed: false,
   model: 'gemini-2.5-flash-native-audio-preview-09-2025',
-  inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8
+  inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8,
+  stadium: true
 });
 const wzCp1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2C6: 0x88, 0x2030: 0x89, 0x160: 0x8A, 0x2039: 0x8B, 0x152: 0x8C, 0x17D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2DC: 0x98, 0x2122: 0x99, 0x161: 0x9A, 0x203A: 0x9B, 0x153: 0x9C, 0x17E: 0x9E, 0x178: 0x9F };
 const wzFixTxt = x => {
@@ -4766,7 +4772,7 @@ function beepLocal(freq = 880, dur = 0.2) {
 function beepAll(freq, dur) { wzFxSfx(freq, dur, 'sine'); if (window.sendDisplay) window.sendDisplay({ wanzar: 'beep', freq, dur }); }
 
 let wzFxState = null;
-function wzFxSettings() { try { return Object.assign({ animMode: 'full', lightFx: false, lightMode: false, sfxVolume: 0.5 }, JSON.parse(localStorage.getItem('wanzar2_cfg') || '{}')); } catch { return { animMode: 'full', lightFx: false, lightMode: false, sfxVolume: 0.5 }; } }
+function wzFxSettings() { try { return Object.assign({ animMode: 'full', lightFx: false, lightMode: false, sfxVolume: 0.5, stadium: true }, JSON.parse(localStorage.getItem('wanzar2_cfg') || '{}')); } catch { return { animMode: 'full', lightFx: false, lightMode: false, sfxVolume: 0.5, stadium: true }; } }
 function playIntro() {
   const intro = $('#wzIntro');
   if (!intro) return;
@@ -4811,6 +4817,64 @@ function wzFxOud(freqs) {
 function wzFxBuzzer() {
   wzFxSfx(196, .18, 'square');
   wzFxSfx(98, .24, 'sawtooth');
+}
+/* ===== mode stade : confettis (bonne réponse), secousse (buzzer), foule ===== */
+const wzStadiumOn = ps => (VIEW === 'display' || VIEW === 'console') && (ps && ps.stadium !== undefined ? !!ps.stadium : wzFxSettings().stadium !== false) && wzFxSettings().animMode !== 'off';
+function wzShake() {
+  const tgt = VIEW === 'console' ? document.getElementById('pubPreviewInner') : document.getElementById('publicView');
+  if (!tgt) return;
+  tgt.classList.remove('wz-shake'); void tgt.offsetWidth; tgt.classList.add('wz-shake');
+  clearTimeout(wzShake._t); wzShake._t = setTimeout(() => tgt.classList.remove('wz-shake'), 700);
+}
+function wzCrowd(kind) {
+  const cfg = wzFxSettings(); if (cfg.animMode === 'off' || cfg.sfxVolume <= 0) return;
+  try {
+    uiCtx = uiCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (uiCtx.state === 'suspended') uiCtx.resume();
+    const cheer = kind === 'cheer', dur = cheer ? 2.4 : 1.0;
+    const sr = uiCtx.sampleRate, len = Math.floor(sr * dur);
+    const buf = uiCtx.createBuffer(1, len, sr), ch = buf.getChannelData(0);
+    let lvl = 0;
+    for (let i = 0; i < len; i++) {
+      lvl = lvl * 0.995 + (Math.random() * 2 - 1) * 0.05;
+      ch[i] = (Math.random() * 2 - 1) * 0.6 + lvl * 8;
+    }
+    const src = uiCtx.createBufferSource(); src.buffer = buf;
+    const bp = uiCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = cheer ? 1200 : 650; bp.Q.value = 0.7;
+    const hp = uiCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 300;
+    const g = uiCtx.createGain(); const t = uiCtx.currentTime;
+    const vol = Math.max(0.001, cfg.sfxVolume * 0.30);
+    g.gain.setValueAtTime(0.0001, t);
+    if (cheer) {
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.3);
+      g.gain.exponentialRampToValueAtTime(vol * 0.7, t + 1.0);
+      g.gain.exponentialRampToValueAtTime(vol * 0.85, t + 1.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    } else {
+      g.gain.exponentialRampToValueAtTime(vol * 0.8, t + 0.1);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    }
+    src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(uiCtx.destination);
+    src.start(t); src.stop(t + dur);
+    if (cheer) {
+      [880, 1100, 1320].forEach((f, i) => {
+        const o = uiCtx.createOscillator(), og = uiCtx.createGain(), st = t + 0.15 + i * 0.18;
+        o.type = 'sine'; o.frequency.setValueAtTime(f, st); o.frequency.exponentialRampToValueAtTime(f * 1.06, st + 0.18);
+        og.gain.setValueAtTime(0.0001, st); og.gain.exponentialRampToValueAtTime(Math.max(0.001, cfg.sfxVolume * 0.04), st + 0.03); og.gain.exponentialRampToValueAtTime(0.0001, st + 0.2);
+        o.connect(og); og.connect(uiCtx.destination); o.start(st); o.stop(st + 0.22);
+      });
+    }
+  } catch {}
+}
+function wzStadiumGoal(ps) {
+  if (!wzStadiumOn(ps) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wzFxBurstConfetti(170);
+  wzCrowd('cheer');
+}
+function wzStadiumBuzz(ps) {
+  if (!wzStadiumOn(ps)) return;
+  wzShake();
+  wzCrowd('oh');
 }
 function wzFxInit() {
   if (wzFxState || VIEW === 'console') return;
@@ -4861,6 +4925,13 @@ function wzFxInit() {
 }
 function wzFxUpdate(ps) {
   const phase = ps.final ? 'podium' : ps.ans ? 'answer' : (ps.buzz && ps.buzz.order && ps.buzz.order.length) ? 'winner' : (ps.buzz && ps.buzz.open) ? 'buzz' : ps.hidden ? 'getready' : (ps.qText || ps.clues.length) ? 'question' : 'idle';
+  const buzzWinner = (ps.buzz && ps.buzz.order && ps.buzz.order[0]) || '';
+  const buzzKey = buzzWinner ? buzzWinner + '|' + (ps.buzz.openId || '') : '';
+  const fxRoot = document.getElementById('wzFx');
+  if (fxRoot) {
+    if (buzzKey && fxRoot.dataset.lastStadiumBuzz !== buzzKey) wzStadiumBuzz(ps);
+    fxRoot.dataset.lastStadiumBuzz = buzzKey;
+  }
   wzFxInit(); if (!wzFxState) return;
   const root = wzFxState.root, cfg = wzFxSettings();
   const winner = (ps.buzz && ps.buzz.order && ps.buzz.order[0]) || 'none';
@@ -5039,6 +5110,7 @@ function renderPublic(ps, el) {
     if (scoresEl) {
       scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
       scoresEl.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(()=>n.classList.remove('bump'), 500); } });
+      if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) > Number(oldScores[t.id]))) wzStadiumGoal(ps);
     }
     pubTick(); wzFxUpdate(ps); return;
   }
@@ -5094,6 +5166,7 @@ function renderPublic(ps, el) {
     }
   }
   el.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(() => n.classList.remove('bump'), 420); } });
+  if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) > Number(oldScores[t.id]))) wzStadiumGoal(ps);
   const aBtn = el.querySelector('#pubAudioBtn');
   let aEl = document.getElementById('pubAudioPlayer');
   if (aBtn) {
@@ -5318,6 +5391,7 @@ if (VIEW === 'console') {
 return Object.assign({
       lang: S.lang, theme: S.theme, bgUrl: isData ? '' : (S.bgUrl || DEFAULT_BG), bgIsData: isData,
       jitsiEmbed: !!cfg.jitsiEmbed, jitsiUrl,
+      stadium: cfg.stadium !== false,
       round: r.key, roundTitle: `${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
       value: isQ ? currentValue() : 0,
       qText: isQ && q && !hide ? q.question : '',
@@ -6098,7 +6172,7 @@ function normQ(o) {
     $('#bgUrlIn').value = S.bgUrl && !S.bgUrl.startsWith('data:') ? S.bgUrl : DEFAULT_BG;
     $('#inSrc').value = cfg.inputSrc; $('#outLocal').checked = cfg.outLocal; $('#outDisplay').checked = cfg.outDisplay;
     $('#camChk').checked = cfg.camera; $('#commChk').checked = cfg.aiComment;     $('#rulePen').value = cfg.penalty; $('#ruleWin').value = cfg.buzzWindow; $('#ruleAns').value = cfg.answerSec;
-    $('#animSel').value = ['full','reduced','off'].includes(cfg.animMode) ? cfg.animMode : 'full'; $('#lightFxChk').checked = !!cfg.lightFx; const _lm=$('#lightModeChk'); if(_lm) _lm.checked=!!cfg.lightMode; $('#sfxVol').value = Math.round((Number(cfg.sfxVolume) || 0) * 100); updatePresetDesc();
+    $('#animSel').value = ['full','reduced','off'].includes(cfg.animMode) ? cfg.animMode : 'full'; $('#lightFxChk').checked = !!cfg.lightFx; const _lm=$('#lightModeChk'); if(_lm) _lm.checked=!!cfg.lightMode; const _st=$('#stadiumChk'); if(_st) _st.checked = cfg.stadium !== false; $('#sfxVol').value = Math.round((Number(cfg.sfxVolume) || 0) * 100); updatePresetDesc();
   }
 
   document.addEventListener('click', e => {
@@ -6223,6 +6297,7 @@ function normQ(o) {
   $('#ruleAns').onchange = e => { cfg.answerSec = Math.min(120, Math.max(0, Number(e.target.value) || 0)); saveCfg(); };
   $('#animSel').onchange = e => { cfg.animMode = ['full','reduced','off'].includes(e.target.value) ? e.target.value : 'full'; saveCfg(); };
     $('#lightFxChk').onchange = e => { cfg.lightFx = !!e.target.checked; saveCfg(); };
+    const stc = $('#stadiumChk'); if (stc) stc.onchange = e => { cfg.stadium = !!e.target.checked; saveCfg(); publish(); };
     const lmc=$('#lightModeChk'); if(lmc) lmc.onchange = e => { cfg.lightMode = !!e.target.checked; if(cfg.lightMode){ cfg.animMode='reduced'; cfg.lightFx=false; } saveCfg(); syncCfgUI(); publish(); };
   $('#sfxVol').onchange = e => { cfg.sfxVolume = Math.min(1, Math.max(0, (Number(e.target.value) || 0) / 100)); saveCfg(); };
   $('#bankReset').onclick = () => { S.used = []; save(); renderBankInfo(); };
