@@ -431,6 +431,9 @@ body.wz-lightfx .qtype-anim-3d *{animation-duration:0s !important;transition-dur
 /* team layout safety */
 .team-q,.team-hud,.team-mini-rank,#answerNow{max-width:920px;width:100%;margin-left:auto;margin-right:auto}
 #buzzBtn{max-width:920px;margin-left:auto;margin-right:auto;display:block}
+.react-row{display:flex;gap:10px;justify-content:center;margin:1vmin 0}
+.react-btn{font-size:clamp(24px,6vw,40px);border-radius:999px;padding:1.4vmin 3vmin;background:rgba(16,42,66,.8);border:1px solid rgba(231,185,91,.35);cursor:pointer;transition:transform .12s}
+.react-btn:active{transform:scale(.88)}
 .team-mini-rank .rank-pill{min-height:32px;display:inline-flex;align-items:center}
 /* console dashboard touches */
 #consoleView .card{border-color:var(--wz-edge)}
@@ -687,6 +690,25 @@ body.pubmode{overflow-x:hidden}
 .poll-row .pn{min-width:9em;text-align:start}
 .poll-row .pb{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
 .poll-row .pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#19b9b2,#e7b95b);transition:width .4s}
+.dbl-chip.chain{background:rgba(25,185,178,.2);border-color:rgba(25,185,178,.6);color:#57d9cf}
+.pub-photo{margin-top:1vmin;padding:.6vmin 2vmin;border-radius:999px;background:rgba(231,185,91,.15);border:1px solid var(--wz-gold,#e7b95b);color:#f7dca2;font-weight:800;letter-spacing:.08em;animation:wzStarPulse 1.2s ease-in-out infinite;text-align:center}
+.pub-wait{display:flex;flex-direction:column;align-items:center;gap:2vmin;padding:3vmin 1vmin;text-align:center}
+.pub-wait .pw-title{font-size:clamp(22px,3.4vw,44px);font-weight:900;color:#f5efe0;opacity:.95}
+.pub-wait .pw-teams{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pub-wait .pw-team{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(16,42,66,.85);border:1px solid rgba(231,185,91,.3);font-weight:700;transition:all .4s}
+.pub-wait .pw-team i{width:10px;height:10px;border-radius:50%;background:#64748b;box-shadow:none}
+.pub-wait .pw-team.on{border-color:rgba(53,228,194,.7);color:#eafff5}
+.pub-wait .pw-team.on i{background:#35e4c2;box-shadow:0 0 12px #35e4c2;animation:wzStarPulse 1.6s ease-in-out infinite}
+.pub-wait .pw-count{font-size:clamp(16px,2vw,26px);font-weight:800;color:#f7dca2}
+.pub-lower{display:flex;align-items:center;gap:1.6vmin;padding:.9vmin 1.6vmin;border-radius:10px;background:linear-gradient(90deg,rgba(10,22,34,.92),rgba(27,79,138,.75));border-top:2px solid var(--wz-gold,#e7b95b);font-size:clamp(12px,1.3vw,18px);color:#f5efe0}
+.pub-lower .pl-brand{font-weight:900;color:#e7b95b;letter-spacing:.06em}
+.pub-lower .pl-round{font-weight:700}
+.pub-lower .pl-lead{margin-inline-start:auto;color:#f7dca2;font-weight:700}
+.pub-lower .pl-year{opacity:.65;letter-spacing:.05em}
+.pub-reacts{position:fixed;inset-inline-start:2vmin;top:16vmin;display:flex;flex-direction:column;gap:1vmin;z-index:30;pointer-events:none}
+.pub-reacts .pr{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(10,22,34,.88);border:1px solid rgba(231,185,91,.4);font-size:clamp(20px,2.6vw,34px);animation:prFloat 7s forwards;animation-delay:calc(var(--i) * .25s)}
+.pub-reacts .pr b{font-size:.5em;font-weight:700;color:#f5efe0}
+@keyframes prFloat{0%{opacity:0;transform:translateY(24px) scale(.6)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 @media (prefers-reduced-motion: reduce){.pts-fly{transition:none}}
 
 </style>
@@ -872,6 +894,11 @@ body.pubmode{overflow-x:hidden}
     <div id="teamQ" class="team-q" hidden></div>
     <div id="answerNow" class="answer-now" hidden></div>
     <button id="buzzBtn" disabled></button>
+    <div class="react-row" id="reactRow">
+      <button class="react-btn" data-emoji="👍">👍</button>
+      <button class="react-btn" data-emoji="😮">😮</button>
+      <button class="react-btn" data-emoji="😅">😅</button>
+    </div>
     <div id="pressedNow" class="pressed-now" hidden></div>
     <div class="team-mini-rank" id="teamRankBar"></div>
   </div>
@@ -942,7 +969,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
-  jokerDouble: '×2 جوكر', timePlus: '+15 ث', stakeLbl: 'المخاطرة', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
+  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
@@ -1010,7 +1037,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
-  jokerDouble: '×2 Joker', timePlus: '+15 s', stakeLbl: 'Mise', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
+  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
@@ -5141,15 +5168,15 @@ function renderPublic(ps, el) {
   else if (ps.round === 'clues' && !qText) qText = L('whoAmI');
 
   const showJitsi = VIEW === 'display' && ps.jitsiEmbed && ps.jitsiUrl;
-  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.stake,ps.subs,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter,ps.poll?JSON.stringify(ps.poll.votes)+ps.poll.open:'']);
+  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.stake,ps.subs,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,JSON.stringify(ps.buzz.rts||{}),ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)+'|'+(t.chain||0)),JSON.stringify(ps.online||[]),JSON.stringify(ps.reactions||[]),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter,ps.poll?JSON.stringify(ps.poll.votes)+ps.poll.open:'']);
   const prevSig = el.dataset.sig;
-  const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points+':'+(t.dbl?1:0)));
+  const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points+':'+(t.dbl?1:0)+':'+(t.chain||0)));
   if (prevSig === sig && el.dataset.scoresSig !== scoresSig) {
     el.dataset.scoresSig = scoresSig;
     const oldScores = {}; el.querySelectorAll('.sc[data-team]').forEach(n => { oldScores[n.dataset.team] = n.querySelector('.v').textContent; });
     const scoresEl = el.querySelector('.pub-scores');
     if (scoresEl) {
-      scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
+      scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
       scoresEl.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(()=>n.classList.remove('bump'), 500); } });
       if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) > Number(oldScores[t.id]))) wzStadiumGoal(ps);
     }
@@ -5161,7 +5188,7 @@ function renderPublic(ps, el) {
   if (ps.inter) {
     let hi = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div></div>`;
     hi += `<div class="pub-inter"><div class="pi-title">&#9749; ${esc(L('interTitle'))}${ps.subs ? `<small class="pub-sub">${esc(L2('interTitle'))}</small>` : ''}</div><div class="pi-clock" id="pubInterClock">--:--</div><div class="pi-next">${esc(L('interNext'))}</div><div class="pi-teams">${sorted.map(t => `<span>${esc(t.name)} · ${t.points}</span>`).join('')}</div></div>`;
-    hi += `<div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+    hi += `<div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
     hi += pollHtml(ps);
     el.innerHTML = hi;
     pubInterTick(); wzFxUpdate(ps); pubTick();
@@ -5187,19 +5214,32 @@ function renderPublic(ps, el) {
     }
   }
   if (ps.audio) h += `<div class="pub-audio"><button id="pubAudioBtn" class="pub-audio-btn" type="button">&#9654; ${esc(L('playAudio'))}</button></div>`;
+  const idle = !ps.final && !qText && !ps.clues.length && !ps.ans && !ps.buzz.open && !ps.buzz.order.length && !ps.timer.total;
+  if (idle) {
+    const online = ps.online || [];
+    h += `<div class="pub-wait"><div class="pw-title">⏳ ${esc(L('getReady'))}</div><div class="pw-teams">${ps.teams.map(t => `<span class="pw-team ${online.includes(t.id) ? 'on' : ''}"><i></i>${esc(t.name)}</span>`).join('')}</div><div class="pw-count">📶 ${online.length}/${ps.teams.length}</div></div>`;
+  }
   if (ps.clues.length) h += `<ul class="pub-clues">${ps.clues.map((c, i) => `<li><b>${i + 1}.</b> ${esc(c)}</li>`).join('')}</ul>`;
   if (ps.ans) h += `<div class="pub-ans">&#10003; ${esc(ps.ans)}</div>`;
   if (ps.timer.total > 0) h += `<div class="pub-timer" id="pubTimer"><span id="pubTimerTxt"></span></div>`;
   if (first) h += `<div class="pub-buzz win"> ${esc(first.name)} ${L('buzzWin')}</div>`;
   else if (ps.buzz.open) h += `<div class="pub-buzz open"> ${L('buzzOpenTxt')}</div>`;
-  const racers = (ps.buzz.order || []).map((id, i) => ({ t: ps.teams.find(x => x.id === id), i })).filter(x => x.t);
-  if (racers.length) h += `<div class="pub-race">${racers.map(({ t, i }) => `<div class="racer ${i === 0 ? 'win' : ''}" style="--i:${i}"><span class="rname">${esc(t.name)}</span><span class="rtrack"><i></i></span><span class="rrank">#${i + 1}</span></div>`).join('')}</div>`;
+  const racers = (ps.buzz.order || []).map((id, i) => ({ t: ps.teams.find(x => x.id === id), i, rt: (ps.buzz.rts || {})[id] })).filter(x => x.t);
+  if (racers.length) {
+    const r1 = racers[0].rt, r2 = racers[1] && racers[1].rt;
+    const gap = (r1 != null && r2 != null && r1 < 1e9 && r2 < 1e9) ? Math.abs(r2 - r1) : null;
+    h += `<div class="pub-race">${racers.map(({ t, i, rt }) => `<div class="racer ${i === 0 ? 'win' : ''}" style="--i:${i}"><span class="rname">${esc(t.name)}</span><span class="rtrack"><i></i></span><span class="rrank">#${i + 1}${rt != null && rt < 1e9 ? ' · ' + rt + ' ms' : ''}</span></div>`).join('')}</div>`;
+    if (gap != null && gap <= 50) h += `<div class="pub-photo">📸 PHOTO FINISH · ${gap} ms</div>`;
+  }
   h += pollHtml(ps);
   h += `</div>`;
   if (showJitsi) {
     h += `<div class="pub-jitsi-col" id="jitsiContainer"></div>`;
   }
-  h += `</div><div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+  h += `</div><div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+  h += `<div class="pub-lower"><span class="pl-brand">✦ WANZAR</span><span class="pl-round">${esc(ps.roundTitle)}</span>${sorted[0] && sorted[0].points > 0 ? `<span class="pl-lead">🏆 ${esc(sorted[0].name)} · ${sorted[0].points}</span>` : ''}<span class="pl-year">SAÏDA 2026/2027</span></div>`;
+  const reacts = ps.reactions || [];
+  if (reacts.length) h += `<div class="pub-reacts">${reacts.map((r, i) => `<span class="pr" style="--i:${i}">${esc(r.emoji)}<b>${esc(r.team)}</b></span>`).join('')}</div>`;
 
   const oldFrame = $('#jitsiFrame');
   const oldScores = {}; el.querySelectorAll('.sc[data-team]').forEach(n => { oldScores[n.dataset.team] = n.querySelector('.v').textContent; });
@@ -5394,6 +5434,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       };
       btn.addEventListener('pointerdown',e=>{e.preventDefault();press();});
       btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();press();}});
+      document.querySelectorAll('.react-btn').forEach(rb => rb.onclick = () => { try { teamWs.send(JSON.stringify({ type: 'react', emoji: rb.dataset.emoji })); } catch {} try { wzFxSfx(880, .06, 'sine'); } catch {} });
       window.addEventListener('beforeunload',()=>clearTimeout(retryTimer));
     } else if (!window.Peer) { $('#teamName').textContent = 'PeerJS ?'; }
     else {
@@ -5409,6 +5450,7 @@ if (VIEW === 'display' || VIEW === 'team') {
         });
         conn.on('close', () => { setLink(false); if (!denied) setTimeout(connect, 2500); });
         conn.on('error', () => { setLink(false); });
+        document.querySelectorAll('.react-btn').forEach(rb => rb.onclick = () => { try { if (conn && conn.open) conn.send({ type: 'react', emoji: rb.dataset.emoji }); } catch {} });
       };
       peer = new Peer();
       peer.on('open', connect);
@@ -5463,6 +5505,7 @@ if (VIEW === 'console') {
   $('#consoleLogo').onclick = () => $('#bgFile').click();
   let displayWin = null;
   let pollOn = false, pollData = null, pollT = null;
+  let reactions = [];
   const conns = new Set();
   let peer = null, wsHost = null, hostId = localStorage.getItem('wanzar2_host_id');
 
@@ -5494,9 +5537,11 @@ return Object.assign({
       clues: isQ && q && r.key === 'clues' && !hide ? q.clues.slice(0, S.clueShown) : [],
       ans: isQ && q && pubAnswer ? q.answer : '',
       timer: { running: timer.running, remainingMs: timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.total },
-      teams: S.teams.map(t => ({ id: t.id, name: t.name, points: t.points, dbl: !!t.dbl })),
+      teams: S.teams.map(t => ({ id: t.id, name: t.name, points: t.points, dbl: !!t.dbl, chain: t.chain || 0 })),
+      online: connectedTeamIds(),
+      reactions: reactions.filter(r => Date.now() - r.at < 7000).map(r => ({ emoji: r.emoji, team: (S.teams.find(t => t.id === r.teamId) || {}).name || '', at: r.at })),
       badges: computeBadges(),
-      buzz: { open: buzz.open, order: buzz.order.slice(), locked: buzz.locked.slice(), openId: buzz.openId }
+      buzz: { open: buzz.open, order: buzz.order.slice(), locked: buzz.locked.slice(), openId: buzz.openId, rts: Object.assign({}, buzz.rts) }
     }, isData && full ? { bgData: S.bgUrl } : {});
   }
   const displayAlive = () => displayWin && !displayWin.closed;
@@ -5535,6 +5580,7 @@ return Object.assign({
         try {
           const d = JSON.parse(ev.data);
           if (d.type === 'buzz') onBuzz(d.team_id, Number(d.rt)||0, d.open_id);
+          else if (d.type === 'react') onReact(d.team_id, d.emoji);
           else if (d.type === 'presence') {
             const list = d.teams || d.online;
             if (Array.isArray(list)) {
@@ -5571,6 +5617,7 @@ return Object.assign({
           conn.teamId = d.teamId; conn.ok = true; conns.add(conn); renderLinks();
         }
         else if (d.type === 'buzz' && conn.ok) onBuzz(conn.teamId, d.rt, d.openId);
+        else if (d.type === 'react' && conn.ok) onReact(conn.teamId, d.emoji);
         else if (d.type === 'pong' && conn.ok) { conn.rtt = Math.max(0, Date.now() - d.t); updateRtt(conn); }
       });
       conn.on('close', () => { conns.delete(conn); renderLinks(); });
@@ -5603,6 +5650,12 @@ return Object.assign({
     if (buzz.locked.includes(teamId)) buzz.locked = buzz.locked.filter(id => id !== teamId);
     else buzz.locked.push(teamId);
     renderStage(); publish();
+  }
+  function onReact(teamId, emoji) {
+    if (!S.teams.find(t => t.id === teamId) || !emoji) return;
+    reactions.push({ teamId, emoji: String(emoji).slice(0, 8), at: Date.now() });
+    if (reactions.length > 8) reactions.shift();
+    publish();
   }
   function onBuzz(teamId, rt, openId) {
     if (!buzz.open || buzz.locked.includes(teamId) || buzz.order.includes(teamId) || buzz.pending.some(p => p.teamId === teamId) || !S.teams.find(t => t.id === teamId)) return;
@@ -5726,6 +5779,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function award(teamId, delta, reason) {
     const t = S.teams.find(x => x.id === teamId); if (!t || !delta) return;
     if (reason === 'correct' && delta > 0 && t.dbl) { delta *= 2; t.dbl = false; toast('×2 ' + t.name); }
+    if (t.chain && (reason === 'correct' || reason === 'penalty')) { const lvl = t.chain; delta *= 2 ** lvl; t.chain = 0; toast('🔗 ×' + (2 ** lvl)); }
     if (stake > 1 && (reason === 'correct' || reason === 'penalty')) { delta *= stake; toast('×' + stake); stake = 1; }
     t.points += delta;
     if (reason === 'correct' && delta > 0) { pubAnswer = true; answerVisible = true; buzz.open = false; clearTimeout(buzz.winT); buzz.winT = null; stopTimer(); }
@@ -6117,6 +6171,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
             <span class="row">
               <button class="btn" data-act="lockTeam" data-id="${t.id}">${locked ? esc(tr('unlockBtn')) : esc(tr('lockBtn'))}</button>
               <button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button>
+              <button class="btn ${t.chain ? 'dbl-armed' : ''}" data-act="chain" data-id="${t.id}" title="${esc(tr('chainLbl'))}">🔗${t.chain ? '×' + (2 ** t.chain) : ''}</button>
               ${rank >= 0 ? `<button class="btn danger" data-act="wrong" data-id="${t.id}">${esc(tr('wrongReopen'))}</button>` : ''}<button class="btn danger" data-act="award" data-id="${t.id}" data-v="-${cfg.penalty}">−${cfg.penalty}</button>
               <button class="btn ok" data-act="award" data-id="${t.id}" data-v="${val}">${esc(tr('award'))} +${val}</button>
             </span></div>`;
@@ -6131,7 +6186,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
     const badges = computeBadges();
     $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="palmares">${esc(tr('palmares'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
-      `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard" data-team="${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b>${t.dbl ? '<span class="dbl-chip">×2</span>' : ''} ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button><button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button></span></div>`).join('')}</div>`;
+      `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard" data-team="${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b>${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''} ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button><button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button><button class="btn ${t.chain ? 'dbl-armed' : ''}" data-act="chain" data-id="${t.id}" title="${esc(tr('chainLbl'))}">🔗${t.chain ? '×' + (2 ** t.chain) : ''}</button></span></div>`).join('')}</div>`;
   }
   function renderBankInfo() { $('#bankInfo').textContent = tr('bankInfo', bank.length, S.used.length); }
   function updatePresetDesc() {
@@ -6445,6 +6500,7 @@ function normQ(o) {
       case 'award': { const rc = b.getBoundingClientRect(), v = Number(b.dataset.v); award(id, v, v > 0 ? 'correct' : 'penalty'); flyPoints(rc, v, id); break; }
       case 'adj': { const rc = b.getBoundingClientRect(), v = Number(b.dataset.v); award(id, v, 'manual'); flyPoints(rc, v, id); break; }
       case 'dbl': { const t = S.teams.find(x => x.id === id); if (t) { t.dbl = !t.dbl; save(); renderScores(); renderStage(); publish(); } break; }
+      case 'chain': { const t = S.teams.find(x => x.id === id); if (t) { t.chain = ((t.chain || 0) + 1) % 3; save(); renderScores(); renderStage(); publish(); } break; }
       case 'tplus': timerPlus(15); break;
       case 'stake': stake = Math.min(3, Math.max(1, Number(b.dataset.v) || 1)); renderStage(); publish(); break;
       case 'inter': toggleInter(); break;
@@ -6478,7 +6534,7 @@ function normQ(o) {
       case 'undo': undo(); break;
       case 'export': exportCsv(); break;
       case 'resetAll':
-        if (confirm(tr('confirmReset'))) { S.teams.forEach(t => { t.points = 0; t.dbl = false; }); S.log = []; S.used = []; S.question = null; S.clueShown = 0; clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0; save(); renderAll(); publish(); }
+        if (confirm(tr('confirmReset'))) { S.teams.forEach(t => { t.points = 0; t.dbl = false; t.chain = 0; }); S.log = []; S.used = []; S.question = null; S.clueShown = 0; clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0; save(); renderAll(); publish(); }
         break;
       case 'delTeam':
         if (S.teams.length > 1) { S.teams = S.teams.filter(t => t.id !== id); save(); renderTeamList(); renderStage(); renderScores(); renderLinks(); publish(); }

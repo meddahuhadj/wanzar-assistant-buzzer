@@ -684,6 +684,10 @@ async def websocket_room_role(websocket: WebSocket, room: str, role: str, team_i
                     })
                 elif mtype == "pong":
                     pass
+                elif mtype == "react":
+                    em = str(msg.get("emoji") or "")[:8]
+                    if em in ("👍", "😮", "😅", "🔥", "❤️", "😂"):
+                        await ws_manager.send_to_role(room, "host", {"type": "react", "team_id": team_id, "emoji": em})
 
             # role == "display" : récepteur passif
 

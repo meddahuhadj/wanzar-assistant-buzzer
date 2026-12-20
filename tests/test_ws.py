@@ -107,6 +107,20 @@ def test_rt_longer_than_server_elapsed_is_clamped():
             assert b["rt"] <= b["server_elapsed_ms"] + 5 and b["suspect"] is True
 
 
+def test_team_react_forwarded_to_host():
+    with host() as h:
+        recv_until(h, "presence")
+        state(h)
+        with c.websocket_connect(f"/ws/{ROOM}/team?team_id=t1&token=tok1") as t:
+            t.send_text(json.dumps({"type": "react", "emoji": "👍"}))
+            m = recv_until(h, "react")
+            assert m["team_id"] == "t1" and m["emoji"] == "👍"
+            # emoji hors liste blanche ignoré : le suivant arrive directement
+            t.send_text(json.dumps({"type": "react", "emoji": "<script>"}))
+            t.send_text(json.dumps({"type": "react", "emoji": "🔥"}))
+            assert recv_until(h, "react")["emoji"] == "🔥"
+
+
 def test_public_poll_flow():
     room = "r-poll"
     teams = [{"id": "t1", "name": "Equipe A"}, {"id": "t2", "name": "Equipe B"}]
