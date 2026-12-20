@@ -717,6 +717,12 @@ body.pubmode{overflow-x:hidden}
 #wzFloat3d .wz3d-back b{font-size:7px;padding:4px 1px}
 #wzFloat3d .wz3d-pages{top:4px;bottom:4px;left:-9px;width:10px}
 @media (prefers-reduced-motion: reduce){#wzFloat3d .wz3d-object{animation:none}}
+#compClock{position:fixed;bottom:18px;inset-inline-start:18px;z-index:46;display:flex;gap:6px;align-items:center;background:rgba(10,22,34,.9);border:1px solid rgba(231,185,91,.4);border-radius:999px;padding:4px 6px;backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+#compClock button{border:0;background:transparent;color:#f5efe0;font-weight:800;font-size:clamp(14px,1.4vw,18px);cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+#compClock button:hover{background:rgba(255,255,255,.08)}
+#compClock .cc-dot{width:10px;height:10px;border-radius:50%;background:#64748b}
+#compClock.running .cc-dot{background:#35e4c2;box-shadow:0 0 10px #35e4c2;animation:wzStarPulse 1.6s ease-in-out infinite}
+#compClockReset{font-size:16px!important;padding:6px 8px!important}
 @keyframes prFloat{0%{opacity:0;transform:translateY(24px) scale(.6)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 @media (prefers-reduced-motion: reduce){.pts-fly{transition:none}}
 
@@ -887,6 +893,10 @@ body.pubmode{overflow-x:hidden}
     <div class="wz3d-cover"><span>📚</span><strong>SAÏDA<br>2026/2027</strong></div>
   </div>
 </div>
+<div id="compClock" hidden>
+  <button id="compClockToggle" type="button" title="Démarrer / pause"><i class="cc-dot"></i><span id="compClockTxt">00:00:00</span></button>
+  <button id="compClockReset" type="button" title="Remettre à zéro">↺</button>
+</div>
 <div id="publicView" hidden>
   <div id="wzFx" aria-hidden="true"><div class="wz-fx-zellige"></div><div class="wz-fx-sheen"></div><canvas id="wzDust"></canvas><div class="wz-shockwave"></div></div>
   <div id="wzCurtain" aria-hidden="true"><div class="wz-curtain-l"></div><div class="wz-curtain-r"></div><div class="wz-curtain-title" id="wzCurtainTitle"></div></div>
@@ -984,7 +994,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
-  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', recStart: '🎬 تسجيل', recStop: 'إيقاف', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
+  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', recStart: '🎬 تسجيل', recStop: 'إيقاف', confirmClock: 'تصفير مؤقت المسابقة؟', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
@@ -1052,7 +1062,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
-  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', recStart: '🎬 Enregistrer', recStop: 'Arrêter', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
+  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', recStart: '🎬 Enregistrer', recStop: 'Arrêter', confirmClock: 'Remettre le chrono de la compétition à zéro ?', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
@@ -4727,7 +4737,8 @@ const defaultState = () => ({
     { id: 't6', name: 'مكتبة سيدي بوبكر', points: 0 },
     { id: 't7', name: 'مكتبة المعمورة', points: 0 }
   ],
-  roundIndex: 0, question: null, clueShown: 0, catFilter: 'all', used: [], log: [], timerSec: 20, bestRt: {}
+  roundIndex: 0, question: null, clueShown: 0, catFilter: 'all', used: [], log: [], timerSec: 20, bestRt: {},
+  compClock: { startedAt: null, accumMs: 0 }
 });
 const defaultCfg = () => ({
   domain: 'meet.jit.si', room: 'Competition-Bibliotheques-Saida', jitsiEmbed: false,
@@ -6657,6 +6668,20 @@ function normQ(o) {
     const q = S.question; if (!q) { toast(tr('noQuestion')); return; }
     aiOrWarn(P().check(q.answer, y)); $('#saidIn').value = '';
   };
+
+  const ccState = () => { S.compClock = S.compClock || { startedAt: null, accumMs: 0 }; return S.compClock; };
+  const compElapsed = () => { const c = ccState(); return c.accumMs + (c.startedAt ? Date.now() - c.startedAt : 0); };
+  const fmtElapsed = ms => { const s = Math.floor(ms / 1000); return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+  const updateCompClock = () => {
+    const box = $('#compClock'), txt = $('#compClockTxt'); if (!box || !txt) return;
+    txt.textContent = fmtElapsed(compElapsed());
+    box.classList.toggle('running', !!ccState().startedAt);
+  };
+  $('#compClock').hidden = false;
+  $('#compClockToggle').onclick = () => { const c = ccState(); if (c.startedAt) { c.accumMs += Date.now() - c.startedAt; c.startedAt = null; } else { c.startedAt = Date.now(); } save(); updateCompClock(); };
+  $('#compClockReset').onclick = () => { if (!confirm(tr('confirmClock'))) return; S.compClock = { startedAt: null, accumMs: 0 }; save(); updateCompClock(); };
+  setInterval(updateCompClock, 1000);
+  updateCompClock();
 
   syncCfgUI(); applyI18n(); renderAll(); renderPubPreview(); refreshSinks(); initPeer(); updateAIButton();
 }
