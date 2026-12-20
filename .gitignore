@@ -4,5 +4,7 @@ __pycache__/
 *.pyc
 *.db
 .pytest_cache/
+_archive/
+.venv/
 
 .vercel

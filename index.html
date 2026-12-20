@@ -663,6 +663,20 @@ body.pubmode{overflow-x:hidden}
 .choice.gone{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .qcm-card.gone{opacity:.15;filter:grayscale(1);transform:scale(.85);pointer-events:none}
 
+/* vol de points, joker x2, entracte */
+.pts-fly{position:fixed;z-index:9999;pointer-events:none;font-weight:900;font-size:24px;color:#35e4c2;text-shadow:0 2px 12px rgba(0,0,0,.65);transform:translate(-50%,-50%);transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .75s;will-change:transform,opacity}
+.pts-fly.minus{color:#ff6b81}
+.teamcard.bump{animation:wzScoreBump .55s}
+.btn.dbl-armed{background:linear-gradient(120deg,#f59e0b,#f97316);color:#1a1206;box-shadow:0 0 14px rgba(245,158,11,.55)}
+.dbl-chip{display:inline-block;margin-inline-start:.4em;padding:.05em .45em;border-radius:999px;background:rgba(245,158,11,.22);border:1px solid rgba(245,158,11,.6);font-size:.72em;font-weight:800;color:#fbbf24}
+.pub-inter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:4vmin 2vmin;text-align:center}
+.pub-inter .pi-title{font-size:clamp(28px,5vw,64px);font-weight:900;letter-spacing:.04em;background:linear-gradient(90deg,#f7dca2,#e7b95b,#19b9b2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pub-inter .pi-clock{font-size:clamp(56px,14vw,180px);font-weight:900;font-variant-numeric:tabular-nums;color:#f5efe0;text-shadow:0 0 40px rgba(25,185,178,.4)}
+.pub-inter .pi-next{font-size:clamp(15px,1.8vw,24px);color:var(--mu,#c9bda8)}
+.pub-inter .pi-teams{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pub-inter .pi-teams span{padding:6px 14px;border-radius:999px;background:rgba(16,42,66,.85);border:1px solid rgba(231,185,91,.4);font-weight:700}
+@media (prefers-reduced-motion: reduce){.pts-fly{transition:none}}
+
 </style>
 </head>
 <body>
@@ -911,6 +925,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
+  jokerDouble: '×2 جوكر', timePlus: '+15 ث', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
@@ -978,6 +993,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
+  jokerDouble: '×2 Joker', timePlus: '+15 s', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
@@ -4753,6 +4769,7 @@ applyBrandImage(S.bgUrl);
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
 let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
+let intermission = null, interT = null, interDeadline = 0;
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -5090,6 +5107,7 @@ function renderPublic(ps, el) {
   document.documentElement.lang = ps.lang;
   document.body.classList.toggle('light', ps.theme === 'light');
   pubT = Object.assign({}, ps.timer, { recv: Date.now() });
+  if (ps.inter) interDeadline = Date.now() + ps.inter.remainingMs;
   const max = Math.max(1, ...ps.teams.map(t => t.points));
   const sorted = [...ps.teams].sort((a, b) => b.points - a.points);
   const lead = sorted.length && sorted[0].points > 0 ? sorted[0].id : null;
@@ -5100,15 +5118,15 @@ function renderPublic(ps, el) {
   else if (ps.round === 'clues' && !qText) qText = L('whoAmI');
 
   const showJitsi = VIEW === 'display' && ps.jitsiEmbed && ps.jitsiUrl;
-  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name),showJitsi,ps.jitsiUrl,ps.timer.total>0]);
+  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter]);
   const prevSig = el.dataset.sig;
-  const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points));
+  const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points+':'+(t.dbl?1:0)));
   if (prevSig === sig && el.dataset.scoresSig !== scoresSig) {
     el.dataset.scoresSig = scoresSig;
     const oldScores = {}; el.querySelectorAll('.sc[data-team]').forEach(n => { oldScores[n.dataset.team] = n.querySelector('.v').textContent; });
     const scoresEl = el.querySelector('.pub-scores');
     if (scoresEl) {
-      scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
+      scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
       scoresEl.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(()=>n.classList.remove('bump'), 500); } });
       if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) > Number(oldScores[t.id]))) wzStadiumGoal(ps);
     }
@@ -5116,6 +5134,15 @@ function renderPublic(ps, el) {
   }
   if (prevSig === sig) { pubTick(); wzFxUpdate(ps); return; }
   el.dataset.sig = sig; el.dataset.scoresSig = scoresSig;
+
+  if (ps.inter) {
+    let hi = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div></div>`;
+    hi += `<div class="pub-inter"><div class="pi-title">&#9749; ${esc(L('interTitle'))}</div><div class="pi-clock" id="pubInterClock">--:--</div><div class="pi-next">${esc(L('interNext'))}</div><div class="pi-teams">${sorted.map(t => `<span>${esc(t.name)} · ${t.points}</span>`).join('')}</div></div>`;
+    hi += `<div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+    el.innerHTML = hi;
+    pubInterTick(); wzFxUpdate(ps); pubTick();
+    return;
+  }
 
   let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div>${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
   h += `<div class="pub-layout ${showJitsi ? 'with-jitsi' : ''}"><div class="pub-stage-col">`;
@@ -5147,7 +5174,7 @@ function renderPublic(ps, el) {
   if (showJitsi) {
     h += `<div class="pub-jitsi-col" id="jitsiContainer"></div>`;
   }
-  h += `</div><div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+  h += `</div><div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
 
   const oldFrame = $('#jitsiFrame');
   const oldScores = {}; el.querySelectorAll('.sc[data-team]').forEach(n => { oldScores[n.dataset.team] = n.querySelector('.v').textContent; });
@@ -5182,8 +5209,14 @@ function renderPublic(ps, el) {
   pubTick();
 }
 let heartSec = -1;
+function pubInterTick() {
+  const el = document.getElementById('pubInterClock');
+  if (!el) return;
+  el.textContent = fmt(Math.max(0, interDeadline - Date.now()));
+}
 function pubTick() {
   if (!pubT) return;
+  pubInterTick();
   const rem = pubT.running ? Math.max(0, pubT.remainingMs - (Date.now() - pubT.recv)) : pubT.remainingMs;
   ['#pubTimer', '#teamTimer'].forEach(sel => {
     const el = $(sel); if (!el) return;
@@ -5392,6 +5425,7 @@ return Object.assign({
       lang: S.lang, theme: S.theme, bgUrl: isData ? '' : (S.bgUrl || DEFAULT_BG), bgIsData: isData,
       jitsiEmbed: !!cfg.jitsiEmbed, jitsiUrl,
       stadium: cfg.stadium !== false,
+      inter: intermission ? { remainingMs: Math.max(0, intermission.until - Date.now()) } : null,
       round: r.key, roundTitle: `${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
       value: isQ ? currentValue() : 0,
       qText: isQ && q && !hide ? q.question : '',
@@ -5401,7 +5435,7 @@ return Object.assign({
       clues: isQ && q && r.key === 'clues' && !hide ? q.clues.slice(0, S.clueShown) : [],
       ans: isQ && q && pubAnswer ? q.answer : '',
       timer: { running: timer.running, remainingMs: timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.total },
-      teams: S.teams.map(t => ({ id: t.id, name: t.name, points: t.points })),
+      teams: S.teams.map(t => ({ id: t.id, name: t.name, points: t.points, dbl: !!t.dbl })),
       badges: computeBadges(),
       buzz: { open: buzz.open, order: buzz.order.slice(), locked: buzz.locked.slice(), openId: buzz.openId }
     }, isData && full ? { bgData: S.bgUrl } : {});
@@ -5630,6 +5664,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
 
   function award(teamId, delta, reason) {
     const t = S.teams.find(x => x.id === teamId); if (!t || !delta) return;
+    if (reason === 'correct' && delta > 0 && t.dbl) { delta *= 2; t.dbl = false; toast('×2 ' + t.name); }
     t.points += delta;
     if (reason === 'correct' && delta > 0) { pubAnswer = true; answerVisible = true; buzz.open = false; clearTimeout(buzz.winT); buzz.winT = null; stopTimer(); }
     S.log.push({ ts: Date.now(), teamId, team: t.name, round: ROUNDS[S.roundIndex].key, delta, reason });
@@ -5650,6 +5685,93 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const csv = '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'wanzar-resultats-saida-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+  }
+
+  function flyPoints(rect, delta, teamId) {
+    if (!rect || !delta || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = document.querySelector(`#scoreCard .teamcard[data-team="${String(teamId).replace(/[^A-Za-z0-9_-]/g, '')}"]`);
+    const el = document.createElement('div');
+    el.className = 'pts-fly' + (delta < 0 ? ' minus' : '');
+    el.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+    el.style.left = (rect.left + rect.width / 2) + 'px';
+    el.style.top = (rect.top + rect.height / 2) + 'px';
+    document.body.appendChild(el);
+    const br = target ? target.getBoundingClientRect() : null;
+    const b = br && br.width > 0 ? br : null;
+    requestAnimationFrame(() => {
+      const dx = b ? b.left + b.width / 2 - (rect.left + rect.width / 2) : 0;
+      const dy = b ? b.top + b.height / 2 - (rect.top + rect.height / 2) : -70;
+      el.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.55)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => {
+      el.remove();
+      if (target) { target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump'); setTimeout(() => target.classList.remove('bump'), 620); }
+    }, 800);
+  }
+
+  function toggleInter() {
+    if (intermission) {
+      intermission = null; clearInterval(interT); interT = null;
+    } else {
+      intermission = { until: Date.now() + 5 * 60000 };
+      clearInterval(interT);
+      interT = setInterval(() => {
+        if (!intermission) return;
+        if (Date.now() >= intermission.until) { intermission = null; clearInterval(interT); interT = null; renderStage(); publish(); return; }
+        publish();
+      }, 1000);
+    }
+    renderStage(); publish();
+  }
+
+  function timerPlus(sec) {
+    if (!timer.running) startTimer(Math.max(3, Number(S.timerSec) || 20));
+    timer.endsAt += sec * 1000; timer.total += sec * 1000;
+    publish(); updateTimerUI();
+  }
+
+  function certificates() {
+    const sorted = [...S.teams].sort((a, b) => b.points - a.points);
+    const L = S.lang === 'ar';
+    const comp = L ? 'المسابقة الثقافية بين المكتبات — سعيدة 2026/2027' : 'Compétition Inter-Bibliothèques — Saïda 2026/2027';
+    const w = window.open('', '_blank');
+    if (!w) { toast('⚠️'); return; }
+    const medal = ['🥇', '🥈', '🥉'];
+    const pages = sorted.map((t, i) => {
+      const rank = i + 1;
+      const body = L
+        ? `حصل على المرتبة <b>${rank}</b> بمجموع <b>${t.points}</b> نقطة`
+        : `a obtenu la <b>${rank === 1 ? '1<sup>re</sup>' : rank + '<sup>e</sup>'}</b> place avec <b>${t.points}</b> points`;
+      return `<section class="cert"><div class="frame"><div class="inner">
+        <div><div class="head">${L ? 'شهادة مشاركة' : 'Certificat de participation'}</div><div class="sub">${comp}</div></div>
+        <div class="medal">${medal[i] || '#' + rank}</div>
+        <div class="team">${esc(t.name)}</div>
+        <div class="body">${body}</div>
+        <div class="foot"><span>${new Date().toLocaleDateString(L ? 'ar-DZ' : 'fr-FR')}</span><span>WANZAR • SAÏDA 2026/2027</span><span>${L ? 'إمضاء المنظّم' : 'Signature de l’organisateur'}</span></div>
+      </div></div></section>`;
+    }).join('');
+    w.document.write(`<!DOCTYPE html><html dir="${L ? 'rtl' : 'ltr'}" lang="${L ? 'ar' : 'fr'}"><head><meta charset="utf-8"><title>${L ? 'الشهادات' : 'Diplômes'} — WANZAR</title><style>
+      @page{size:A4 landscape;margin:0}
+      *{box-sizing:border-box}
+      body{margin:0;background:#e8e2d4;font-family:'Segoe UI',Tahoma,serif;${L ? "font-family:'Amiri','Segoe UI',Tahoma,serif" : ''}}
+      .cert{width:297mm;height:209mm;padding:8mm;page-break-after:always;background:#fbf6ea;display:flex}
+      .frame{flex:1;border:3px solid #b8860b;border-radius:6mm;padding:3mm;background:
+        radial-gradient(circle at 0 0,rgba(27,79,138,.14) 0 18mm,transparent 18mm),
+        radial-gradient(circle at 100% 0,rgba(27,79,138,.14) 0 18mm,transparent 18mm),
+        radial-gradient(circle at 0 100%,rgba(27,79,138,.14) 0 18mm,transparent 18mm),
+        radial-gradient(circle at 100% 100%,rgba(27,79,138,.14) 0 18mm,transparent 18mm)}
+      .inner{height:100%;border:1px solid rgba(184,134,11,.55);border-radius:4mm;padding:10mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#12263a}
+      .head{font-size:30pt;font-weight:800;letter-spacing:.06em;color:#1b4f8a}
+      .sub{font-size:13pt;color:#5b6470;margin-top:2mm}
+      .medal{font-size:46pt;line-height:1}
+      .team{font-size:32pt;font-weight:800;color:#0e7c5a;border-bottom:2px solid #b8860b;padding:0 10mm 2mm;max-width:240mm}
+      .body{font-size:15pt;line-height:1.8}.body b{color:#c05a2e}
+      .foot{width:100%;display:flex;justify-content:space-between;gap:6mm;font-size:11pt;color:#5b6470;padding-top:4mm;border-top:1px dashed rgba(184,134,11,.4)}
+      @media print{body{background:none}}
+    </style></head><body>${pages}</body></html>`);
+    w.document.close();
+    setTimeout(() => { try { w.focus(); w.print(); } catch {} }, 600);
   }
 
   function nextQuestion() {
@@ -5833,7 +5955,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderStage() {
     const r = ROUNDS[S.roundIndex], q = S.question, isQ = QR(r);
     let h = `<div class="row" style="justify-content:space-between"><h2>${r.icon} ${esc(tr('r_' + r.key))}</h2><span class="muted">${esc(ruleText(r))}</span></div>`;
-    h += `<div class="row" style="margin-top:8px"><button class="btn" data-act="announce">📣 ${esc(tr('announce'))}</button>`;
+    h += `<div class="row" style="margin-top:8px"><button class="btn" data-act="announce">📣 ${esc(tr('announce'))}</button><button class="btn ${intermission ? 'ok' : ''}" data-act="inter">${esc(intermission ? tr('interStop') : tr('interStart'))}</button>`;
     if (isQ) {
       h += `<select id="catFilter" style="width:auto">${['all', 'nachia', 'shabab', 'kibar'].map(c => `<option value="${c}" ${S.catFilter === c ? 'selected' : ''}>${esc(tr('category'))}: ${esc(tr('c_' + c))}</option>`).join('')}</select>`;
       h += `<button class="btn primary" data-act="nextQ">${esc(tr('nextQ'))}</button>`;
@@ -5875,7 +5997,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
         h += `<div class="stage-panel ${stageTab === 'buzzer' ? 'active' : ''}" data-panel="buzzer">`;
         h += `<div class="timerbox"><span class="muted">${esc(tr('timer'))}</span><span id="ctimer">${fmt(timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.remaining)}</span>
           <input type="number" id="tsec" min="3" max="600" value="${S.timerSec}"><span class="muted">${esc(tr('sec'))}</span>
-          <button class="btn primary" data-act="tstart">${esc(tr('start'))}</button><button class="btn" data-act="tstop">${esc(tr('stop'))}</button>
+          <button class="btn primary" data-act="tstart">${esc(tr('start'))}</button><button class="btn" data-act="tstop">${esc(tr('stop'))}</button><button class="btn" data-act="tplus">${esc(tr('timePlus'))}</button>
           <button class="btn" data-act="buzzOpen">${esc(tr('buzzOpen'))}</button><button class="btn" data-act="buzzReset">${esc(tr('buzzReset'))}</button></div>`;
         h += orderBarHtml();
         const val = currentValue();
@@ -5885,6 +6007,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           return `<div class="teamcard ${rank === 0 ? 'first' : ''} ${locked ? 'locked' : ''}"><b>${rank >= 0 ? `⚡${rank + 1} ` : ''}${esc(t.name)}</b>
             <span class="row">
               <button class="btn" data-act="lockTeam" data-id="${t.id}">${locked ? esc(tr('unlockBtn')) : esc(tr('lockBtn'))}</button>
+              <button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button>
               ${rank >= 0 ? `<button class="btn danger" data-act="wrong" data-id="${t.id}">${esc(tr('wrongReopen'))}</button>` : ''}<button class="btn danger" data-act="award" data-id="${t.id}" data-v="-${cfg.penalty}">−${cfg.penalty}</button>
               <button class="btn ok" data-act="award" data-id="${t.id}" data-v="${val}">${esc(tr('award'))} +${val}</button>
             </span></div>`;
@@ -5898,8 +6021,8 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderScores() {
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
     const badges = computeBadges();
-    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
-      `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard"><b>${i + 1}. ${esc(t.name)}</b> ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button></span></div>`).join('')}</div>`;
+    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
+      `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard" data-team="${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b>${t.dbl ? '<span class="dbl-chip">×2</span>' : ''} ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button><button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button></span></div>`).join('')}</div>`;
   }
   function renderBankInfo() { $('#bankInfo').textContent = tr('bankInfo', bank.length, S.used.length); }
   function updatePresetDesc() {
@@ -6210,8 +6333,12 @@ function normQ(o) {
       case 'buzzOpen': openBuzz(); break;
       case 'buzzReset': resetBuzz(); break;
       case 'lockTeam': toggleLockTeam(id); break;
-      case 'award': award(id, Number(b.dataset.v), Number(b.dataset.v) > 0 ? 'correct' : 'penalty'); break;
-      case 'adj': award(id, Number(b.dataset.v), 'manual'); break;
+      case 'award': { const rc = b.getBoundingClientRect(), v = Number(b.dataset.v); award(id, v, v > 0 ? 'correct' : 'penalty'); flyPoints(rc, v, id); break; }
+      case 'adj': { const rc = b.getBoundingClientRect(), v = Number(b.dataset.v); award(id, v, 'manual'); flyPoints(rc, v, id); break; }
+      case 'dbl': { const t = S.teams.find(x => x.id === id); if (t) { t.dbl = !t.dbl; save(); renderScores(); renderStage(); publish(); } break; }
+      case 'tplus': timerPlus(15); break;
+      case 'inter': toggleInter(); break;
+      case 'certs': certificates(); break;
       case 'reveal': revealed = !revealed; renderStage(); publish(); break;
       case 'fifty': {
         const q = S.question; if (!q || fifty.length) break;
@@ -6238,7 +6365,7 @@ function normQ(o) {
       case 'undo': undo(); break;
       case 'export': exportCsv(); break;
       case 'resetAll':
-        if (confirm(tr('confirmReset'))) { S.teams.forEach(t => t.points = 0); S.log = []; S.used = []; S.question = null; S.clueShown = 0; clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0; save(); renderAll(); publish(); }
+        if (confirm(tr('confirmReset'))) { S.teams.forEach(t => { t.points = 0; t.dbl = false; }); S.log = []; S.used = []; S.question = null; S.clueShown = 0; clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0; save(); renderAll(); publish(); }
         break;
       case 'delTeam':
         if (S.teams.length > 1) { S.teams = S.teams.filter(t => t.id !== id); save(); renderTeamList(); renderStage(); renderScores(); renderLinks(); publish(); }
