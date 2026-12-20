@@ -844,6 +844,10 @@ body.pubmode{overflow-x:hidden}
         <label class="chk"><input type="checkbox" id="lightModeChk"><span>Mode léger (coupe particules/parallaxe)</span></label>
         <label class="chk"><input type="checkbox" id="stadiumChk"><span>Mode stade (confettis, secousse, foule)</span></label>
         <label class="chk"><input type="checkbox" id="subsChk"><span>Sous-titres bilingues (AR/FR)</span></label>
+        <label class="chk"><input type="checkbox" id="introVoiceChk"><span>Message vocal d'ouverture (arabe)</span></label>
+        <label for="welcomeIn">Texte du message d'ouverture</label>
+        <input type="text" id="welcomeIn" dir="rtl" placeholder="مرحباً بكم...">
+        <button class="btn" id="welcomeTest" type="button">🔊 Tester</button>
         <label for="sfxVol">Volume des sons (0–100 %)</label>
         <input type="number" id="sfxVol" min="0" max="100" step="5">
         <p class="muted">Raccourcis : L = mode léger (perf) · F = plein écran · P = révéler la réponse.</p>
@@ -4744,7 +4748,7 @@ const defaultCfg = () => ({
   domain: 'meet.jit.si', room: 'Competition-Bibliotheques-Saida', jitsiEmbed: false,
   model: 'gemini-2.5-flash-native-audio-preview-09-2025',
   inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8,
-  stadium: true, subs: true
+  stadium: true, subs: true, introVoice: true
 });
 const wzCp1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2C6: 0x88, 0x2030: 0x89, 0x160: 0x8A, 0x2039: 0x8B, 0x152: 0x8C, 0x17D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2DC: 0x98, 0x2122: 0x99, 0x161: 0x9A, 0x203A: 0x9B, 0x153: 0x9C, 0x17E: 0x9E, 0x178: 0x9F };
 const wzFixTxt = x => {
@@ -4864,12 +4868,27 @@ function playIntro() {
   const intro = $('#wzIntro');
   if (!intro) return;
   const dismiss = () => intro.classList.add('done');
-  if (wzFxSettings().animMode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) dismiss();
-  else {
-    intro.classList.add('play');
-    setTimeout(dismiss, 5200);
-    intro.addEventListener('click', dismiss, { once: true });
-  }
+  if (wzFxSettings().animMode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) { dismiss(); return; }
+  intro.classList.add('play');
+  setTimeout(() => speakWelcome(), 900);
+  setTimeout(dismiss, 5200);
+  intro.addEventListener('click', () => { dismiss(); if (!welcomeSpoken) speakWelcome(); }, { once: true });
+}
+const WELCOME_AR_DEFAULT = 'مرحباً بكم في المسابقة الثقافية بين مكتبات ولاية سعيدة! أهلاً وسهلاً بجميع المشاركين والحضور. نتمنى التوفيق لكل الفرق، ولنبدأ المغامرة!';
+const welcomeText = () => { try { return localStorage.getItem('wanzar_welcome_text') || WELCOME_AR_DEFAULT; } catch { return WELCOME_AR_DEFAULT; } };
+let welcomeSpoken = false;
+function speakWelcome(force) {
+  if (!force && cfg && cfg.introVoice === false) return;
+  try {
+    const synth = window.speechSynthesis; if (!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(welcomeText());
+    u.lang = 'ar-SA'; u.rate = 0.92; u.pitch = 1.02;
+    const v = synth.getVoices().find(x => /^ar/i.test(x.lang));
+    if (v) u.voice = v;
+    synth.speak(u);
+    welcomeSpoken = true;
+  } catch {}
 }
 function wzFxSfx(freq, dur, type) {
   const cfg = wzFxSettings(); if (cfg.animMode === 'off' || cfg.sfxVolume <= 0) return;
@@ -6655,6 +6674,9 @@ function normQ(o) {
     $('#lightFxChk').onchange = e => { cfg.lightFx = !!e.target.checked; saveCfg(); };
     const stc = $('#stadiumChk'); if (stc) stc.onchange = e => { cfg.stadium = !!e.target.checked; saveCfg(); publish(); };
     const sbc = $('#subsChk'); if (sbc) sbc.onchange = e => { cfg.subs = !!e.target.checked; saveCfg(); publish(); };
+    const ivc = $('#introVoiceChk'); if (ivc) { ivc.checked = cfg.introVoice !== false; ivc.onchange = e => { cfg.introVoice = !!e.target.checked; saveCfg(); }; }
+    const wIn = $('#welcomeIn'); if (wIn) { wIn.value = welcomeText(); wIn.onchange = e => { const v = e.target.value.trim(); if (v) localStorage.setItem('wanzar_welcome_text', v); else localStorage.removeItem('wanzar_welcome_text'); }; }
+    const wTest = $('#welcomeTest'); if (wTest) wTest.onclick = () => speakWelcome(true);
     const lmc=$('#lightModeChk'); if(lmc) lmc.onchange = e => { cfg.lightMode = !!e.target.checked; if(cfg.lightMode){ cfg.animMode='reduced'; cfg.lightFx=false; } saveCfg(); syncCfgUI(); publish(); };
   $('#sfxVol').onchange = e => { cfg.sfxVolume = Math.min(1, Math.max(0, (Number(e.target.value) || 0) / 100)); saveCfg(); };
   $('#bankReset').onclick = () => { S.used = []; save(); renderBankInfo(); };
