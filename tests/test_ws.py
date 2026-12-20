@@ -105,3 +105,31 @@ def test_rt_longer_than_server_elapsed_is_clamped():
             t.send_text(json.dumps({"type": "buzz", "rt": 50000, "open_id": 1}))
             b = recv_until(h, "buzz")
             assert b["rt"] <= b["server_elapsed_ms"] + 5 and b["suspect"] is True
+
+
+def test_public_poll_flow():
+    room = "r-poll"
+    teams = [{"id": "t1", "name": "Equipe A"}, {"id": "t2", "name": "Equipe B"}]
+    with host(room) as h:
+        recv_until(h, "presence")
+        # clé animateur invalide -> refusé
+        bad = c.post("/api/public/poll", json={"room": room, "host_key": "x" * 32, "teams": teams, "open": True})
+        assert bad.status_code == 403
+        # ouverture par l'animateur (sans X-Admin-Key : route publique)
+        r = c.post("/api/public/poll", json={"room": room, "host_key": HK, "teams": teams, "open": True})
+        assert r.status_code == 200 and r.json()["open"] is True
+        # lecture publique
+        g = c.get(f"/api/public/poll/{room}").json()
+        assert [t["id"] for t in g["teams"]] == ["t1", "t2"]
+        # votes
+        assert c.post("/api/public/vote", json={"room": room, "team_id": "t1"}).status_code == 200
+        assert c.post("/api/public/vote", json={"room": room, "team_id": "t1"}).status_code == 200
+        assert c.post("/api/public/vote", json={"room": room, "team_id": "t2"}).status_code == 200
+        assert c.post("/api/public/vote", json={"room": room, "team_id": "zz"}).status_code == 404
+        g = c.get(f"/api/public/poll/{room}").json()
+        assert g["votes"] == {"t1": 2, "t2": 1} and g["total"] == 3
+        # fermeture -> plus de votes
+        c.post("/api/public/poll", json={"room": room, "host_key": HK, "teams": teams, "open": False})
+        assert c.post("/api/public/vote", json={"room": room, "team_id": "t1"}).status_code == 409
+    # inconnu -> poll vide
+    assert c.get("/api/public/poll/inconnu").json()["open"] is False

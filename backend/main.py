@@ -314,9 +314,9 @@ app.add_middleware(
 
 @app.middleware("http")
 async def admin_guard(request, call_next):
-    """Toutes les routes /api/* (hors /api/health) exigent l'en-tête X-Admin-Key."""
+    """Toutes les routes /api/* (hors /api/health et /api/public/*) exigent l'en-tête X-Admin-Key."""
     p = request.url.path
-    if p.startswith("/api/") and p != "/api/health" and request.method != "OPTIONS":
+    if p.startswith("/api/") and p != "/api/health" and not p.startswith("/api/public/") and request.method != "OPTIONS":
         if not ADMIN_KEY:
             return JSONResponse({"detail": "Admin API disabled (ADMIN_KEY not set)"}, status_code=503)
         if not _eq(request.headers.get("x-admin-key", ""), ADMIN_KEY):
@@ -489,6 +489,73 @@ async def update_settings(payload: SettingsUpdate, db: Session = Depends(get_db)
             db.add(Setting(key=key, value=str_value))
     db.commit()
     return {"message": "Settings updated successfully"}
+
+
+# ============================================================
+# Public audience poll (vote du public) - éphémère, en mémoire
+# ============================================================
+
+public_polls: Dict[str, dict] = {}
+
+
+class PollUpdate(BaseModel):
+    room: str = Field(..., min_length=1, max_length=80)
+    host_key: str = Field(..., min_length=16, max_length=200)
+    teams: List[Dict[str, str]] = Field(default_factory=list)
+    open: bool = True
+
+
+class VoteIn(BaseModel):
+    room: str = Field(..., min_length=1, max_length=80)
+    team_id: str = Field(..., min_length=1, max_length=80)
+
+
+def _poll_clean(room: str):
+    p = public_polls.get(room)
+    if p and time.time() - p["updated"] > ROOM_TTL_SEC:
+        public_polls.pop(room, None)
+        return None
+    return p
+
+
+def _poll_out(room: str, p: dict) -> dict:
+    return {"room": room, "open": p["open"], "teams": p["teams"], "votes": p["votes"],
+            "total": sum(p["votes"].values())}
+
+
+@app.post("/api/public/poll")
+async def public_poll_update(payload: PollUpdate):
+    """Ouvre / ferme le vote du public. Réservé à l'animateur de la salle (clé de salle)."""
+    meta = ws_manager.meta.get(payload.room)
+    if not meta or not meta.hk or not _eq(payload.host_key, meta.hk):
+        raise HTTPException(status_code=403, detail="Host not authorized")
+    p = _poll_clean(payload.room) or {"votes": {}, "teams": [], "open": False, "updated": time.time()}
+    p["teams"] = [{"id": str(t.get("id"))[:80], "name": str(t.get("name"))[:100]}
+                  for t in payload.teams if isinstance(t, dict) and t.get("id")]
+    p["open"] = bool(payload.open)
+    p["updated"] = time.time()
+    public_polls[payload.room] = p
+    return _poll_out(payload.room, p)
+
+
+@app.get("/api/public/poll/{room}")
+async def public_poll_get(room: str):
+    p = _poll_clean(room)
+    if not p:
+        return {"room": room, "open": False, "teams": [], "votes": {}, "total": 0}
+    return _poll_out(room, p)
+
+
+@app.post("/api/public/vote")
+async def public_vote(v: VoteIn):
+    p = _poll_clean(v.room)
+    if not p or not p["open"]:
+        raise HTTPException(status_code=409, detail="Poll closed")
+    if v.team_id not in {t["id"] for t in p["teams"]}:
+        raise HTTPException(status_code=404, detail="Unknown team")
+    p["votes"][v.team_id] = p["votes"].get(v.team_id, 0) + 1
+    p["updated"] = time.time()
+    return {"ok": True, "votes": p["votes"]}
 
 
 # ============================================================

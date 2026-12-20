@@ -4,6 +4,12 @@
 - `index.html` (+ 2 images) : application complète, à déployer sur Vercel (site statique, HTTPS).
 - `backend/` : serveur de relais temps réel (FastAPI + WebSocket) à déployer sur Render.
 - `tests/test_ws.py` : tests automatiques du serveur.
+- `sw.js`, `manifest.webmanifest`, `icon.svg` : PWA (tablettes hors-ligne, cache de la coquille).
+
+## Ajouts récents
+- Console : vol de points animé, joker ×2 par équipe, mise ×1/×2/×3 (risk-it), +15 s de chrono, entracte avec compte à rebours sur l'écran public.
+- Script animateur intégré, mode répétition (n'envoie rien aux écrans/tablettes), sous-titres bilingues AR/FR, palmarès et diplômes imprimables (PDF).
+- Vote du public : bouton « Vote du public » dans la console ; le public vote via le QR affiché à l'écran. Routes publiques `/api/public/poll` (ouverture réservée à l'animateur de la salle via sa clé) et `/api/public/vote` ; aucune donnée personnelle, votes en mémoire.
 
 ## Ce qui change par rapport à la v4.0
 1. L'animateur est authentifié : sa console génère une clé secrète (`wanzar2_host_key`, stockée dans son navigateur). Le premier animateur qui se connecte à une salle la réserve ; toute autre clé est refusée.

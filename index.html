@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0a1622">
 <meta name="application-name" content="WANZAR v4.1"><meta name="wanzar-version" content="4.1.0"><title>WANZAR ASSISTANT v4.1 — Compétition Inter-Bibliothèques Saïda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="wanzar-speaking.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600;700;800;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -675,6 +679,14 @@ body.pubmode{overflow-x:hidden}
 .pub-inter .pi-next{font-size:clamp(15px,1.8vw,24px);color:var(--mu,#c9bda8)}
 .pub-inter .pi-teams{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pub-inter .pi-teams span{padding:6px 14px;border-radius:999px;background:rgba(16,42,66,.85);border:1px solid rgba(231,185,91,.4);font-weight:700}
+.pub-sub{display:block;font-size:.58em;opacity:.78;font-weight:600;letter-spacing:.02em}
+.pub-poll{display:flex;gap:2vmin;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:2vmin;padding:2vmin;border-radius:16px;background:rgba(16,42,66,.55);border:1px solid rgba(231,185,91,.35)}
+.poll-qr{width:clamp(90px,12vmin,160px);height:auto;border-radius:8px;background:#fff;padding:4px}
+.poll-bars{display:flex;flex-direction:column;gap:8px;min-width:min(340px,60vw);flex:1}
+.poll-row{display:flex;align-items:center;gap:10px;font-size:clamp(13px,1.4vw,19px)}
+.poll-row .pn{min-width:9em;text-align:start}
+.poll-row .pb{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.poll-row .pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#19b9b2,#e7b95b);transition:width .4s}
 @media (prefers-reduced-motion: reduce){.pts-fly{transition:none}}
 
 </style>
@@ -794,6 +806,7 @@ body.pubmode{overflow-x:hidden}
         <label class="chk"><input type="checkbox" id="lightFxChk"><span>Effets lumineux</span></label>
         <label class="chk"><input type="checkbox" id="lightModeChk"><span>Mode léger (coupe particules/parallaxe)</span></label>
         <label class="chk"><input type="checkbox" id="stadiumChk"><span>Mode stade (confettis, secousse, foule)</span></label>
+        <label class="chk"><input type="checkbox" id="subsChk"><span>Sous-titres bilingues (AR/FR)</span></label>
         <label for="sfxVol">Volume des sons (0–100 %)</label>
         <input type="number" id="sfxVol" min="0" max="100" step="5">
         <p class="muted">Raccourcis : L = mode léger (perf) · F = plein écran · P = révéler la réponse.</p>
@@ -864,6 +877,9 @@ body.pubmode{overflow-x:hidden}
   </div>
   <div id="pub" style="flex:1;display:flex;flex-direction:column"></div>
 </div>
+<div id="voteView" class="wrap" hidden>
+  <div class="card" id="voteCard" style="max-width:640px;margin:6vh auto"></div>
+</div>
 
 <div class="modal" id="keyModal" hidden><div>
   <h2 data-i18n="apiTitle"></h2><p class="muted" style="margin:8px 0 12px" data-i18n="apiDesc"></p>
@@ -879,6 +895,7 @@ const uid = () => Math.random().toString(36).slice(2, 8);
 const params = new URLSearchParams(location.search);
 const VIEW = params.get('view') || 'console';
 const WS_BASE = (params.get('ws') || 'wss://wanzar-buzzer-be.onrender.com').replace(/\/+$/, '');
+const HTTP_BASE = WS_BASE.replace(/^ws/, 'http');
 const hostKey = (() => { try { let k = localStorage.getItem('wanzar2_host_key'); if (!k || k.length < 24) { k = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('wanzar2_host_key', k); } return k; } catch { return 'k' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); } })();
 const wsUrl = (room, role, team='', token='') => { const q = []; if (team) q.push('team_id=' + encodeURIComponent(team), 'token=' + encodeURIComponent(token)); if (role === 'host') q.push('hk=' + encodeURIComponent(hostKey)); return `${WS_BASE}/ws/${encodeURIComponent(room)}/${role}${q.length ? '?' + q.join('&') : ''}`; };
 
@@ -925,7 +942,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
-  jokerDouble: '×2 جوكر', timePlus: '+15 ث', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
+  jokerDouble: '×2 جوكر', timePlus: '+15 ث', stakeLbl: 'المخاطرة', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
@@ -993,7 +1010,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
-  jokerDouble: '×2 Joker', timePlus: '+15 s', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
+  jokerDouble: '×2 Joker', timePlus: '+15 s', stakeLbl: 'Mise', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
@@ -4674,7 +4691,7 @@ const defaultCfg = () => ({
   domain: 'meet.jit.si', room: 'Competition-Bibliotheques-Saida', jitsiEmbed: false,
   model: 'gemini-2.5-flash-native-audio-preview-09-2025',
   inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8,
-  stadium: true
+  stadium: true, subs: true
 });
 const wzCp1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2C6: 0x88, 0x2030: 0x89, 0x160: 0x8A, 0x2039: 0x8B, 0x152: 0x8C, 0x17D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2DC: 0x98, 0x2122: 0x99, 0x161: 0x9A, 0x203A: 0x9B, 0x153: 0x9C, 0x17E: 0x9E, 0x178: 0x9F };
 const wzFixTxt = x => {
@@ -4769,7 +4786,7 @@ applyBrandImage(S.bgUrl);
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
 let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
-let intermission = null, interT = null, interDeadline = 0;
+let intermission = null, interT = null, interDeadline = 0, stake = 1, dryRun = false;
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -5098,8 +5115,14 @@ function podiumHtml(sorted, L) {
     }
     return `<div class="scene3d generic3d"><div class="cube-wrap"><div class="cube slow" style="--c1:${c1};--c2:${c2}"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6">?</div></div></div></div>`;
   }
+function pollHtml(ps) {
+  if (!ps.poll || !ps.poll.open || !ps.poll.teams.length) return '';
+  const tot = Math.max(1, Object.values(ps.poll.votes).reduce((a, b) => a + b, 0));
+  return `<div class="pub-poll"><img class="poll-qr" src="${esc(ps.poll.qr)}" alt="QR"><div class="poll-bars">${ps.poll.teams.map(t => `<div class="poll-row"><span class="pn">${esc(t.name)}</span><span class="pb"><i style="width:${Math.round((ps.poll.votes[t.id] || 0) / tot * 100)}%"></i></span><b>${ps.poll.votes[t.id] || 0}</b></div>`).join('')}</div></div>`;
+}
 function renderPublic(ps, el) {
   const L = k => trL(ps.lang, k);
+  const L2 = k => trL(ps.lang === 'ar' ? 'fr' : 'ar', k);
   if (ps.bgData) logoCache = ps.bgData;
   const logoSrc = ps.bgIsData ? (logoCache || DEFAULT_BG) : (ps.bgUrl || DEFAULT_BG);
   applyBrandImage(logoSrc);
@@ -5118,7 +5141,7 @@ function renderPublic(ps, el) {
   else if (ps.round === 'clues' && !qText) qText = L('whoAmI');
 
   const showJitsi = VIEW === 'display' && ps.jitsiEmbed && ps.jitsiUrl;
-  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter]);
+  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.stake,ps.subs,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter,ps.poll?JSON.stringify(ps.poll.votes)+ps.poll.open:'']);
   const prevSig = el.dataset.sig;
   const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points+':'+(t.dbl?1:0)));
   if (prevSig === sig && el.dataset.scoresSig !== scoresSig) {
@@ -5137,14 +5160,15 @@ function renderPublic(ps, el) {
 
   if (ps.inter) {
     let hi = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div></div>`;
-    hi += `<div class="pub-inter"><div class="pi-title">&#9749; ${esc(L('interTitle'))}</div><div class="pi-clock" id="pubInterClock">--:--</div><div class="pi-next">${esc(L('interNext'))}</div><div class="pi-teams">${sorted.map(t => `<span>${esc(t.name)} · ${t.points}</span>`).join('')}</div></div>`;
+    hi += `<div class="pub-inter"><div class="pi-title">&#9749; ${esc(L('interTitle'))}${ps.subs ? `<small class="pub-sub">${esc(L2('interTitle'))}</small>` : ''}</div><div class="pi-clock" id="pubInterClock">--:--</div><div class="pi-next">${esc(L('interNext'))}</div><div class="pi-teams">${sorted.map(t => `<span>${esc(t.name)} · ${t.points}</span>`).join('')}</div></div>`;
     hi += `<div class="pub-scores">${sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('')}</div>`;
+    hi += pollHtml(ps);
     el.innerHTML = hi;
     pubInterTick(); wzFxUpdate(ps); pubTick();
     return;
   }
 
-  let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div>${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
+  let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}${ps.subs ? `<small class="pub-sub">${esc(L2('r_' + ps.round))}</small>` : ''}<small class="pub-year">SAÏDA 2026/2027</small></div></div>${ps.stake > 1 ? `<div class="pub-val" style="border-color:#f59e0b;color:#fbbf24">${esc(L('stakeLbl'))} ×${ps.stake}</div>` : ''}${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
   h += `<div class="pub-layout ${showJitsi ? 'with-jitsi' : ''}"><div class="pub-stage-col">`;
   if (ps.final) { h += `<div class="pub-final-decor" aria-hidden="true"></div>`; h += podiumHtml(sorted, L); }
   if (qText) h += `<div class="pub-q" data-round="${esc(ps.round)}">${esc(qText)}</div>`;
@@ -5170,6 +5194,7 @@ function renderPublic(ps, el) {
   else if (ps.buzz.open) h += `<div class="pub-buzz open"> ${L('buzzOpenTxt')}</div>`;
   const racers = (ps.buzz.order || []).map((id, i) => ({ t: ps.teams.find(x => x.id === id), i })).filter(x => x.t);
   if (racers.length) h += `<div class="pub-race">${racers.map(({ t, i }) => `<div class="racer ${i === 0 ? 'win' : ''}" style="--i:${i}"><span class="rname">${esc(t.name)}</span><span class="rtrack"><i></i></span><span class="rrank">#${i + 1}</span></div>`).join('')}</div>`;
+  h += pollHtml(ps);
   h += `</div>`;
   if (showJitsi) {
     h += `<div class="pub-jitsi-col" id="jitsiContainer"></div>`;
@@ -5242,7 +5267,11 @@ if (VIEW === 'display' || VIEW === 'team') {
   document.addEventListener('pointerdown', () => { try { uiCtx = uiCtx || new (window.AudioContext || window.webkitAudioContext)(); uiCtx.resume(); } catch {} });
   if (VIEW === 'display') playIntro();
   let lastPS = null;
-  const onState = ps => { lastPS = ps; renderPublic(ps, pubEl); updateBuzzBtn(); };
+  const onState = ps => {
+    lastPS = ps; renderPublic(ps, pubEl); updateBuzzBtn();
+    if (VIEW === 'team') { try { const lite = Object.assign({}, ps); delete lite.bgData; sessionStorage.setItem('wanzar_last_ps', JSON.stringify(lite)); } catch {} }
+  };
+  if (VIEW === 'team') { try { const cached = sessionStorage.getItem('wanzar_last_ps'); if (cached) onState(JSON.parse(cached)); } catch {} }
 
   if (VIEW === 'display') {
     if (params.get('room') && window.WebSocket) {
@@ -5400,12 +5429,40 @@ if (VIEW === 'display' || VIEW === 'team') {
 }
 function updateBuzzBtn() { if (typeof window.updateBuzzBtn === 'function') window.updateBuzzBtn(); }
 
+if (VIEW === 'vote') {
+  document.body.classList.add('pubmode');
+  const vv = $('#voteView'); vv.hidden = false;
+  const card = $('#voteCard');
+  const room = params.get('room') || '';
+  const voteKey = 'wanzar_vote_' + room;
+  let data = null, voted = localStorage.getItem(voteKey) || '';
+  const renderVote = () => {
+    if (!data) { card.innerHTML = `<p class="muted" style="text-align:center">…</p>`; return; }
+    if (!data.open) { card.innerHTML = `<h2 style="text-align:center">&#128499; التصويت مغلق — Vote terminé</h2>`; return; }
+    if (voted) { card.innerHTML = `<h2 style="text-align:center">&#9989; شكراً على تصويتكم — Merci pour votre vote</h2>`; return; }
+    card.innerHTML = `<h2 style="text-align:center">&#128499; صوّتوا لأفضل مكتبة — Votez pour votre bibliothèque préférée</h2><div class="row" style="justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px">${data.teams.map(t => `<button class="btn big" data-vote="${esc(t.id)}">${esc(t.name)}</button>`).join('')}</div>`;
+  };
+  const loadVote = async () => { try { const r = await fetch(HTTP_BASE + '/api/public/poll/' + encodeURIComponent(room)); data = await r.json(); } catch {} renderVote(); };
+  card.addEventListener('click', async e => {
+    const b = e.target.closest('[data-vote]'); if (!b) return;
+    b.disabled = true;
+    try { await fetch(HTTP_BASE + '/api/public/vote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room, team_id: b.dataset.vote }) }); voted = b.dataset.vote; localStorage.setItem(voteKey, voted); } catch {}
+    renderVote();
+  });
+  loadVote(); setInterval(loadVote, 4000);
+}
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+
 if (VIEW === 'console') {
   $('#consoleView').hidden = false;
   playIntro();
   $('#fsConsoleBtn').onclick = toggleFullscreen;
   $('#consoleLogo').onclick = () => $('#bgFile').click();
   let displayWin = null;
+  let pollOn = false, pollData = null, pollT = null;
   const conns = new Set();
   let peer = null, wsHost = null, hostId = localStorage.getItem('wanzar2_host_id');
 
@@ -5425,6 +5482,8 @@ return Object.assign({
       lang: S.lang, theme: S.theme, bgUrl: isData ? '' : (S.bgUrl || DEFAULT_BG), bgIsData: isData,
       jitsiEmbed: !!cfg.jitsiEmbed, jitsiUrl,
       stadium: cfg.stadium !== false,
+      stake, subs: cfg.subs !== false,
+      poll: pollOn ? (() => { const u = baseUrl() + '?view=vote&room=' + encodeURIComponent(hostId || '') + (params.get('ws') ? '&ws=' + encodeURIComponent(params.get('ws')) : ''); return { open: !!(pollData && pollData.open), teams: (pollData && pollData.teams) || [], votes: (pollData && pollData.votes) || {}, url: u, qr: 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(u) }; })() : null,
       inter: intermission ? { remainingMs: Math.max(0, intermission.until - Date.now()) } : null,
       round: r.key, roundTitle: `${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
       value: isQ ? currentValue() : 0,
@@ -5444,11 +5503,13 @@ return Object.assign({
   function sendDisplay(msg, transfer) { if (displayAlive()) { try { displayWin.postMessage(msg, '*', transfer || []); } catch {} } }
   window.sendDisplay = sendDisplay;
   function publish(full) {
-    sendDisplay({ wanzar: 'state', ps: buildPublic(!!full) });
-    const ps = buildPublic(!!full);
-    conns.forEach(c => { if (c.open) { try { c.send({ type: 'state', ps }); } catch {} } });
-    if (wsHost && wsHost.readyState === WebSocket.OPEN) {
-      try { wsHost.send(JSON.stringify({type:'state', ps, reg: S.teams.map(t => ({ id: t.id, token: t.token || '' }))})); } catch {}
+    if (!dryRun) {
+      sendDisplay({ wanzar: 'state', ps: buildPublic(!!full) });
+      const ps = buildPublic(!!full);
+      conns.forEach(c => { if (c.open) { try { c.send({ type: 'state', ps }); } catch {} } });
+      if (wsHost && wsHost.readyState === WebSocket.OPEN) {
+        try { wsHost.send(JSON.stringify({type:'state', ps, reg: S.teams.map(t => ({ id: t.id, token: t.token || '' }))})); } catch {}
+      }
     }
     renderPubPreview();
   }
@@ -5665,6 +5726,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function award(teamId, delta, reason) {
     const t = S.teams.find(x => x.id === teamId); if (!t || !delta) return;
     if (reason === 'correct' && delta > 0 && t.dbl) { delta *= 2; t.dbl = false; toast('×2 ' + t.name); }
+    if (stake > 1 && (reason === 'correct' || reason === 'penalty')) { delta *= stake; toast('×' + stake); stake = 1; }
     t.points += delta;
     if (reason === 'correct' && delta > 0) { pubAnswer = true; answerVisible = true; buzz.open = false; clearTimeout(buzz.winT); buzz.winT = null; stopTimer(); }
     S.log.push({ ts: Date.now(), teamId, team: t.name, round: ROUNDS[S.roundIndex].key, delta, reason });
@@ -5708,6 +5770,24 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       el.remove();
       if (target) { target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump'); setTimeout(() => target.classList.remove('bump'), 620); }
     }, 800);
+  }
+
+  async function togglePoll() {
+    if (pollOn) {
+      pollOn = false; clearInterval(pollT); pollT = null;
+      try { await fetch(HTTP_BASE + '/api/public/poll', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room: hostId, host_key: hostKey, teams: S.teams.map(t => ({ id: t.id, name: t.name })), open: false }) }); } catch {}
+    } else {
+      pollOn = true;
+      try {
+        const r = await fetch(HTTP_BASE + '/api/public/poll', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room: hostId, host_key: hostKey, teams: S.teams.map(t => ({ id: t.id, name: t.name })), open: true }) });
+        pollData = await r.json();
+      } catch { pollData = null; }
+      clearInterval(pollT);
+      pollT = setInterval(async () => {
+        try { const r = await fetch(HTTP_BASE + '/api/public/poll/' + encodeURIComponent(hostId)); pollData = await r.json(); publish(); } catch {}
+      }, 2000);
+    }
+    renderStage(); publish();
   }
 
   function toggleInter() {
@@ -5774,6 +5854,32 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     setTimeout(() => { try { w.focus(); w.print(); } catch {} }, 600);
   }
 
+  function palmares() {
+    const sorted = [...S.teams].sort((a, b) => b.points - a.points);
+    const L = S.lang === 'ar';
+    const w = window.open('', '_blank'); if (!w) { toast('⚠️'); return; }
+    const rows = sorted.map((t, i) => `<tr><td class="rk">${i + 1}</td><td class="nm">${esc(t.name)}</td><td class="pt">${t.points}</td></tr>`).join('');
+    w.document.write(`<!DOCTYPE html><html dir="${L ? 'rtl' : 'ltr'}" lang="${L ? 'ar' : 'fr'}"><head><meta charset="utf-8"><title>Palmarès WANZAR</title><style>
+      @page{size:A4 portrait;margin:12mm}
+      body{font-family:'Segoe UI',Tahoma,sans-serif;color:#12263a;margin:0}
+      .head{text-align:center;border-bottom:3px double #b8860b;padding-bottom:6mm;margin-bottom:8mm}
+      .head h1{margin:0;font-size:26pt;color:#1b4f8a}
+      .head p{margin:2mm 0 0;color:#5b6470}
+      table{width:100%;border-collapse:collapse;font-size:14pt}
+      th{background:#1b4f8a;color:#fff;padding:3mm}
+      td{padding:2.6mm 3mm;border-bottom:1px solid #d8d2c2}
+      tr:nth-child(even) td{background:#f6f2e8}
+      .rk{width:12mm;text-align:center;font-weight:800;color:#c05a2e}
+      .pt{width:24mm;text-align:center;font-weight:800}
+      .foot{margin-top:10mm;display:flex;justify-content:space-between;font-size:10pt;color:#5b6470}
+    </style></head><body>
+      <div class="head"><h1>${L ? 'الترتيب النهائي' : 'Palmarès final'}</h1><p>${L ? 'المسابقة الثقافية بين المكتبات — سعيدة 2026/2027' : 'Compétition Inter-Bibliothèques — Saïda 2026/2027'} · ${new Date().toLocaleDateString(L ? 'ar-DZ' : 'fr-FR')}</p></div>
+      <table><thead><tr><th>#</th><th>${L ? 'المكتبة' : 'Bibliothèque'}</th><th>${L ? 'النقاط' : 'Points'}</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="foot"><span>WANZAR ASSISTANT v4.1</span><span>${L ? 'إمضاء المنظّم' : 'Signature de l’organisateur'}</span></div>
+    </body></html>`);
+    w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch {} }, 600);
+  }
+
   function nextQuestion() {
     const r = ROUNDS[S.roundIndex]; if (!QR(r)) return;
     const usedGroups = new Set(S.used.map(i => bank[i] && bank[i].group).filter(Boolean));
@@ -5781,12 +5887,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     bank.forEach((q, i) => { if (q.round === r.key && !S.used.includes(i) && !(q.group && usedGroups.has(q.group)) && (S.catFilter === 'all' || q.category === 'all' || q.category === S.catFilter)) pool.push(i); });
     if (!pool.length) { toast(tr('noQ')); return; }
     const idx = pool[Math.floor(Math.random() * pool.length)];
-    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = [];
+    S.used.push(idx); S.question = Object.assign({}, bank[idx], { idx }); S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = []; stake = 1;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderStage(); renderBankInfo(); publish();
   }
   function goRound(i) {
-    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = [];
+    S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = []; stake = 1;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderRounds(); renderStage(); publish();
   }
@@ -5955,12 +6061,14 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderStage() {
     const r = ROUNDS[S.roundIndex], q = S.question, isQ = QR(r);
     let h = `<div class="row" style="justify-content:space-between"><h2>${r.icon} ${esc(tr('r_' + r.key))}</h2><span class="muted">${esc(ruleText(r))}</span></div>`;
-    h += `<div class="row" style="margin-top:8px"><button class="btn" data-act="announce">📣 ${esc(tr('announce'))}</button><button class="btn ${intermission ? 'ok' : ''}" data-act="inter">${esc(intermission ? tr('interStop') : tr('interStart'))}</button>`;
+    h += `<div class="row" style="margin-top:8px"><button class="btn" data-act="announce">📣 ${esc(tr('announce'))}</button><button class="btn ${intermission ? 'ok' : ''}" data-act="inter">${esc(intermission ? tr('interStop') : tr('interStart'))}</button><button class="btn ${dryRun ? 'wa' : ''}" data-act="dry">🧪 ${esc(tr('dryLbl'))}</button><button class="btn ${pollOn ? 'wa' : ''}" data-act="poll">${esc(pollOn ? tr('pollStop') : tr('pollLbl'))}</button>`;
     if (isQ) {
       h += `<select id="catFilter" style="width:auto">${['all', 'nachia', 'shabab', 'kibar'].map(c => `<option value="${c}" ${S.catFilter === c ? 'selected' : ''}>${esc(tr('category'))}: ${esc(tr('c_' + c))}</option>`).join('')}</select>`;
       h += `<button class="btn primary" data-act="nextQ">${esc(tr('nextQ'))}</button>`;
     }
     h += '</div>';
+    const stSum = teamStatusSummary();
+    h += `<details class="script-box" style="margin:8px 0"><summary style="cursor:pointer">📜 ${esc(tr('scriptLbl'))}</summary><pre style="white-space:pre-wrap;margin:8px 0;font-family:inherit">${esc((P()[r.key] || (() => ''))(stSum.partNames.join(S.lang === 'ar' ? '، ' : ', '), ranking(), aiContext()))}</pre></details>`;
     if (isQ) h += shortcutsHtml();
     if (!isQ || !q) h += orderBarHtml();
     if (isQ) {
@@ -5999,6 +6107,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           <input type="number" id="tsec" min="3" max="600" value="${S.timerSec}"><span class="muted">${esc(tr('sec'))}</span>
           <button class="btn primary" data-act="tstart">${esc(tr('start'))}</button><button class="btn" data-act="tstop">${esc(tr('stop'))}</button><button class="btn" data-act="tplus">${esc(tr('timePlus'))}</button>
           <button class="btn" data-act="buzzOpen">${esc(tr('buzzOpen'))}</button><button class="btn" data-act="buzzReset">${esc(tr('buzzReset'))}</button></div>`;
+        h += `<div class="row" style="margin:6px 0"><span class="muted">${esc(tr('stakeLbl'))}</span>${[1, 2, 3].map(n => `<button class="btn ${stake === n ? 'sel' : ''}" data-act="stake" data-v="${n}">×${n}</button>`).join('')}</div>`;
         h += orderBarHtml();
         const val = currentValue();
         h += S.teams.map(t => {
@@ -6021,7 +6130,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderScores() {
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
     const badges = computeBadges();
-    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
+    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="palmares">${esc(tr('palmares'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
       `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard" data-team="${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b>${t.dbl ? '<span class="dbl-chip">×2</span>' : ''} ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button><button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button></span></div>`).join('')}</div>`;
   }
   function renderBankInfo() { $('#bankInfo').textContent = tr('bankInfo', bank.length, S.used.length); }
@@ -6295,7 +6404,7 @@ function normQ(o) {
     $('#bgUrlIn').value = S.bgUrl && !S.bgUrl.startsWith('data:') ? S.bgUrl : DEFAULT_BG;
     $('#inSrc').value = cfg.inputSrc; $('#outLocal').checked = cfg.outLocal; $('#outDisplay').checked = cfg.outDisplay;
     $('#camChk').checked = cfg.camera; $('#commChk').checked = cfg.aiComment;     $('#rulePen').value = cfg.penalty; $('#ruleWin').value = cfg.buzzWindow; $('#ruleAns').value = cfg.answerSec;
-    $('#animSel').value = ['full','reduced','off'].includes(cfg.animMode) ? cfg.animMode : 'full'; $('#lightFxChk').checked = !!cfg.lightFx; const _lm=$('#lightModeChk'); if(_lm) _lm.checked=!!cfg.lightMode; const _st=$('#stadiumChk'); if(_st) _st.checked = cfg.stadium !== false; $('#sfxVol').value = Math.round((Number(cfg.sfxVolume) || 0) * 100); updatePresetDesc();
+    $('#animSel').value = ['full','reduced','off'].includes(cfg.animMode) ? cfg.animMode : 'full'; $('#lightFxChk').checked = !!cfg.lightFx; const _lm=$('#lightModeChk'); if(_lm) _lm.checked=!!cfg.lightMode; const _st=$('#stadiumChk'); if(_st) _st.checked = cfg.stadium !== false; const _sb=$('#subsChk'); if(_sb) _sb.checked = cfg.subs !== false; $('#sfxVol').value = Math.round((Number(cfg.sfxVolume) || 0) * 100); updatePresetDesc();
   }
 
   document.addEventListener('click', e => {
@@ -6337,8 +6446,12 @@ function normQ(o) {
       case 'adj': { const rc = b.getBoundingClientRect(), v = Number(b.dataset.v); award(id, v, 'manual'); flyPoints(rc, v, id); break; }
       case 'dbl': { const t = S.teams.find(x => x.id === id); if (t) { t.dbl = !t.dbl; save(); renderScores(); renderStage(); publish(); } break; }
       case 'tplus': timerPlus(15); break;
+      case 'stake': stake = Math.min(3, Math.max(1, Number(b.dataset.v) || 1)); renderStage(); publish(); break;
       case 'inter': toggleInter(); break;
+      case 'dry': dryRun = !dryRun; renderStage(); toast('🧪 ' + (dryRun ? tr('dryLbl') + ' ON' : 'OFF')); break;
+      case 'poll': togglePoll(); break;
       case 'certs': certificates(); break;
+      case 'palmares': palmares(); break;
       case 'reveal': revealed = !revealed; renderStage(); publish(); break;
       case 'fifty': {
         const q = S.question; if (!q || fifty.length) break;
@@ -6425,6 +6538,7 @@ function normQ(o) {
   $('#animSel').onchange = e => { cfg.animMode = ['full','reduced','off'].includes(e.target.value) ? e.target.value : 'full'; saveCfg(); };
     $('#lightFxChk').onchange = e => { cfg.lightFx = !!e.target.checked; saveCfg(); };
     const stc = $('#stadiumChk'); if (stc) stc.onchange = e => { cfg.stadium = !!e.target.checked; saveCfg(); publish(); };
+    const sbc = $('#subsChk'); if (sbc) sbc.onchange = e => { cfg.subs = !!e.target.checked; saveCfg(); publish(); };
     const lmc=$('#lightModeChk'); if(lmc) lmc.onchange = e => { cfg.lightMode = !!e.target.checked; if(cfg.lightMode){ cfg.animMode='reduced'; cfg.lightFx=false; } saveCfg(); syncCfgUI(); publish(); };
   $('#sfxVol').onchange = e => { cfg.sfxVolume = Math.min(1, Math.max(0, (Number(e.target.value) || 0) / 100)); saveCfg(); };
   $('#bankReset').onclick = () => { S.used = []; save(); renderBankInfo(); };

@@ -1,0 +1,17 @@
+{
+  "name": "WANZAR ASSISTANT v4.1",
+  "short_name": "WANZAR",
+  "description": "Assistant de compétition inter-bibliothèques Saïda 2026/2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0a1622",
+  "theme_color": "#0a1622",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "wanzar-speaking.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "maskable" }
+  ]
+}
