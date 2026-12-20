@@ -984,7 +984,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
-  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
+  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', recStart: '🎬 تسجيل', recStop: 'إيقاف', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
@@ -1052,7 +1052,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
-  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
+  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', recStart: '🎬 Enregistrer', recStop: 'Arrêter', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
@@ -4828,7 +4828,7 @@ applyBrandImage(S.bgUrl);
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
 let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
-let intermission = null, interT = null, interDeadline = 0, stake = 1, dryRun = false;
+let intermission = null, interT = null, interDeadline = 0, stake = 1, dryRun = false, rec = null;
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -5881,6 +5881,32 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     renderStage(); publish();
   }
 
+  async function toggleRec() {
+    if (rec) { try { rec.recorder.stop(); } catch {} return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast('⚠️'); return; }
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true });
+      const mime = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      rec = { recorder, stream, chunks: [], startedAt: Date.now() };
+      recorder.ondataavailable = e => { if (e.data && e.data.size && rec) rec.chunks.push(e.data); };
+      recorder.onstop = () => {
+        try { stream.getTracks().forEach(t => t.stop()); } catch {}
+        const blob = new Blob(rec.chunks, { type: 'video/webm' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'wanzar-competition-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.webm';
+        a.click();
+        rec = null; renderStage();
+        toast('✅ ' + (blob.size / 1048576).toFixed(1) + ' Mo');
+      };
+      stream.getVideoTracks()[0].onended = () => { if (rec) { try { rec.recorder.stop(); } catch {} } };
+      recorder.start(1000);
+      renderStage();
+      toast('🔴 REC');
+    } catch (e) { toast('❌ ' + e.message); }
+  }
+
   function timerPlus(sec) {
     if (!timer.running) startTimer(Math.max(3, Number(S.timerSec) || 20));
     timer.endsAt += sec * 1000; timer.total += sec * 1000;
@@ -6137,7 +6163,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderStage() {
     const r = ROUNDS[S.roundIndex], q = S.question, isQ = QR(r);
     let h = `<div class="row" style="justify-content:space-between"><h2>${r.icon} ${esc(tr('r_' + r.key))}</h2><span class="muted">${esc(ruleText(r))}</span></div>`;
-    h += `<div class="row" style="margin-top:8px"><button class="btn" data-act="announce">📣 ${esc(tr('announce'))}</button><button class="btn ${intermission ? 'ok' : ''}" data-act="inter">${esc(intermission ? tr('interStop') : tr('interStart'))}</button><button class="btn ${dryRun ? 'wa' : ''}" data-act="dry">🧪 ${esc(tr('dryLbl'))}</button><button class="btn ${pollOn ? 'wa' : ''}" data-act="poll">${esc(pollOn ? tr('pollStop') : tr('pollLbl'))}</button>`;
+    h += `<div class="row" style="margin-top:8px"><button class="btn" data-act="announce">📣 ${esc(tr('announce'))}</button><button class="btn ${intermission ? 'ok' : ''}" data-act="inter">${esc(intermission ? tr('interStop') : tr('interStart'))}</button><button class="btn ${dryRun ? 'wa' : ''}" data-act="dry">🧪 ${esc(tr('dryLbl'))}</button><button class="btn ${pollOn ? 'wa' : ''}" data-act="poll">${esc(pollOn ? tr('pollStop') : tr('pollLbl'))}</button><button class="btn ${rec ? 'danger' : ''}" data-act="rec">${rec ? '⏹ ' + esc(tr('recStop')) : esc(tr('recStart'))}</button>`;
     if (isQ) {
       h += `<select id="catFilter" style="width:auto">${['all', 'nachia', 'shabab', 'kibar'].map(c => `<option value="${c}" ${S.catFilter === c ? 'selected' : ''}>${esc(tr('category'))}: ${esc(tr('c_' + c))}</option>`).join('')}</select>`;
       h += `<button class="btn primary" data-act="nextQ">${esc(tr('nextQ'))}</button>`;
@@ -6528,6 +6554,7 @@ function normQ(o) {
       case 'inter': toggleInter(); break;
       case 'dry': dryRun = !dryRun; renderStage(); toast('🧪 ' + (dryRun ? tr('dryLbl') + ' ON' : 'OFF')); break;
       case 'poll': togglePoll(); break;
+      case 'rec': toggleRec(); break;
       case 'certs': certificates(); break;
       case 'palmares': palmares(); break;
       case 'reveal': revealed = !revealed; renderStage(); publish(); break;
