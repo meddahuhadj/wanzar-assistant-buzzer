@@ -708,6 +708,15 @@ body.pubmode{overflow-x:hidden}
 .pub-reacts{position:fixed;inset-inline-start:2vmin;top:16vmin;display:flex;flex-direction:column;gap:1vmin;z-index:30;pointer-events:none}
 .pub-reacts .pr{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(10,22,34,.88);border:1px solid rgba(231,185,91,.4);font-size:clamp(20px,2.6vw,34px);animation:prFloat 7s forwards;animation-delay:calc(var(--i) * .25s)}
 .pub-reacts .pr b{font-size:.5em;font-weight:700;color:#f5efe0}
+#wzFloat3d{position:fixed;inset-inline-end:14px;bottom:14px;z-index:45;pointer-events:none;perspective:600px;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .35s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#wzFloat3d.show{opacity:1;transform:none}
+#wzFloat3d .wz3d-object{width:64px;height:76px;animation-duration:14s}
+#wzFloat3d .wz3d-cover{border-width:2px;padding:4px;border-radius:4px 7px 7px 4px}
+#wzFloat3d .wz3d-cover strong{font-size:8px}
+#wzFloat3d .wz3d-cover span{font-size:15px;margin-bottom:2px}
+#wzFloat3d .wz3d-back b{font-size:6px;padding:3px 1px}
+#wzFloat3d .wz3d-pages{top:3px;bottom:3px;left:-7px;width:8px}
+@media (prefers-reduced-motion: reduce){#wzFloat3d .wz3d-object{animation:none}}
 @keyframes prFloat{0%{opacity:0;transform:translateY(24px) scale(.6)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 @media (prefers-reduced-motion: reduce){.pts-fly{transition:none}}
 
@@ -874,6 +883,12 @@ body.pubmode{overflow-x:hidden}
 <!-- ================= ÉCRAN PUBLIC / TABLETTE ÉQUIPE ================= -->
 <div id="publicView" hidden>
   <div id="wzFx" aria-hidden="true"><div class="wz-fx-zellige"></div><div class="wz-fx-sheen"></div><canvas id="wzDust"></canvas><div class="wz-shockwave"></div></div>
+  <div id="wzFloat3d" aria-hidden="true">
+    <div class="wz3d-object spin">
+      <div class="wz3d-back"><img src="wanzar-speaking.jpg" alt=""><b>SAÏDA 2026/2027</b></div><div class="wz3d-pages"></div>
+      <div class="wz3d-cover"><span>📚</span><strong>SAÏDA<br>2026/2027</strong></div>
+    </div>
+  </div>
   <div id="wzCurtain" aria-hidden="true"><div class="wz-curtain-l"></div><div class="wz-curtain-r"></div><div class="wz-curtain-title" id="wzCurtainTitle"></div></div>
   <div id="soundBanner" hidden></div>
   <div id="teamBar" hidden>
@@ -5496,6 +5511,13 @@ if (VIEW === 'vote') {
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+
+const floatLogo = document.getElementById('wzFloat3d');
+if (floatLogo) {
+  const onScroll = () => floatLogo.classList.toggle('show', (window.scrollY || document.documentElement.scrollTop || 0) > 80);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 if (VIEW === 'console') {
