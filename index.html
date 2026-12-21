@@ -707,6 +707,24 @@ body.pubmode{overflow-x:hidden}
 .pub-lower .pl-brand{font-weight:900;color:#e7b95b;letter-spacing:.06em}
 .pub-lower .pl-round{font-weight:700}
 .pub-lower .pl-lead{margin-inline-start:auto;color:#f7dca2;font-weight:700}
+body.clean .pub-lower{display:none}
+body.clean .wz-fx-zellige,body.clean .wz-fx-sheen{animation:none!important}
+.pub-credits{display:flex;align-items:center;justify-content:center;min-height:60vh;overflow:hidden}
+.cr-roll{display:flex;flex-direction:column;align-items:center;gap:2.2vmin;text-align:center;animation:crUp 28s linear infinite}
+@keyframes crUp{0%{transform:translateY(32vh);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(-115%);opacity:0}}
+.cr-logo{width:120px;height:120px;border-radius:50%;border:3px solid var(--wz-gold,#e7b95b);object-fit:cover;box-shadow:0 0 40px rgba(231,185,91,.35)}
+.cr-title{font-size:clamp(30px,5vw,64px);font-weight:900;letter-spacing:.18em;color:var(--wz-gold,#e7b95b)}
+.cr-sub{font-size:clamp(14px,1.8vw,24px);color:#f5efe0;opacity:.9}
+.cr-year{font-size:clamp(12px,1.4vw,18px);letter-spacing:.3em;color:#f5efe0;opacity:.7}
+.cr-thanks{font-size:clamp(22px,3.2vw,44px);font-weight:800;color:#fff;margin-top:2vmin}
+.cr-teams{display:flex;flex-direction:column;gap:.6vmin;font-size:clamp(13px,1.6vw,22px);color:#f5efe0}
+.cr-teams i{font-style:normal;color:var(--wz-gold,#e7b95b);margin-inline-start:.6em}
+.cr-end{font-size:clamp(14px,1.8vw,24px);color:var(--wz-gold,#e7b95b);margin-top:2vmin}
+.cr-foot{font-size:clamp(10px,1.1vw,14px);letter-spacing:.2em;opacity:.6;color:#f5efe0}
+@media (prefers-reduced-motion:reduce){.cr-roll{animation:none}}
+@keyframes pubQIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.pub-q.q-in,.pub-qimg.q-in,.pub-clues.q-in{animation:pubQIn .6s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pub-q.q-in,.pub-qimg.q-in,.pub-clues.q-in{animation:none}}
 .pub-lower .pl-year{opacity:.65;letter-spacing:.05em}
 .pub-reacts{position:fixed;inset-inline-start:2vmin;top:16vmin;display:flex;flex-direction:column;gap:1vmin;z-index:30;pointer-events:none}
 .pub-reacts .pr{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(10,22,34,.88);border:1px solid rgba(231,185,91,.4);font-size:clamp(20px,2.6vw,34px);animation:prFloat 7s forwards;animation-delay:calc(var(--i) * .25s)}
@@ -1014,7 +1032,7 @@ ar: {
   tabQuestion: '❓ السؤال', tabBuzzer: '🔔 الجرس والفرق', pubPreviewLbl: 'معاينة الشاشة العامة مباشرة',
   timer: 'المؤقت', start: '▶ ابدأ', stop: '⏸ أوقف', sec: 'ثانية', playAudio: 'استمع', pauseAudio: 'إيقاف', buzzOpen: '🔔 فتح الجرس', buzzReset: '↺ تصفير الجرس', buzzOrderLbl: 'ترتيب الضغط',
   lockBtn: 'قفل', unlockBtn: 'فتح', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ تراجع', scoreboard: '🏆 النقاط', export: '⬇ تصدير CSV', resetAll: '⚠ تصفير المسابقة', confirmReset: 'تصفير كل النقاط والسجل؟',
-  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', recStart: '🎬 تسجيل', recStop: 'إيقاف', confirmClock: 'تصفير مؤقت المسابقة؟', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات',
+  jokerDouble: '×2 جوكر', chainLbl: 'سلسلة (مضاعفة)', timePlus: '+15 ث', stakeLbl: 'المخاطرة', recStart: '🎬 تسجيل', recStop: 'إيقاف', confirmClock: 'تصفير مؤقت المسابقة؟', dryLbl: 'وضع التجربة', scriptLbl: 'سكريبت المنشط', palmares: '📄 الترتيب النهائي', pollLbl: '🗳️ تصويت الجمهور', pollStop: '⏹ إنهاء التصويت', interStart: '☕ استراحة', interStop: '⏹ إنهاء الاستراحة', interNext: 'تعود المسابقة بعد قليل', interTitle: 'استراحة', certificates: '🎓 الشهادات', creditsLbl: '🎬 شارة النهاية', musicLbl: '🎵 موسيقى', creditsThanks: 'شكراً لحضوركم', creditsEnd: 'إلى اللقاء في النسخة القادمة',
   badge_fastest: 'أسرع إصبع', badge_flawless: 'بدون خطأ', badge_comeback: 'عودة قوية',
   startAI: '🎙️ تشغيل WANZAR', stopAI: '⏹ إيقاف WANZAR', muteVoice: '🔇 إسكات الصوت', send: 'إرسال', askPh: 'تعليمة أو سؤال لـ WANZAR...', emptyTrans: 'سيظهر النص هنا...',
   you: 'المنشط', agent: 'WANZAR', cmd: 'تعليمة', checkAnswer: 'التحقق من إجابة فريق', teamSaid: 'ماذا أجاب الفريق؟', check: 'تحقق',
@@ -1089,7 +1107,7 @@ fr: {
   tabQuestion: '❓ Question', tabBuzzer: '🔔 Buzzer & équipes', pubPreviewLbl: 'Aperçu direct de l’écran public',
   timer: 'Chrono', start: '▶ Démarrer', stop: '⏸ Arrêter', sec: 'sec', playAudio: 'Écouter', pauseAudio: 'Pause', buzzOpen: '🔔 Ouvrir le buzzer', buzzReset: '↺ Réinitialiser', buzzOrderLbl: 'Ordre des buzzers',
   lockBtn: 'Verrouiller', unlockBtn: 'Déverrouiller', penalty5: '−5', penalty10: '−10', award: '✓', undo: '↩ Annuler', scoreboard: '🏆 Scores', export: '⬇ Export CSV', resetAll: '⚠ Réinitialiser', confirmReset: 'Remettre tous les scores et le journal à zéro ?',
-  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', recStart: '🎬 Enregistrer', recStop: 'Arrêter', confirmClock: 'Remettre le chrono de la compétition à zéro ?', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes',
+  jokerDouble: '×2 Joker', chainLbl: 'Quitte ou double', timePlus: '+15 s', stakeLbl: 'Mise', recStart: '🎬 Enregistrer', recStop: 'Arrêter', confirmClock: 'Remettre le chrono de la compétition à zéro ?', dryLbl: 'Répétition', scriptLbl: 'Script animateur', palmares: '📄 Palmarès', pollLbl: '🗳️ Vote du public', pollStop: '⏹ Arrêter le vote', interStart: '☕ Entracte', interStop: '⏹ Fin entracte', interNext: 'La compétition reprend dans un instant', interTitle: 'Entracte', certificates: '🎓 Diplômes', creditsLbl: '🎬 Générique', musicLbl: '🎵 Musique', creditsThanks: 'Merci de votre présence', creditsEnd: 'Rendez-vous à la prochaine édition',
   badge_fastest: 'Doigt le plus rapide', badge_flawless: 'Sans faute', badge_comeback: 'Remontada',
   startAI: '🎙️ Lancer WANZAR', stopAI: '⏹ Arrêter WANZAR', muteVoice: '🔇 Couper voix', send: 'Envoyer', askPh: 'Consigne ou question pour WANZAR...', emptyTrans: 'La transcription apparaîtra ici...',
   you: 'Animateur', agent: 'WANZAR', cmd: 'Consigne', checkAnswer: 'Vérifier la réponse d’une équipe', teamSaid: 'Qu’a répondu l’équipe ?', check: 'Vérifier',
@@ -4744,6 +4762,7 @@ const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1,
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {}, rawRts: {}, latSpread: 0 };
 let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
 let intermission = null, interT = null, interDeadline = 0, stake = 1, dryRun = false, rec = null;
+let creditsOn = false, musicOn = false;
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -5113,7 +5132,7 @@ function renderPublic(ps, el) {
   else if (ps.round === 'clues' && !qText) qText = L('whoAmI');
 
   const showJitsi = VIEW === 'display' && ps.jitsiEmbed && ps.jitsiUrl;
-  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.stake,ps.subs,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,JSON.stringify(ps.buzz.rts||{}),ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)+'|'+(t.chain||0)),JSON.stringify(ps.online||[]),JSON.stringify(ps.reactions||[]),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter,ps.poll?JSON.stringify(ps.poll.votes)+ps.poll.open:'']);
+  const sig = JSON.stringify([ps.lang,ps.theme,ps.roundTitle,ps.final,ps.hidden,ps.value,ps.stake,ps.subs,ps.qText,ps.qImg,ps.qType,ps.audio,ps.clues,ps.ans,ps.buzz.open,ps.buzz.openId,ps.buzz.order,ps.buzz.locked,JSON.stringify(ps.buzz.rts||{}),ps.teams.map(t=>t.id+'|'+t.name+'|'+(t.dbl?1:0)+'|'+(t.chain||0)),JSON.stringify(ps.online||[]),JSON.stringify(ps.reactions||[]),showJitsi,ps.jitsiUrl,ps.timer.total>0,!!ps.inter,!!ps.credits,!!ps.music,ps.poll?JSON.stringify(ps.poll.votes)+ps.poll.open:'']);
   const prevSig = el.dataset.sig;
   const scoresSig = JSON.stringify(ps.teams.map(t=>t.id+':'+t.points+':'+(t.dbl?1:0)+':'+(t.chain||0)));
   if (prevSig === sig && el.dataset.scoresSig !== scoresSig) {
@@ -5130,6 +5149,25 @@ function renderPublic(ps, el) {
   if (prevSig === sig) { pubTick(); wzFxUpdate(ps); return; }
   el.dataset.sig = sig; el.dataset.scoresSig = scoresSig;
 
+  if (ps.credits) {
+    const dateStr = new Date().toLocaleDateString(ps.lang === 'ar' ? 'ar-DZ' : 'fr-FR');
+    const credTeams = sorted.map((t, i) => `<span><b>${i + 1}.</b> ${esc(t.name)} <i>${t.points}</i></span>`).join('');
+    el.innerHTML = `<div class="pub-credits"><div class="cr-roll">
+      <img class="cr-logo" src="${esc(logoSrc)}" alt="WANZAR">
+      <div class="cr-title">WANZAR</div>
+      <div class="cr-sub">${ps.lang === 'ar' ? 'المسابقة الثقافية بين المكتبات' : 'Compétition Inter-Bibliothèques'}</div>
+      <div class="cr-year">SAÏDA 2026/2027</div>
+      <div class="cr-thanks">${esc(L('creditsThanks'))}</div>
+      <div class="cr-teams">${credTeams}</div>
+      <div class="cr-end">${esc(L('creditsEnd'))}</div>
+      <div class="cr-foot">WANZAR ASSISTANT v4.1 · ${dateStr}</div>
+    </div></div>`;
+    wzFxUpdate(ps); pubTick(); return;
+  }
+
+  const qKey = [ps.hidden ? 1 : 0, ps.round, ps.qText, ps.qImg, (ps.clues || []).join('¦')].join('¦');
+  const qChanged = el.dataset.qkey !== qKey; el.dataset.qkey = qKey;
+
   if (ps.inter) {
     let hi = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div></div>`;
     hi += `<div class="pub-inter"><div class="pi-title">&#9749; ${esc(L('interTitle'))}${ps.subs ? `<small class="pub-sub">${esc(L2('interTitle'))}</small>` : ''}</div><div class="pi-clock" id="pubInterClock">--:--</div><div class="pi-next">${esc(L('interNext'))}</div><div class="pi-teams">${sorted.map(t => `<span>${esc(t.name)} · ${t.points}</span>`).join('')}</div></div>`;
@@ -5143,8 +5181,8 @@ function renderPublic(ps, el) {
   let h = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}${ps.subs ? `<small class="pub-sub">${esc(L2('r_' + ps.round))}</small>` : ''}<small class="pub-year">SAÏDA 2026/2027</small></div></div>${ps.stake > 1 ? `<div class="pub-val" style="border-color:#f59e0b;color:#fbbf24">${esc(L('stakeLbl'))} ×${ps.stake}</div>` : ''}${ps.value ? `<div class="pub-val">${ps.value} ${L('pts')}</div>` : ''}</div>`;
   h += `<div class="pub-layout ${showJitsi ? 'with-jitsi' : ''}"><div class="pub-stage-col">`;
   if (ps.final) { h += `<div class="pub-final-decor" aria-hidden="true"></div>`; h += podiumHtml(sorted, L); }
-  if (qText) h += `<div class="pub-q" data-round="${esc(ps.round)}">${esc(qText)}</div>`;
-  if (!ps.hidden && ps.qImg) h += `<img class="pub-qimg" src="${esc(ps.qImg)}" alt="Illustration">`;
+  if (qText) h += `<div class="pub-q ${qChanged ? 'q-in' : ''}" data-round="${esc(ps.round)}">${esc(qText)}</div>`;
+  if (!ps.hidden && ps.qImg) h += `<img class="pub-qimg ${qChanged ? 'q-in' : ''}" src="${esc(ps.qImg)}" alt="Illustration">`;
   if (qText && !ps.hidden) {
     const qt = ps.qType || 'text';
     if (qt && qt !== 'text') {
@@ -5164,7 +5202,7 @@ function renderPublic(ps, el) {
     const online = ps.online || [];
     h += `<div class="pub-wait"><div class="pw-title">⏳ ${esc(L('getReady'))}</div><div class="pw-teams">${ps.teams.map(t => `<span class="pw-team ${online.includes(t.id) ? 'on' : ''}"><i></i>${esc(t.name)}</span>`).join('')}</div><div class="pw-count">📶 ${online.length}/${ps.teams.length}</div></div>`;
   }
-  if (ps.clues.length) h += `<ul class="pub-clues">${ps.clues.map((c, i) => `<li><b>${i + 1}.</b> ${esc(c)}</li>`).join('')}</ul>`;
+  if (ps.clues.length) h += `<ul class="pub-clues ${qChanged ? 'q-in' : ''}">${ps.clues.map((c, i) => `<li><b>${i + 1}.</b> ${esc(c)}</li>`).join('')}</ul>`;
   if (ps.ans) h += `<div class="pub-ans">&#10003; ${esc(ps.ans)}</div>`;
   if (ps.timer.total > 0) h += `<div class="pub-timer" id="pubTimer"><span id="pubTimerTxt"></span></div>`;
   if (first) h += `<div class="pub-buzz win"> ${esc(first.name)} ${L('buzzWin')}</div>`;
@@ -5241,6 +5279,49 @@ function pubTick() {
   } else heartSec = -1;
 }
 
+let mCtx = null, mTimer = null, mDrone = null, mDroneGain = null, mResumeHooked = false;
+function startMusic() {
+  if (VIEW !== 'display') return;
+  try {
+    if (!mCtx) mCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (mCtx.state === 'suspended') {
+      mCtx.resume().catch(() => {});
+      if (!mResumeHooked) { mResumeHooked = true; document.addEventListener('pointerdown', () => { try { mCtx.resume(); } catch {} }, { once: true }); }
+    }
+  } catch { return; }
+  if (mTimer) return;
+  const scale = [146.83, 164.81, 196, 220, 246.94, 293.66, 329.63, 392];
+  const note = (f, t, dur, vol, type) => {
+    const o = mCtx.createOscillator(), g = mCtx.createGain(), lp = mCtx.createBiquadFilter();
+    o.type = type; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1600;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(mCtx.destination); o.start(t); o.stop(t + dur + .1);
+  };
+  mDrone = mCtx.createOscillator(); mDroneGain = mCtx.createGain();
+  mDrone.type = 'sine'; mDrone.frequency.value = 73.42; mDroneGain.gain.value = .015;
+  mDrone.connect(mDroneGain); mDroneGain.connect(mCtx.destination); mDrone.start();
+  let step = 0;
+  mTimer = setInterval(() => {
+    if (!mCtx || mCtx.state !== 'running') return;
+    const t = mCtx.currentTime + .05;
+    const f = scale[Math.floor(Math.random() * scale.length)];
+    note(f, t, 2.6, .028, 'triangle');
+    if (Math.random() < .35) note(f * 2, t + .35, 1.6, .012, 'sine');
+    if (step % 8 === 0) note(scale[0] / 2, t, 3.4, .02, 'sine');
+    step++;
+  }, 1400);
+}
+function stopMusic() {
+  if (mTimer) { clearInterval(mTimer); mTimer = null; }
+  try { if (mDrone) mDrone.stop(); } catch {}
+  try { if (mDroneGain) mDroneGain.disconnect(); } catch {}
+  mDrone = mDroneGain = null;
+}
+function syncMusic(ps) {
+  if (VIEW !== 'display') return;
+  if (ps && (ps.music || ps.inter) && !ps.credits) startMusic(); else stopMusic();
+}
+
 if (VIEW === 'display' || VIEW === 'team') {
   document.body.classList.add('pubmode');
   $('#publicView').hidden = false;
@@ -5253,7 +5334,7 @@ if (VIEW === 'display' || VIEW === 'team') {
   if (VIEW === 'display') playIntro();
   let lastPS = null;
   const onState = ps => {
-    lastPS = ps; renderPublic(ps, pubEl); updateBuzzBtn();
+    lastPS = ps; renderPublic(ps, pubEl); updateBuzzBtn(); syncMusic(ps);
     if (VIEW === 'team') { try { const lite = Object.assign({}, ps); delete lite.bgData; sessionStorage.setItem('wanzar_last_ps', JSON.stringify(lite)); } catch {} }
   };
   if (VIEW === 'team') { try { const cached = sessionStorage.getItem('wanzar_last_ps'); if (cached) onState(JSON.parse(cached)); } catch {} }
@@ -5288,6 +5369,8 @@ if (VIEW === 'display' || VIEW === 'team') {
       }
     });
     if (window.opener) window.opener.postMessage({ wanzar: 'hello' }, '*');
+    if (params.get('clean') === '1') document.body.classList.add('clean');
+    window.addEventListener('keydown', e => { if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) document.body.classList.toggle('clean'); });
     pubEl.innerHTML = `<div class="pub-stage-col" style="align-items:center"><img id="pubLogo" class="pub-logo" style="width:160px;height:160px" src="${esc(DEFAULT_BG)}" alt="Logo"><div class="pub-q">SAÏDA 2026/2027</div></div>`;
   } else {
     window.addEventListener('beforeunload', e => { e.preventDefault(); e.returnValue = ''; });
@@ -5501,6 +5584,7 @@ return Object.assign({
       stake, subs: cfg.subs !== false,
       poll: pollOn ? (() => { const u = baseUrl() + '?view=vote&room=' + encodeURIComponent(hostId || '') + (params.get('ws') ? '&ws=' + encodeURIComponent(params.get('ws')) : ''); return { open: !!(pollData && pollData.open), teams: (pollData && pollData.teams) || [], votes: (pollData && pollData.votes) || {}, url: u, qr: 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(u) }; })() : null,
       inter: intermission ? { remainingMs: Math.max(0, intermission.until - Date.now()) } : null,
+      credits: creditsOn, music: musicOn,
       round: r.key, roundTitle: `${tr('r_' + r.key)}`, final: r.key === 'outro', hidden: hide,
       value: isQ ? currentValue() : 0,
       qText: isQ && q && !hide ? q.question : '',
@@ -5909,7 +5993,6 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function certificates() {
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
     const L = S.lang === 'ar';
-    const comp = L ? 'المسابقة الثقافية بين المكتبات — سعيدة 2026/2027' : 'Compétition Inter-Bibliothèques — Saïda 2026/2027';
     const w = window.open('', '_blank');
     if (!w) { toast('⚠️'); return; }
     const medal = ['🥇', '🥈', '🥉'];
@@ -5931,9 +6014,15 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
         ? 'تقديراً لمشاركتها الفعّالة وتألّقها في المسابقة الثقافية بين مكتبات ولاية سعيدة'
         : 'en reconnaissance de sa participation active et de son excellence à la compétition culturelle des bibliothèques de la wilaya de Saïda';
       return `<section class="cert"><div class="frame"><div class="inner">
-        <div class="top"><img class="logo" src="${logoSrc}" alt="WANZAR"><div class="brand">WANZAR<small>SAÏDA 2026/2027</small></div></div>
+        <div class="top">
+          <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8860b" stroke-width="2"/><circle cx="50" cy="50" r="41" fill="none" stroke="#1b4f8a" stroke-width="1" stroke-dasharray="2 2"/><path d="M30 44 C38 38 46 38 50 42 C54 38 62 38 70 44 L70 62 C62 56 54 56 50 60 C46 56 38 56 30 62 Z" fill="none" stroke="#1b4f8a" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 42 L50 60" stroke="#1b4f8a" stroke-width="1.6"/><path d="M50 18 L53 26 L61 26 L55 31 L57 39 L50 34 L43 39 L45 31 L39 26 L47 26 Z" fill="#b8860b"/></svg>
+          <img class="logo" src="${logoSrc}" alt="WANZAR">
+          <div class="brand">WANZAR<small>SAÏDA 2026/2027</small></div>
+        </div>
+        <div class="org">${L ? 'مديرية الثقافة والفنون لولاية سعيدة' : 'Direction de la Culture et des Arts de la wilaya de Saïda'}</div>
+        <div class="comp-title">${L ? 'المسابقة الثقافية بين المكتبات' : 'Compétition Inter-Bibliothèques'}</div>
+        <div class="year">${L ? 'سعيدة' : 'Saïda'} · 2026/2027</div>
         <div class="head">${winner ? `<span class="medal">${medal[i]}</span>` : ''}${title}</div>
-        <div class="sub">${comp}</div>
         <div class="team">${esc(t.name)}</div>
         <div class="body">${body}</div>
         <div class="tribute">${tribute}</div>
@@ -5959,13 +6048,16 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
         radial-gradient(circle at 0 100%,rgba(184,134,11,.16) 0 16mm,transparent 16mm),
         radial-gradient(circle at 100% 100%,rgba(27,79,138,.16) 0 16mm,transparent 16mm)}
       .inner{height:100%;position:relative;background:#fbf6ea;border:.5mm double rgba(184,134,11,.75);border-radius:4mm;padding:7mm 14mm 5mm;display:flex;flex-direction:column;align-items:center;text-align:center;color:#12263a;overflow:hidden}
-      .top{display:flex;align-items:center;justify-content:center;gap:3mm}
+      .top{display:flex;align-items:center;justify-content:center;gap:4mm}
+      .emblem{width:16mm;height:16mm;flex:none}
       .logo{width:13mm;height:13mm;border-radius:50%;object-fit:cover;border:.6mm solid #b8860b;box-shadow:0 0 0 1mm rgba(184,134,11,.18)}
       .brand{font-size:15pt;font-weight:800;letter-spacing:.14em;color:#1b4f8a;display:flex;flex-direction:column;line-height:1.1;text-align:start}
       .brand small{font-size:8.5pt;letter-spacing:.22em;color:#8a6a1f;font-weight:700}
-      .head{font-size:27pt;font-weight:800;letter-spacing:.05em;color:#1b4f8a;margin-top:3mm;line-height:1.25}
+      .org{font-size:11.5pt;font-weight:700;color:#1b4f8a;margin-top:3mm}
+      .comp-title{font-size:15.5pt;font-weight:800;color:#8a6a1f;margin-top:.6mm}
+      .year{font-size:10.5pt;color:#5b6470;letter-spacing:.12em;margin-top:.4mm}
+      .head{font-size:25pt;font-weight:800;letter-spacing:.05em;color:#1b4f8a;margin-top:4mm;line-height:1.25}
       .medal{font-size:22pt;vertical-align:middle}
-      .sub{font-size:12pt;color:#5b6470;margin-top:1mm}
       .team{font-size:29pt;font-weight:800;color:#0e7c5a;border-bottom:.6mm solid #b8860b;padding:0 12mm 2mm;margin-top:5mm;max-width:235mm;line-height:1.35}
       .body{font-size:14.5pt;line-height:1.7;margin-top:4mm}
       .body b{color:#c05a2e}
@@ -6264,7 +6356,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderScores() {
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
     const badges = computeBadges();
-    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="palmares">${esc(tr('palmares'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
+    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="palmares">${esc(tr('palmares'))}</button><button class="btn" data-act="credits">${esc(tr('creditsLbl'))}</button><button class="btn ${musicOn ? 'sel' : ''}" data-act="music">${esc(tr('musicLbl'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
       `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard" data-team="${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b>${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''} ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button><button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button><button class="btn ${t.chain ? 'dbl-armed' : ''}" data-act="chain" data-id="${t.id}" title="${esc(tr('chainLbl'))}">🔗${t.chain ? '×' + (2 ** t.chain) : ''}</button></span></div>`).join('')}</div>`;
   }
   function renderBankInfo() { $('#bankInfo').textContent = tr('bankInfo', bank.length, S.used.length); }
@@ -6588,6 +6680,8 @@ function normQ(o) {
       case 'poll': togglePoll(); break;
       case 'rec': toggleRec(); break;
       case 'certs': certificates(); break;
+      case 'credits': creditsOn = !creditsOn; renderScores(); publish(); break;
+      case 'music': musicOn = !musicOn; renderScores(); publish(); break;
       case 'palmares': palmares(); break;
       case 'reveal': revealed = !revealed; renderStage(); publish(); break;
       case 'fifty': {
