@@ -6034,11 +6034,12 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
         </div>
       </div></div></section>`;
     }).join('');
-    w.document.write(`<!DOCTYPE html><html dir="${L ? 'rtl' : 'ltr'}" lang="${L ? 'ar' : 'fr'}"><head><meta charset="utf-8"><title>${L ? 'الشهادات' : 'Diplômes'} — WANZAR</title><style>
+    w.document.write(`<!DOCTYPE html><html dir="${L ? 'rtl' : 'ltr'}" lang="${L ? 'ar' : 'fr'}"><head><meta charset="utf-8"><title>${L ? 'الشهادات' : 'Diplômes'} — WANZAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600;700;800;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
       @page{size:A4 landscape;margin:0}
       *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       html,body{margin:0;padding:0}
-      body{background:#d8d2c2;font-family:'Segoe UI',Tahoma,serif;${L ? "font-family:'Amiri','Segoe UI',Tahoma,serif" : ''}}
+      body{background:#d8d2c2;font-family:'Outfit','Reem Kufi','Amiri',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif}
       .cert{width:297mm;height:209mm;padding:7mm;page-break-after:always;break-after:page;background:#fbf6ea;display:flex}
       .cert:last-child{page-break-after:auto;break-after:auto}
       .frame{flex:1;position:relative;border:.7mm solid #b8860b;border-radius:6mm;padding:5mm;background:
@@ -6056,6 +6057,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       .org{font-size:11.5pt;font-weight:700;color:#1b4f8a;margin-top:3mm}
       .comp-title{font-size:15.5pt;font-weight:800;color:#8a6a1f;margin-top:.6mm}
       .year{font-size:10.5pt;color:#5b6470;letter-spacing:.12em;margin-top:.4mm}
+      .head,.team,.comp-title,.org,.cr-title{font-family:'Amiri','Outfit','Reem Kufi',serif}
       .head{font-size:25pt;font-weight:800;letter-spacing:.05em;color:#1b4f8a;margin-top:4mm;line-height:1.25}
       .medal{font-size:22pt;vertical-align:middle}
       .team{font-size:29pt;font-weight:800;color:#0e7c5a;border-bottom:.6mm solid #b8860b;padding:0 12mm 2mm;margin-top:5mm;max-width:235mm;line-height:1.35}
@@ -6075,7 +6077,8 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       @media print{body{background:none}}
     </style></head><body>${pages}</body></html>`);
     w.document.close();
-    setTimeout(() => { try { w.focus(); w.print(); } catch {} }, 600);
+    const doPrint = () => { try { w.focus(); w.print(); } catch {} };
+    try { w.document.fonts.ready.then(() => setTimeout(doPrint, 350)).catch(() => setTimeout(doPrint, 600)); } catch { setTimeout(doPrint, 600); }
   }
 
   function palmares() {
