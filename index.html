@@ -709,6 +709,8 @@ body.pubmode{overflow-x:hidden}
 .pub-lower .pl-lead{margin-inline-start:auto;color:#f7dca2;font-weight:700}
 body.clean .pub-lower{display:none}
 body.clean .wz-fx-zellige,body.clean .wz-fx-sheen{animation:none!important}
+@keyframes wzMissFlash{0%{box-shadow:inset 0 0 0 0 rgba(220,38,38,0)}18%{box-shadow:inset 0 0 140px 50px rgba(220,38,38,.55)}100%{box-shadow:inset 0 0 0 0 rgba(220,38,38,0)}}
+#publicView.wz-miss-flash,#pubPreviewInner.wz-miss-flash{animation:wzMissFlash .9s ease-out}
 .pub-credits{display:flex;align-items:center;justify-content:center;min-height:60vh;overflow:hidden}
 .cr-roll{display:flex;flex-direction:column;align-items:center;gap:2.2vmin;text-align:center;animation:crUp 28s linear infinite}
 @keyframes crUp{0%{transform:translateY(32vh);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(-115%);opacity:0}}
@@ -4896,6 +4898,15 @@ function wzStadiumGoal(ps) {
   wzFxBurstConfetti(170);
   wzCrowd('cheer');
 }
+function wzStadiumMiss(ps) {
+  if (!wzStadiumOn(ps)) return;
+  const pv = VIEW === 'console' ? document.getElementById('pubPreviewInner') : document.getElementById('publicView');
+  if (pv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pv.classList.remove('wz-miss-flash'); void pv.offsetWidth; pv.classList.add('wz-miss-flash');
+    clearTimeout(wzStadiumMiss._t); wzStadiumMiss._t = setTimeout(() => pv.classList.remove('wz-miss-flash'), 950);
+  }
+  wzFxSfx(196, .25, 'sawtooth'); setTimeout(() => wzFxSfx(147, .4, 'sawtooth'), 180);
+}
 function wzStadiumBuzz(ps) {
   if (!wzStadiumOn(ps)) return;
   wzShake();
@@ -4987,6 +4998,8 @@ function wzFxUpdate(ps) {
     const w = root.querySelector('.wz-shockwave'); if (w && root.dataset.mode === 'full') { w.classList.remove('fire'); void w.offsetWidth; w.classList.add('fire'); }
     wzFxSfx(660, .12, 'triangle'); setTimeout(() => wzFxSfx(990, .28, 'sine'), 110);
   }
+  if (phase === 'buzz' && root.dataset.lastPhase !== 'buzz') { wzFxSfx(988, .14, 'sine'); setTimeout(() => wzFxSfx(1319, .16, 'sine'), 90); }
+  if (phase === 'answer' && root.dataset.lastPhase !== 'answer') wzFxOud([523, 659, 784]);
 
   if (phase === 'podium' && root.dataset.lastPhase !== 'podium' && root.dataset.mode === 'full') {
     wzFxBurstConfetti(150);
@@ -5143,6 +5156,7 @@ function renderPublic(ps, el) {
       scoresEl.innerHTML = sorted.map(t => `<div class="sc ${t.id === lead ? 'lead' : ''}" data-team="${esc(t.id)}"><span class="nm">${esc(t.name)}${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''}${badgeIcons(ps.badges && ps.badges[t.id], ps.lang)}</span><span class="bar"><i style="width:${Math.round(t.points / max * 100)}%"></i></span><span class="v" data-val="${t.points}">${t.points}</span></div>`).join('');
       scoresEl.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(()=>n.classList.remove('bump'), 500); } });
       if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) > Number(oldScores[t.id]))) wzStadiumGoal(ps);
+      else if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) < Number(oldScores[t.id]))) wzStadiumMiss(ps);
     }
     pubTick(); wzFxUpdate(ps); return;
   }
@@ -5162,11 +5176,17 @@ function renderPublic(ps, el) {
       <div class="cr-end">${esc(L('creditsEnd'))}</div>
       <div class="cr-foot">WANZAR ASSISTANT v4.1 · ${dateStr}</div>
     </div></div>`;
-    wzFxUpdate(ps); pubTick(); return;
+    wzFxUpdate(ps);
+    if (el.dataset.creditsSeen !== '1') { el.dataset.creditsSeen = '1'; wzFxBurstConfetti(120); wzFxOud([523, 659, 784, 1046]); }
+    pubTick(); return;
   }
 
   const qKey = [ps.hidden ? 1 : 0, ps.round, ps.qText, ps.qImg, (ps.clues || []).join('¦')].join('¦');
   const qChanged = el.dataset.qkey !== qKey; el.dataset.qkey = qKey;
+  el.dataset.creditsSeen = '';
+  const clueN = (ps.clues || []).length;
+  if (clueN > Number(el.dataset.clueN || 0)) wzFxSfx(587, .12, 'sine');
+  el.dataset.clueN = String(clueN);
 
   if (ps.inter) {
     let hi = `<div class="pub-top"><div class="pub-brand"><img id="pubLogo" class="pub-logo" src="${esc(logoSrc)}" alt="Logo"><div class="pub-round">${esc(ps.roundTitle)}<small class="pub-year">SAÏDA 2026/2027</small></div></div></div>`;
@@ -5242,6 +5262,7 @@ function renderPublic(ps, el) {
   }
   el.querySelectorAll('.sc[data-team]').forEach(n => { if (oldScores[n.dataset.team] !== undefined && oldScores[n.dataset.team] !== n.querySelector('.v').textContent && wzFxSettings().animMode !== 'off') { n.classList.add('bump'); setTimeout(() => n.classList.remove('bump'), 420); } });
   if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) > Number(oldScores[t.id]))) wzStadiumGoal(ps);
+  else if (sorted.some(t => oldScores[t.id] !== undefined && Number(t.points) < Number(oldScores[t.id]))) wzStadiumMiss(ps);
   const aBtn = el.querySelector('#pubAudioBtn');
   let aEl = document.getElementById('pubAudioPlayer');
   if (aBtn) {
