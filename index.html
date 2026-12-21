@@ -821,6 +821,7 @@ body.pubmode{overflow-x:hidden}
           <button class="btn" id="bankImportBtn" data-i18n="importBank"></button>
           <button class="btn" id="bankTpl" data-i18n="template"></button>
           <button class="btn" id="bankReset" data-i18n="resetUsed"></button>
+          <button class="btn" id="bankDefaultBtn" data-i18n="bankDefault"></button>
         </div>
         <label data-i18n="aiGenLbl"></label>
         <div class="row" style="flex-wrap:nowrap">
@@ -994,6 +995,7 @@ ar: {
   outLocal: 'تشغيل الصوت هنا', outDisplay: 'إرسال الصوت إلى الشاشة العامة', outDevice: 'جهاز الإخراج',
   camera: 'إرسال كاميرا المنشط إلى WANZAR', aiComment: 'WANZAR يعلّق تلقائياً على النتائج والجرس',
   bank: '📚 بنك الأسئلة', importBank: '📥 استيراد CSV / JSON', template: '📄 تحميل قالب', resetUsed: '↺ إعادة الأسئلة',
+  bankDefault: '♻️ البنك الافتراضي', bankDefaultConfirm: 'استبدال بنك الأسئلة الحالي بالبنك الافتراضي؟', bankDefaultDone: n => `تم تحميل البنك الافتراضي (${n} سؤالاً).`,
   aiGenLbl: '✨ توليد 5 أسئلة بالذكاء الاصطناعي (Gemini) حسب الجولة والفئة', aiTopicPh: 'الموضوع (مثلاً: تاريخ ولاية سعيدة، الأدب الجزائري...)', aiGenBtn: 'توليد وإضافة',
   bankHint: 'الأعمدة: round, category, question, answer, clue1, clue2, clue3, points, note, image, group.',
   bankInfo: (n, u) => `${n} سؤال في البنك — ${u} مستعمل.`,
@@ -1068,6 +1070,7 @@ fr: {
   outLocal: 'Jouer la voix ici', outDisplay: 'Envoyer la voix à l’écran public', outDevice: 'Périphérique de sortie',
   camera: 'Envoyer la caméra à WANZAR', aiComment: 'WANZAR commente automatiquement résultats et buzzer',
   bank: '📚 Banque de questions', importBank: '📥 Importer CSV / JSON', template: '📄 Télécharger le modèle', resetUsed: '↺ Remettre les questions',
+  bankDefault: '♻️ Banque par défaut', bankDefaultConfirm: 'Remplacer la banque actuelle par la banque par défaut ?', bankDefaultDone: n => `Banque par défaut chargée (${n} questions).`,
   aiGenLbl: '✨ Générer 5 questions via IA (Gemini) selon manche & catégorie', aiTopicPh: 'Thème (ex: Histoire de Saïda, patrimoine, littérature...)', aiGenBtn: 'Générer & ajouter',
   bankHint: 'Colonnes : round, category, question, answer, clue1, clue2, clue3, points, note, image, group.',
   bankInfo: (n, u) => `${n} questions — ${u} utilisées.`,
@@ -6642,6 +6645,12 @@ function normQ(o) {
     const lmc=$('#lightModeChk'); if(lmc) lmc.onchange = e => { cfg.lightMode = !!e.target.checked; if(cfg.lightMode){ cfg.animMode='reduced'; cfg.lightFx=false; } saveCfg(); syncCfgUI(); publish(); };
   $('#sfxVol').onchange = e => { cfg.sfxVolume = Math.min(1, Math.max(0, (Number(e.target.value) || 0) / 100)); saveCfg(); };
   $('#bankReset').onclick = () => { S.used = []; save(); renderBankInfo(); };
+  $('#bankDefaultBtn').onclick = () => {
+    if (!confirm(tr('bankDefaultConfirm'))) return;
+    bank = ENRICHED_BANK.slice(); S.used = []; S.question = null;
+    LSset(BANK_KEY, bank); save(); renderAll(); publish();
+    toast(tr('bankDefaultDone', bank.length));
+  };
   $('#dispOpen').onclick = () => { displayWin = window.open(baseUrl() + '?view=display&room=' + encodeURIComponent(hostId), 'wanzarDisplay', 'width=1366,height=768'); setTimeout(() => publish(true), 800); };
   $('#aiBtn').onclick = async () => { $('#aiBtn').disabled = true; if (AI.running) await stopAI(); else await startAI(); $('#aiBtn').disabled = false; updateAIButton(); };
   $('#muteAiVoiceBtn').onclick = () => { stopPlayback(); try { speechSynthesis.cancel(); } catch {} toast('🔇'); };
