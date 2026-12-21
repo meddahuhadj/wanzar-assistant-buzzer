@@ -839,6 +839,7 @@ body.pubmode{overflow-x:hidden}
         <label data-i18n="penaltyLbl"></label><input type="number" id="rulePen" min="0" max="50">
         <label data-i18n="windowLbl"></label><input type="number" id="ruleWin" min="0" max="2000" step="50">
         <label data-i18n="answerLbl"></label><input type="number" id="ruleAns" min="0" max="120">
+        <label data-i18n="directorLbl"></label><input type="text" id="dirNameIn">
       </div>
       <div class="box">
         <h3 data-i18n="staging"></h3>
@@ -1020,7 +1021,7 @@ ar: {
   aiOff: 'WANZAR غير متصل — تابع يدوياً.', noTabAudio: 'لم يتم التقاط صوت التبويب.',
   apiTitle: 'مفتاح Gemini API مطلوب', apiDesc: 'أدخل مفتاحك من Google AI Studio.', aiLost: 'انقطع الاتصال بـ WANZAR.', aiErr: 'خطأ: ',
   buzzWin: 'ضغط أولاً', buzzOpenTxt: 'الجرس مفتوح', waitTxt: 'انتظر الأمر', lockedTxt: 'مقفل', pressTxt: 'اضغط!', pressedTxt: 'تم الضغط — الترتيب ', sndEnable: '🔊 اضغط هنا لتفعيل الصوت', linkOn: 'متصل', linkOff: 'غير متصل', needHost: 'رابط الفريق غير صالح', fullscreen: '⛶ ملء الشاشة',
-  rulesBox: '⚖️ القواعد', penaltyLbl: 'خصم الخطأ (نقاط)', windowLbl: 'نافذة جمع الضغطات (مللي ثانية)', answerLbl: 'مهلة الإجابة بعد الجرس (ثوانٍ)',
+  rulesBox: '⚖️ القواعد', penaltyLbl: 'خصم الخطأ (نقاط)', windowLbl: 'نافذة جمع الضغطات (مللي ثانية)', answerLbl: 'مهلة الإجابة بعد الجرس (ثوانٍ)', directorLbl: 'اسم مدير/مسؤول المكتبة',
   revealBtn: '👁 إظهار للفرق', hideBtn: '🙈 إخفاء عن الفرق', pubAnsBtn: '📢 إظهار الإجابة للجميع', wrongReopen: '✗ خطأ + إعادة فتح الجرس',
   getReady: 'السؤال قادم… استمعوا للمنشط', champion: '🏆 البطل', sentTxt: 'تم الإرسال…', ttsRead: '🔈 قراءة محلية',
   backupJson: '💾 نسخة JSON', restoreJson: '📂 استرجاع', restoredOk: 'تم الاسترجاع بنجاح', collecting: 'جمع الضغطات…', latSpread: '⚠️ فارق زمن استجابة الشبكة بين الفرق:',
@@ -1095,7 +1096,7 @@ fr: {
   aiOff: 'WANZAR non connecté — continuez en manuel.', noTabAudio: 'Audio de l’onglet non capté.',
   apiTitle: 'Clé API Gemini requise', apiDesc: 'Saisissez votre clé (Google AI Studio).', aiLost: 'Connexion à WANZAR perdue.', aiErr: 'Erreur : ',
   buzzWin: 'a buzzé en premier', buzzOpenTxt: 'Buzzer ouvert', waitTxt: 'Attendez le signal', lockedTxt: 'Buzzer verrouillé', pressTxt: 'APPUYEZ !', pressedTxt: 'Buzz enregistré — rang ', sndEnable: '🔊 Cliquez ici pour activer le son', linkOn: 'connecté', linkOff: 'déconnecté', needHost: 'Lien d’équipe invalide', fullscreen: '⛶ Plein écran',
-  rulesBox: '⚖️ Règles', penaltyLbl: 'Pénalité en cas d’erreur (points)', windowLbl: 'Fenêtre de collecte des buzz (ms)', answerLbl: 'Temps de réponse après buzz (s)',
+  rulesBox: '⚖️ Règles', penaltyLbl: 'Pénalité en cas d’erreur (points)', windowLbl: 'Fenêtre de collecte des buzz (ms)', answerLbl: 'Temps de réponse après buzz (s)', directorLbl: 'Nom du directeur / responsable',
   revealBtn: '👁 Afficher aux équipes', hideBtn: '🙈 Masquer aux équipes', pubAnsBtn: '📢 Afficher la réponse à tous', wrongReopen: '✗ Faux + rouvrir le buzzer',
   getReady: 'Question à venir… écoutez l’animateur', champion: '🏆 Champion', sentTxt: 'Envoyé…', ttsRead: '🔈 Lecture locale',
   backupJson: '💾 Sauvegarde JSON', restoreJson: '📂 Restaurer', restoredOk: 'Restauration réussie', collecting: 'Collecte des buzz…', latSpread: '⚠️ Écart de latence entre équipes :',
@@ -4646,7 +4647,7 @@ const defaultState = () => ({
 const defaultCfg = () => ({
   domain: 'meet.jit.si', room: 'Competition-Bibliotheques-Saida', jitsiEmbed: false,
   model: 'gemini-2.5-flash-native-audio-preview-09-2025',
-  inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8,
+  inputSrc: 'mic', outLocal: true, outDisplay: false, sinkId: '', camera: false, aiComment: true, penalty: 5, buzzWindow: 500, answerSec: 8, directorName: '',
   stadium: true, subs: true, introVoice: true
 });
 const wzCp1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2C6: 0x88, 0x2030: 0x89, 0x160: 0x8A, 0x2039: 0x8B, 0x152: 0x8C, 0x17D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2DC: 0x98, 0x2122: 0x99, 0x161: 0x9A, 0x203A: 0x9B, 0x153: 0x9C, 0x17E: 0x9E, 0x178: 0x9F };
@@ -5912,36 +5913,76 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     const w = window.open('', '_blank');
     if (!w) { toast('⚠️'); return; }
     const medal = ['🥇', '🥈', '🥉'];
+    const director = String(cfg.directorName || '').trim();
+    const dateStr = new Date().toLocaleDateString(L ? 'ar-DZ' : 'fr-FR');
+    const logoSrc = new URL('icon.svg', location.href).href;
+    const orgLbl = L ? 'إمضاء المنظّم' : 'Signature de l’organisateur';
+    const dirLbl = L ? 'مدير/مسؤول المكتبة' : 'Directeur / responsable';
+    const sealTxt = L ? 'ختم المسابقة' : 'Sceau officiel';
     const pages = sorted.map((t, i) => {
-      const rank = i + 1;
+      const rank = i + 1, winner = rank <= 3;
+      const certNo = `WZ-2026-${String(rank).padStart(2, '0')}-${String(t.id || '').slice(-4).toUpperCase()}`;
+      const title = L ? (winner ? 'شهادة فوز وتقدير' : 'شهادة مشاركة') : (winner ? 'Certificat de victoire et de mérite' : 'Certificat de participation');
       const body = L
-        ? `حصل على المرتبة <b>${rank}</b> بمجموع <b>${t.points}</b> نقطة`
+        ? `حصلت على المرتبة <b>${rank}</b> بمجموع <b>${t.points}</b> نقطة`
         : `a obtenu la <b>${rank === 1 ? '1<sup>re</sup>' : rank + '<sup>e</sup>'}</b> place avec <b>${t.points}</b> points`;
+      const tribute = L
+        ? 'تقديراً لمشاركتها الفعّالة وتألّقها في المسابقة الثقافية بين مكتبات ولاية سعيدة'
+        : 'en reconnaissance de sa participation active et de son excellence à la compétition culturelle des bibliothèques de la wilaya de Saïda';
       return `<section class="cert"><div class="frame"><div class="inner">
-        <div><div class="head">${L ? 'شهادة مشاركة' : 'Certificat de participation'}</div><div class="sub">${comp}</div></div>
-        <div class="medal">${medal[i] || '#' + rank}</div>
+        <div class="top"><img class="logo" src="${logoSrc}" alt="WANZAR"><div class="brand">WANZAR<small>SAÏDA 2026/2027</small></div></div>
+        <div class="head">${winner ? `<span class="medal">${medal[i]}</span>` : ''}${title}</div>
+        <div class="sub">${comp}</div>
         <div class="team">${esc(t.name)}</div>
         <div class="body">${body}</div>
-        <div class="foot"><span>${new Date().toLocaleDateString(L ? 'ar-DZ' : 'fr-FR')}</span><span>WANZAR • SAÏDA 2026/2027</span><span>${L ? 'إمضاء المنظّم' : 'Signature de l’organisateur'}</span></div>
+        <div class="tribute">${tribute}</div>
+        <div class="foot">
+          <span class="cell"><i>${orgLbl}</i><b class="line"></b></span>
+          <span class="cell"><i>${dirLbl}</i><b>${director ? esc(director) : '&nbsp;'}</b></span>
+          <span class="cell meta"><i>${dateStr}</i><b>N° ${certNo}</b></span>
+          <div class="seal"><span>${sealTxt}</span><i>WANZAR</i><b>2026</b></div>
+        </div>
       </div></div></section>`;
     }).join('');
     w.document.write(`<!DOCTYPE html><html dir="${L ? 'rtl' : 'ltr'}" lang="${L ? 'ar' : 'fr'}"><head><meta charset="utf-8"><title>${L ? 'الشهادات' : 'Diplômes'} — WANZAR</title><style>
       @page{size:A4 landscape;margin:0}
-      *{box-sizing:border-box}
-      body{margin:0;background:#e8e2d4;font-family:'Segoe UI',Tahoma,serif;${L ? "font-family:'Amiri','Segoe UI',Tahoma,serif" : ''}}
-      .cert{width:297mm;height:209mm;padding:8mm;page-break-after:always;background:#fbf6ea;display:flex}
-      .frame{flex:1;border:3px solid #b8860b;border-radius:6mm;padding:3mm;background:
-        radial-gradient(circle at 0 0,rgba(27,79,138,.14) 0 18mm,transparent 18mm),
-        radial-gradient(circle at 100% 0,rgba(27,79,138,.14) 0 18mm,transparent 18mm),
-        radial-gradient(circle at 0 100%,rgba(27,79,138,.14) 0 18mm,transparent 18mm),
-        radial-gradient(circle at 100% 100%,rgba(27,79,138,.14) 0 18mm,transparent 18mm)}
-      .inner{height:100%;border:1px solid rgba(184,134,11,.55);border-radius:4mm;padding:10mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#12263a}
-      .head{font-size:30pt;font-weight:800;letter-spacing:.06em;color:#1b4f8a}
-      .sub{font-size:13pt;color:#5b6470;margin-top:2mm}
-      .medal{font-size:46pt;line-height:1}
-      .team{font-size:32pt;font-weight:800;color:#0e7c5a;border-bottom:2px solid #b8860b;padding:0 10mm 2mm;max-width:240mm}
-      .body{font-size:15pt;line-height:1.8}.body b{color:#c05a2e}
-      .foot{width:100%;display:flex;justify-content:space-between;gap:6mm;font-size:11pt;color:#5b6470;padding-top:4mm;border-top:1px dashed rgba(184,134,11,.4)}
+      *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      html,body{margin:0;padding:0}
+      body{background:#d8d2c2;font-family:'Segoe UI',Tahoma,serif;${L ? "font-family:'Amiri','Segoe UI',Tahoma,serif" : ''}}
+      .cert{width:297mm;height:209mm;padding:7mm;page-break-after:always;break-after:page;background:#fbf6ea;display:flex}
+      .cert:last-child{page-break-after:auto;break-after:auto}
+      .frame{flex:1;position:relative;border:2.4mm double #b8860b;border-radius:6mm;padding:2.2mm;background:
+        repeating-linear-gradient(45deg,rgba(184,134,11,.055) 0 1.3mm,transparent 1.3mm 2.6mm),
+        repeating-linear-gradient(-45deg,rgba(27,79,138,.045) 0 1.3mm,transparent 1.3mm 2.6mm),
+        radial-gradient(circle at 0 0,rgba(27,79,138,.16) 0 16mm,transparent 16mm),
+        radial-gradient(circle at 100% 0,rgba(184,134,11,.16) 0 16mm,transparent 16mm),
+        radial-gradient(circle at 0 100%,rgba(184,134,11,.16) 0 16mm,transparent 16mm),
+        radial-gradient(circle at 100% 100%,rgba(27,79,138,.16) 0 16mm,transparent 16mm)}
+      .inner{height:100%;position:relative;border:.4mm solid rgba(184,134,11,.6);border-radius:4mm;padding:7mm 14mm 5mm;display:flex;flex-direction:column;align-items:center;text-align:center;color:#12263a;overflow:hidden}
+      .inner::before,.inner::after{content:"";position:absolute;width:10mm;height:10mm;border:.5mm solid rgba(184,134,11,.55);transform:rotate(45deg)}
+      .inner::before{top:3mm;inset-inline-start:3mm;border-inline-end:0;border-block-end:0}
+      .inner::after{bottom:3mm;inset-inline-end:3mm;border-inline-start:0;border-block-start:0}
+      .top{display:flex;align-items:center;justify-content:center;gap:3mm}
+      .logo{width:13mm;height:13mm;border-radius:50%;object-fit:cover;border:.6mm solid #b8860b;box-shadow:0 0 0 1mm rgba(184,134,11,.18)}
+      .brand{font-size:15pt;font-weight:800;letter-spacing:.14em;color:#1b4f8a;display:flex;flex-direction:column;line-height:1.1;text-align:start}
+      .brand small{font-size:8.5pt;letter-spacing:.22em;color:#8a6a1f;font-weight:700}
+      .head{font-size:27pt;font-weight:800;letter-spacing:.05em;color:#1b4f8a;margin-top:3mm;line-height:1.25}
+      .medal{font-size:22pt;vertical-align:middle}
+      .sub{font-size:12pt;color:#5b6470;margin-top:1mm}
+      .team{font-size:29pt;font-weight:800;color:#0e7c5a;border-bottom:.6mm solid #b8860b;padding:0 12mm 2mm;margin-top:5mm;max-width:235mm;line-height:1.35}
+      .body{font-size:14.5pt;line-height:1.7;margin-top:4mm}
+      .body b{color:#c05a2e}
+      .tribute{font-size:11.5pt;color:#4a5560;margin-top:2mm;max-width:225mm;line-height:1.6}
+      .foot{width:100%;margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;font-size:10pt;color:#5b6470;padding-top:3mm;border-top:.3mm dashed rgba(184,134,11,.5)}
+      .cell{display:flex;flex-direction:column;gap:1.5mm;align-items:center;min-width:42mm}
+      .cell i{font-style:normal}
+      .cell b{color:#12263a;font-size:11pt;border-top:.3mm solid rgba(18,38,58,.35);padding-top:1mm;min-width:38mm}
+      .cell b.line{min-height:6mm}
+      .cell.meta b{color:#8a6a1f}
+      .seal{width:24mm;height:24mm;border-radius:50%;border:1mm double #a06a12;outline:.3mm dashed rgba(160,106,18,.8);outline-offset:-3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5mm;color:#a06a12;transform:rotate(-9deg);opacity:.92;font-weight:800}
+      .seal span{font-size:6.5pt}
+      .seal i{font-style:normal;font-size:7pt;letter-spacing:.08em}
+      .seal b{font-size:8pt}
       @media print{body{background:none}}
     </style></head><body>${pages}</body></html>`);
     w.document.close();
@@ -6500,7 +6541,7 @@ function normQ(o) {
     $('#modelIn').value = cfg.model;
     $('#bgUrlIn').value = S.bgUrl && !S.bgUrl.startsWith('data:') ? S.bgUrl : DEFAULT_BG;
     $('#inSrc').value = cfg.inputSrc; $('#outLocal').checked = cfg.outLocal; $('#outDisplay').checked = cfg.outDisplay;
-    $('#camChk').checked = cfg.camera; $('#commChk').checked = cfg.aiComment;     $('#rulePen').value = cfg.penalty; $('#ruleWin').value = cfg.buzzWindow; $('#ruleAns').value = cfg.answerSec;
+    $('#camChk').checked = cfg.camera; $('#commChk').checked = cfg.aiComment;     $('#rulePen').value = cfg.penalty; $('#ruleWin').value = cfg.buzzWindow; $('#ruleAns').value = cfg.answerSec; $('#dirNameIn').value = cfg.directorName || '';
     $('#animSel').value = ['full','reduced','off'].includes(cfg.animMode) ? cfg.animMode : 'full'; $('#lightFxChk').checked = !!cfg.lightFx; const _lm=$('#lightModeChk'); if(_lm) _lm.checked=!!cfg.lightMode; const _st=$('#stadiumChk'); if(_st) _st.checked = cfg.stadium !== false; const _sb=$('#subsChk'); if(_sb) _sb.checked = cfg.subs !== false; $('#sfxVol').value = Math.round((Number(cfg.sfxVolume) || 0) * 100); updatePresetDesc();
   }
 
@@ -6638,6 +6679,7 @@ function normQ(o) {
   $('#rulePen').onchange = e => { cfg.penalty = Math.min(50, Math.max(0, Number(e.target.value) || 0)); saveCfg(); renderStage(); };
   $('#ruleWin').onchange = e => { cfg.buzzWindow = Math.min(2000, Math.max(0, Number(e.target.value) || 0)); saveCfg(); };
   $('#ruleAns').onchange = e => { cfg.answerSec = Math.min(120, Math.max(0, Number(e.target.value) || 0)); saveCfg(); };
+  $('#dirNameIn').onchange = e => { cfg.directorName = e.target.value.trim().slice(0, 80); saveCfg(); };
   $('#animSel').onchange = e => { cfg.animMode = ['full','reduced','off'].includes(e.target.value) ? e.target.value : 'full'; saveCfg(); };
     $('#lightFxChk').onchange = e => { cfg.lightFx = !!e.target.checked; saveCfg(); };
     const stc = $('#stadiumChk'); if (stc) stc.onchange = e => { cfg.stadium = !!e.target.checked; saveCfg(); publish(); };
