@@ -4764,7 +4764,8 @@ const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1,
 const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {}, rawRts: {}, latSpread: 0 };
 let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
 let intermission = null, interT = null, interDeadline = 0, stake = 1, dryRun = false, rec = null;
-let creditsOn = false, musicOn = false, openingOn = false;
+let creditsOn = false, musicOn = false, openingOn = true;
+const dismissOpening = () => { openingOn = false; };
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -6147,6 +6148,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   }
 
   function nextQuestion() {
+    dismissOpening();
     const r = ROUNDS[S.roundIndex]; if (!QR(r)) return;
     const usedGroups = new Set(S.used.map(i => bank[i] && bank[i].group).filter(Boolean));
     const pool = [];
@@ -6158,6 +6160,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
     save(); renderStage(); renderBankInfo(); publish();
   }
   function goRound(i) {
+    dismissOpening();
     S.roundIndex = i; S.question = null; S.clueShown = 0; answerVisible = false; revealed = false; pubAnswer = false; fifty = []; stake = 1;
     clearBuzz(false); buzz.locked = []; timer.running = false; timer.total = 0; timer.remaining = 0;
     save(); renderRounds(); renderStage(); publish();
@@ -6398,7 +6401,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
   function renderScores() {
     const sorted = [...S.teams].sort((a, b) => b.points - a.points);
     const badges = computeBadges();
-    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="palmares">${esc(tr('palmares'))}</button><button class="btn" data-act="opening">${esc(tr('openingLbl'))}</button><button class="btn" data-act="credits">${esc(tr('creditsLbl'))}</button><button class="btn ${musicOn ? 'sel' : ''}" data-act="music">${esc(tr('musicLbl'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
+    $('#scoreCard').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(tr('scoreboard'))}</h2><span class="row"><button class="btn" data-act="opening">${esc(tr('openingLbl'))}</button><button class="btn" data-act="undo">${esc(tr('undo'))}</button><button class="btn" data-act="export">${esc(tr('export'))}</button><button class="btn" data-act="certs">${esc(tr('certificates'))}</button><button class="btn" data-act="palmares">${esc(tr('palmares'))}</button><button class="btn" data-act="credits">${esc(tr('creditsLbl'))}</button><button class="btn ${musicOn ? 'sel' : ''}" data-act="music">${esc(tr('musicLbl'))}</button><button class="btn" data-act="backup">${esc(tr('backupJson'))}</button><button class="btn" data-act="restore">${esc(tr('restoreJson'))}</button><button class="btn" data-act="restoreAuto">${esc(tr('restoreAuto'))}</button><button class="btn danger" data-act="resetAll">${esc(tr('resetAll'))}</button></span></div>` +
       `<div style="margin-top:8px">${sorted.map((t, i) => `<div class="teamcard" data-team="${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b>${t.dbl ? '<span class="dbl-chip">×2</span>' : ''}${t.chain ? `<span class="dbl-chip chain">🔗×${2 ** t.chain}</span>` : ''} ${badgeIcons(badges[t.id], S.lang)}<span class="row"><button class="btn danger" data-act="adj" data-id="${t.id}" data-v="-10">${esc(tr('penalty10'))}</button><button class="btn" data-act="adj" data-id="${t.id}" data-v="-5">${esc(tr('penalty5'))}</button><span class="pts">${t.points}</span><button class="btn" data-act="adj" data-id="${t.id}" data-v="5">+5</button><button class="btn ${t.dbl ? 'dbl-armed' : ''}" data-act="dbl" data-id="${t.id}" title="${esc(tr('jokerDouble'))}">×2</button><button class="btn ${t.chain ? 'dbl-armed' : ''}" data-act="chain" data-id="${t.id}" title="${esc(tr('chainLbl'))}">🔗${t.chain ? '×' + (2 ** t.chain) : ''}</button></span></div>`).join('')}</div>`;
   }
   function renderBankInfo() { $('#bankInfo').textContent = tr('bankInfo', bank.length, S.used.length); }
