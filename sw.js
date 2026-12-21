@@ -1,4 +1,4 @@
-﻿const CACHE = 'wanzar-v41-5';
+﻿const CACHE = 'wanzar-v41-6';
 const EXT = CACHE + '-ext';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'wanzar-speaking.jpg', 'zellige-border.jpg'];
 
@@ -41,5 +41,6 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('index.html')))
   );
 });
+
 
 

@@ -193,6 +193,8 @@ video.hid{display:none}
 .sc.lead{border:1px solid #f59e0b}.sc.lead .nm{color:#f59e0b}
 #soundBanner{position:fixed;top:0;left:0;right:0;background:#f59e0b;color:#1c1917;text-align:center;padding:8px;font-weight:700;cursor:pointer;z-index:50}
 #teamBar{display:flex;flex-direction:column;gap:1.4vmin;max-width:920px;width:100%;margin:0 auto}
+body.teammode #teamBar{position:relative;z-index:1}
+body.teammode #teamBar::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,10,20,.52),rgba(3,10,20,.70));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .team-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:6px}
 .hud-box{background:rgba(15,42,75,.82);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;text-align:center}
 .hud-box b{display:block;font-size:.78rem;color:var(--mu)}
@@ -5293,6 +5295,7 @@ if (VIEW === 'display' || VIEW === 'team') {
     $('#fsPubBtn').onclick = toggleFullscreen;
     const hostId = params.get('host'), teamId = params.get('team');
     const bar = $('#teamBar'); bar.hidden = false;
+    document.body.classList.add('teammode');
     pubEl.style.display = 'none';
     const btn = $('#buzzBtn');
     let conn = null, peer = null, denied = false;
