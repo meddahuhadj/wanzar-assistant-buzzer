@@ -949,6 +949,12 @@ body.pubmode{overflow-x:hidden}
 <script type="module">
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const choiceLabel = c => {
+  if (c == null) return '';
+  if (typeof c !== 'object') return String(c);
+  const v = c.label ?? c.text ?? c.value ?? c.choice ?? c.answer;
+  return v == null ? '' : String(v);
+};
 const uid = () => Math.random().toString(36).slice(2, 8);
 const params = new URLSearchParams(location.search);
 const VIEW = params.get('view') || 'console';
@@ -1017,25 +1023,25 @@ ar: {
     connected: (n, t) => `${n}/${t} متصلة الآن (من ${t} مشاركة)`, restoreAuto: '↺ آخر نسخة تلقائية', autoRestored: 'تمت استعادة النسخة التلقائية', noAuto: 'لا توجد نسخة تلقائية',
   shortcuts: 'اختصارات: N السؤال التالي · G اقرأ+جرس+مؤقت · B جرس · R تصفير · T مؤقت · P الإجابة · 1-7 نقاط · Shift+1-7 خطأ',
   qtype_carte_3d: 'خرائط 3D : طائرة كاميرا تطير نحو موقع ؛ تحديد الولاية / المدينة / المعالم التاريخية',
-  qtype_help_carte_3d: '_site ciblé : les équipes doivent identifier la wilaya, la ville ou le site historique montré.',
-  qtype_objet_3d: 'Objets 3D : Objet/monument tournant avec révélation progressive (flou → net, rotation, zoom).',
-  qtype_help_objet_3d: '_indices = angles de caméra progressive.',
-  qtype_puzzle_image: 'Puzzle image : Image découpée en tuiles qui se retournent une par une.',
-  qtype_help_puzzle_image: 'Plus l\'équipe attend, moins il y a de points (lié aux indices 30/20/10).',
-  qtype_chronologie: 'Chronologie : Frise temporelle interactive à glisser-déposer.',
-  qtype_help_chronologie: 'Glisser les événements dans le bon ordre ; effet de validation animé.',
-  qtype_qcm_3d: 'QCM 3D : 4 choix en cubes/cartes 3D qui se retournent ; révélation avec particules.',
-  qtype_help_qcm_3d: 'Option « 50/50 » : deux choix explosent.',
-  qtype_mot_cache: 'Mot caché : Lettres 3D d\'un mot arabe/français qui se dévoilent une par une (pendu animé).',
-  qtype_help_mot_cache: 'Support RTL correct (lettres arabes liées).',
-  qtype_audio_devine: 'Audio devine : Extrait sonore (hymne, poème, cri d\'animal) avec visualiseur de spectre.',
-  qtype_help_audio_devine: 'Retour sonore synthétique (WebAudio), pas de fichiers lourds.',
-  qtype_vrai_faux_duel: 'Vrai/Faux duel : Deux portes 3D (vrai / faux) ; les équipes choisissent depuis leur tablette.',
-  qtype_help_vrai_faux_duel: 'Résultats affichés en barres animées ; identité par jeton comme pour le buzzer.',
-  qtype_association: 'Association : Relier deux colonnes (personnage ↔ événement, wilaya ↔ monument) avec lignes animées.',
-  qtype_help_association: 'Une seule réponse par équipe et par ouverture ; identité par jeton.',
-  qtype_compte_a_rebours_dramatique: 'Compte à rebours dramatique : Anneau 3D, accélération sonore et pulsation dans les 3 dernières secondes.',
-  qtype_help_compte_a_rebours_dramatique: 'Animations respectueuses de prefers-reduced-motion ; contrastes AA.'
+  qtype_help_carte_3d: 'الموقع المستهدف: على الفرق تحديد الولاية أو المدينة أو المعلم التاريخي المعروض.',
+  qtype_objet_3d: 'مجمّسات 3D: جسم أو معلم يدور مع كشف تدريجي (ضبابية ← وضوح، دوران، تقريب).',
+  qtype_help_objet_3d: 'الأدلة = زوايا كاميرا متدرجة.',
+  qtype_puzzle_image: 'أحجية الصورة: صورة مقسّمة إلى مربعات تنكشف واحداً تلو الآخر.',
+  qtype_help_puzzle_image: 'كلما انتظر الفريق أكثر نقصت النقاط (مرتبط بالأدلة 30/20/10).',
+  qtype_chronologie: 'التسلسل الزمني: شريط زمني تفاعلي بالسحب والإفلات.',
+  qtype_help_chronologie: 'اسحب الأحداث إلى الترتيب الصحيح؛ تأثير تحقق متحرك.',
+  qtype_qcm_3d: 'اختيار من متعدد 3D: 4 خيارات في مكعبات/بطاقات 3D تنقلب؛ الكشف مع جزيئات.',
+  qtype_help_qcm_3d: 'خيار « 50/50 »: يختفي خياران.',
+  qtype_mot_cache: 'الكلمة المخفية: حروف 3D لكلمة عربية/فرنسية تنكشف واحداً تلو الآخر (المشنوق المتحرك).',
+  qtype_help_mot_cache: 'دعم صحيح للكتابة من اليمين إلى اليسار (حروف عربية متصلة).',
+  qtype_audio_devine: 'خمّن الصوت: مقطع صوتي (نشيد، قصيدة، صوت حيوان) مع عرض طيفي.',
+  qtype_help_audio_devine: 'صوت مركّب (WebAudio) بدون ملفات ثقيلة.',
+  qtype_vrai_faux_duel: 'مبارزة صح/خطأ: بابان 3D (صح / خطأ)؛ تختار الفرق من لوحتها.',
+  qtype_help_vrai_faux_duel: 'النتائج تظهر في أشرطة متحركة؛ الهوية عبر رمز مثل الجرس.',
+  qtype_association: 'الربط: اربط عمودين (شخصية ↔ حدث، ولاية ↔ معلم) بخطوط متحركة.',
+  qtype_help_association: 'إجابة واحدة لكل فريق في كل فتحة؛ الهوية عبر الرمز.',
+  qtype_compte_a_rebours_dramatique: 'عد تنازلي مشوّق: حلقة 3D، تسارع صوتي ونبض في الثواني الثلاث الأخيرة.',
+  qtype_help_compte_a_rebours_dramatique: 'حركات تحترم إعداد تقليل الحركة؛ تباين AA.'
 },
 fr: {
   sub: 'Console animateur — compétition des bibliothèques de Saïda (6 sites)',
@@ -6267,7 +6273,7 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
           h += `<div class="qtype-badge" style="margin-top:6px;font-size:.7rem;color:var(--mu);opacity:.8">${esc(tr('qtype_' + q.type))}</div>`;
           h += `<div class="qtype-anim qtype-${esc(q.type)}"><div class="qtype-anim-3d">${qTypeScene(q.type, q, false, fifty)}</div><div class="qtype-anim-meta"><span class="qtype-ic">${qtIcons[q.type]}</span>${help && help !== helpKey ? `<span>${esc(help)}</span>` : ''}</div></div>`;
         }
-        if (Array.isArray(q.choices) && q.choices.length) h += `<div class="choices">${q.choices.map((c, i) => `<div class="choice ${fifty.includes(i) ? 'gone' : ''}">${esc(c)}</div>`).join('')}</div>`;
+        if (Array.isArray(q.choices) && q.choices.length) h += `<div class="choices">${q.choices.map((c, i) => `<div class="choice ${fifty.includes(i) ? 'gone' : ''}">${esc(choiceLabel(c))}</div>`).join('')}</div>`;
         if (r.key === 'clues') {
           h += `<ol style="margin:8px 1.4em">${q.clues.map((c, i) => `<li style="opacity:${i < S.clueShown ? 1 : .35}">${esc(c)}</li>`).join('')}</ol>`;
           h += `<button class="btn" data-act="clue" ${S.clueShown >= q.clues.length ? 'disabled' : ''}>${esc(tr('showClue'))} (${S.clueShown}/${q.clues.length})</button> `;
@@ -6636,7 +6642,11 @@ function normQ(o) {
         const q = S.question; if (!q || fifty.length) break;
         if (q.type === 'qcm_3d' && !Array.isArray(q.choices)) fifty = [1, 2, 3].sort(() => Math.random() - .5).slice(0, 2).sort((a, b) => a - b);
         else if (Array.isArray(q.choices)) {
-          const wrong = q.choices.map((c, i) => i).filter(i => String(q.choices[i]).trim() !== String(q.answer).trim());
+          const wrong = q.choices.map((c, i) => i).filter(i => {
+            const c = q.choices[i];
+            if (c && typeof c === 'object' && typeof c.correct === 'boolean') return !c.correct;
+            return String(choiceLabel(c)).trim() !== String(q.answer).trim();
+          });
           fifty = wrong.sort(() => Math.random() - .5).slice(0, 2).sort((a, b) => a - b);
         }
         renderStage();
