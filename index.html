@@ -859,6 +859,7 @@ body.pubmode{overflow-x:hidden}
         <p class="muted" style="margin-top:6px" data-i18n="displayHint"></p>
         <h3 style="margin-top:12px" data-i18n="buzzers"></h3>
         <p class="muted" id="peerStat"></p>
+        <button class="btn" id="warmBtn" type="button">🔥 Réveiller le serveur</button> <span class="muted" id="warmStat"></span>
         <button class="btn" id="testBuzzBtn" data-act="testBuzz" data-i18n="testBuzz"></button>
         <div id="linkList" style="margin-top:6px"></div>
       </div>
@@ -1009,7 +1010,7 @@ ar: {
   rulesBox: '⚖️ القواعد', penaltyLbl: 'خصم الخطأ (نقاط)', windowLbl: 'نافذة جمع الضغطات (مللي ثانية)', answerLbl: 'مهلة الإجابة بعد الجرس (ثوانٍ)',
   revealBtn: '👁 إظهار للفرق', hideBtn: '🙈 إخفاء عن الفرق', pubAnsBtn: '📢 إظهار الإجابة للجميع', wrongReopen: '✗ خطأ + إعادة فتح الجرس',
   getReady: 'السؤال قادم… استمعوا للمنشط', champion: '🏆 البطل', sentTxt: 'تم الإرسال…', ttsRead: '🔈 قراءة محلية',
-  backupJson: '💾 نسخة JSON', restoreJson: '📂 استرجاع', restoredOk: 'تم الاسترجاع بنجاح', collecting: 'جمع الضغطات…',
+  backupJson: '💾 نسخة JSON', restoreJson: '📂 استرجاع', restoredOk: 'تم الاسترجاع بنجاح', collecting: 'جمع الضغطات…', latSpread: '⚠️ فارق زمن استجابة الشبكة بين الفرق:',
   teamScoreLbl: 'رصيد الفريق', buzzStatusLbl: 'حالة الجرس', statusOpen: '🟢 مفتوح', statusLocked: '🔴 مقفل',
   goBtn: '⚡ اقرأ + افتح الجرس + المؤقت', answerNow: '🎤 دورك! فعّل الميكروفون في Jitsi وأجب الآن',
   testBuzz: '🧪 اختبار الجرس', testOn: 'وضع اختبار الجرس: اطلب من كل فريق الضغط (بدون نقاط).', testAgain: '↺ اختبار جديد', testEnd: '■ إنهاء الاختبار',
@@ -1077,7 +1078,7 @@ fr: {
   rulesBox: '⚖️ Règles', penaltyLbl: 'Pénalité en cas d’erreur (points)', windowLbl: 'Fenêtre de collecte des buzz (ms)', answerLbl: 'Temps de réponse après buzz (s)',
   revealBtn: '👁 Afficher aux équipes', hideBtn: '🙈 Masquer aux équipes', pubAnsBtn: '📢 Afficher la réponse à tous', wrongReopen: '✗ Faux + rouvrir le buzzer',
   getReady: 'Question à venir… écoutez l’animateur', champion: '🏆 Champion', sentTxt: 'Envoyé…', ttsRead: '🔈 Lecture locale',
-  backupJson: '💾 Sauvegarde JSON', restoreJson: '📂 Restaurer', restoredOk: 'Restauration réussie', collecting: 'Collecte des buzz…',
+  backupJson: '💾 Sauvegarde JSON', restoreJson: '📂 Restaurer', restoredOk: 'Restauration réussie', collecting: 'Collecte des buzz…', latSpread: '⚠️ Écart de latence entre équipes :',
   teamScoreLbl: 'Score équipe', buzzStatusLbl: 'État buzzer', statusOpen: '🟢 OUVERT', statusLocked: '🔴 VERROUILLÉ',
   goBtn: '⚡ Lire + buzzer + chrono', answerNow: '🎤 À VOUS ! Activez votre micro dans Jitsi et répondez',
   testBuzz: '🧪 Test du buzzer', testOn: 'Mode test : demandez à chaque équipe d’appuyer (sans points).', testAgain: '↺ Nouveau test', testEnd: '■ Terminer le test',
@@ -4842,7 +4843,7 @@ function applyBrandImage(url) {
 applyBrandImage(S.bgUrl);
 
 const timer = { running: false, endsAt: 0, total: 0, remaining: 0, lastBeep: -1, lastPub: -1 };
-const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {} };
+const buzz = { open: false, order: [], locked: [], pending: [], openId: 0, winT: null, declared: false, test: false, rts: {}, rawRts: {}, latSpread: 0 };
 let answerVisible = false, revealed = false, pubAnswer = false, stageTab = 'question', fifty = [];
 let intermission = null, interT = null, interDeadline = 0, stake = 1, dryRun = false, rec = null;
 
@@ -5455,7 +5456,13 @@ if (VIEW === 'display' || VIEW === 'team') {
     btn.textContent = '…';
     if (!hostId || !teamId) { $('#teamName').textContent = trL('ar', 'needHost'); }
     else if (params.get('transport') === 'ws' && window.WebSocket) {
-      let teamWs, retryTimer;
+      let teamWs, retryTimer, wsRtt = null, pingAt = 0;
+      const pingInt = setInterval(() => {
+        if (teamWs && teamWs.readyState === WebSocket.OPEN) {
+          pingAt = Date.now();
+          try { teamWs.send(JSON.stringify({ type: 'ping', t: pingAt })); } catch {}
+        }
+      }, 3000);
       const connectWs = () => {
         teamWs = new WebSocket(wsUrl(hostId, 'team', teamId, params.get('k') || ''));
         teamWs.onopen = () => { setLink(true); $('#teamName').textContent = trL('fr','linkOn'); };
@@ -5465,6 +5472,11 @@ if (VIEW === 'display' || VIEW === 'team') {
             if(d.type==='state') onState(d.ps);
             else if(d.type==='denied') { denied=true; $('#teamName').textContent=trL('ar','needHost'); setLink(false); teamWs.close(); }
             else if(d.type==='ping') teamWs.send(JSON.stringify({type:'pong',t:d.t}));
+            else if(d.type==='pong' && d.t) {
+              const r = Math.max(0, Date.now() - Number(d.t));
+              wsRtt = wsRtt == null ? r : Math.round(wsRtt * 0.6 + r * 0.4);
+              try { teamWs.send(JSON.stringify({ type: 'latency', rtt: wsRtt })); } catch {}
+            }
           } catch {}
         };
         teamWs.onclose = () => { setLink(false); if(!denied) retryTimer=setTimeout(connectWs,2500); };
@@ -5474,14 +5486,14 @@ if (VIEW === 'display' || VIEW === 'team') {
       const press = () => {
         if(btn.disabled || !teamWs || teamWs.readyState!==WebSocket.OPEN || !lastPS) return;
         const rt=Math.max(0,Math.round(performance.now()-openedAt));
-        try { teamWs.send(JSON.stringify({type:'buzz',rt,open_id:openSeen})); } catch { return; }
+        try { teamWs.send(JSON.stringify({type:'buzz',rt,open_id:openSeen,rtt:wsRtt})); } catch { return; }
         localPressed=true; wzFxBuzzer(); if(navigator.vibrate) navigator.vibrate(90);
         btn.disabled=true; updateBuzzBtn();
       };
       btn.addEventListener('pointerdown',e=>{e.preventDefault();press();});
       btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();press();}});
       document.querySelectorAll('.react-btn').forEach(rb => rb.onclick = () => { try { teamWs.send(JSON.stringify({ type: 'react', emoji: rb.dataset.emoji })); } catch {} try { wzFxSfx(880, .06, 'sine'); } catch {} });
-      window.addEventListener('beforeunload',()=>clearTimeout(retryTimer));
+      window.addEventListener('beforeunload',()=>{clearTimeout(retryTimer);clearInterval(pingInt);});
     } else if (!window.Peer) { $('#teamName').textContent = 'PeerJS ?'; }
     else {
       const connect = () => {
@@ -5505,7 +5517,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       const press = () => {
         if (btn.disabled || !conn || !conn.open || !lastPS) return;
         const rt = Math.max(0, Math.round(performance.now() - openedAt));
-        try { conn.send({ type: 'buzz', rt, openId: openSeen }); } catch { return; }
+        try { conn.send({ type: 'buzz', rt, openId: openSeen, rtt: conn.rtt }); } catch { return; }
         localPressed = true; wzFxBuzzer();
         if (navigator.vibrate) navigator.vibrate(90);
         btn.disabled = true; updateBuzzBtn();
@@ -5560,6 +5572,8 @@ if (VIEW === 'console') {
   let pollOn = false, pollData = null, pollT = null;
   let reactions = [];
   const conns = new Set();
+  const latMap = new Map();
+  window._wsLat = latMap;
   let peer = null, wsHost = null, hostId = localStorage.getItem('wanzar2_host_id');
 
   const QR = r => QROUNDS.includes(r.key);
@@ -5634,6 +5648,7 @@ return Object.assign({
           const d = JSON.parse(ev.data);
           if (d.type === 'buzz') onBuzz(d.team_id, Number(d.rt)||0, d.open_id);
           else if (d.type === 'react') onReact(d.team_id, d.emoji);
+          else if (d.type === 'latency') setTeamRtt(d.team_id, Number(d.rtt)||0);
           else if (d.type === 'presence') {
             const list = d.teams || d.online;
             if (Array.isArray(list)) {
@@ -5642,6 +5657,7 @@ return Object.assign({
                 const id = typeof item === 'string' ? item : (item && (item.teamId || item.team_id || item.id));
                 const isOn = typeof item === 'string' ? true : (item && item.online !== false && item.connected !== false);
                 if (id && isOn) wsOnline.add(id);
+                if (id && item && typeof item === 'object' && item.rtt != null) setTeamRtt(id, Number(item.rtt) || 0);
               });
             }
             renderLinks();
@@ -5671,7 +5687,7 @@ return Object.assign({
         }
         else if (d.type === 'buzz' && conn.ok) onBuzz(conn.teamId, d.rt, d.openId);
         else if (d.type === 'react' && conn.ok) onReact(conn.teamId, d.emoji);
-        else if (d.type === 'pong' && conn.ok) { conn.rtt = Math.max(0, Date.now() - d.t); updateRtt(conn); }
+        else if (d.type === 'pong' && conn.ok) { conn.rtt = Math.max(0, Date.now() - d.t); setTeamRtt(conn.teamId, conn.rtt); }
       });
       conn.on('close', () => { conns.delete(conn); renderLinks(); });
     });
@@ -5680,7 +5696,7 @@ return Object.assign({
     const box = $('#linkList');
     let h = location.protocol === 'file:' ? `<p class="muted" style="color:#f59e0b">${esc(tr('fileWarn'))}</p>` : '';
     h += S.teams.map(t => {
-      const cc = [...conns].find(c => c.teamId === t.id && c.open); const on = !!cc || (window._wsOnline && window._wsOnline.has(t.id)); const rt = cc && cc.rtt != null ? cc.rtt + ' ms' : (on ? 'WS' : '—');
+      const cc = [...conns].find(c => c.teamId === t.id && c.open); const on = !!cc || (window._wsOnline && window._wsOnline.has(t.id)); const lat = latMap.get(t.id); const rt = lat != null ? Math.round(lat) + ' ms' : (on ? 'WS' : '—');
       return `<div class="linkrow"><i class="dot ${on ? 'on' : ''}"></i><b style="min-width:90px">${esc(t.name)}</b><span id="rtt_${t.id}" class="muted" style="min-width:54px;text-align:center">${rt}</span><input type="text" readonly value="${esc(hostId ? teamLink(t) : '')}"><button class="btn" data-act="copyLink" data-id="${t.id}">${tr('copy')}</button></div>`;
     }).join('');
     box.innerHTML = h;
@@ -5689,15 +5705,33 @@ return Object.assign({
 
   function clearBuzz(openIt) {
     clearTimeout(buzz.winT); buzz.winT = null;
-    buzz.order = []; buzz.pending = []; buzz.declared = false; buzz.open = !!openIt; buzz.test = false; buzz.rts = {};
+    buzz.order = []; buzz.pending = []; buzz.declared = false; buzz.open = !!openIt; buzz.test = false; buzz.rts = {}; buzz.rawRts = {}; buzz.latSpread = 0;
     if (openIt) buzz.openId++;
   }
   function openBuzz() { clearBuzz(true); revealed = true; renderStage(); publish(); }
-  function updateRtt(c) {
-    const el = document.getElementById('rtt_' + c.teamId); if (!el) return;
-    el.textContent = c.rtt + ' ms'; el.style.color = c.rtt < 300 ? '#22c55e' : c.rtt < 800 ? '#f59e0b' : '#ef4444';
+  function setTeamRtt(teamId, rtt) {
+    if (!teamId || !Number.isFinite(rtt) || rtt <= 0 || rtt > 5000) return;
+    const prev = latMap.get(teamId);
+    const v = prev == null ? Math.round(rtt) : Math.round(prev * 0.6 + rtt * 0.4);
+    latMap.set(teamId, v);
+    const el = document.getElementById('rtt_' + teamId); if (!el) return;
+    el.textContent = v + ' ms'; el.style.color = v < 300 ? '#22c55e' : v < 800 ? '#f59e0b' : '#ef4444';
   }
   setInterval(() => conns.forEach(c => { if (c.open) { try { c.send({ type: 'ping', t: Date.now() }); } catch {} } }), 3000);
+  const warmBtn = $('#warmBtn');
+  if (warmBtn) warmBtn.onclick = async () => {
+    const st = $('#warmStat');
+    warmBtn.disabled = true; if (st) st.textContent = '…';
+    const t0 = performance.now();
+    try {
+      const r = await fetch(HTTP_BASE + '/health', { cache: 'no-store' });
+      if (!r.ok) throw new Error(String(r.status));
+      if (st) st.textContent = '✅ ' + Math.round(performance.now() - t0) + ' ms';
+    } catch {
+      if (st) st.textContent = '⚠️ injoignable';
+    }
+    warmBtn.disabled = false;
+  };
   function resetBuzz() { clearBuzz(false); buzz.locked = []; renderStage(); publish(); }
   function toggleLockTeam(teamId) {
     if (buzz.locked.includes(teamId)) buzz.locked = buzz.locked.filter(id => id !== teamId);
@@ -5720,8 +5754,16 @@ return Object.assign({
   }
   function declareBuzz() {
     buzz.winT = null;
-    buzz.pending.sort((a, b) => a.rt - b.rt || a.at - b.at);
-    buzz.pending.forEach(p => { buzz.rts[p.teamId] = p.rt; const br = S.bestRt = S.bestRt || {}; if (p.rt < 1e9 && (br[p.teamId] == null || p.rt < br[p.teamId])) br[p.teamId] = p.rt; });
+    buzz.pending.forEach(p => {
+      const rtt = latMap.get(p.teamId);
+      p.rtt = Number.isFinite(rtt) && rtt > 0 && rtt <= 2000 ? rtt : 0;
+      p.adj = Math.max(0, p.rt - p.rtt / 2);
+    });
+    buzz.pending.sort((a, b) => a.adj - b.adj || a.rt - b.rt || a.at - b.at);
+    buzz.rawRts = {};
+    buzz.pending.forEach(p => { buzz.rawRts[p.teamId] = p.rt; buzz.rts[p.teamId] = Math.round(p.adj); const br = S.bestRt = S.bestRt || {}; if (p.rt < 1e9 && (br[p.teamId] == null || p.rt < br[p.teamId])) br[p.teamId] = p.rt; });
+    const latVals = buzz.pending.map(p => p.rtt).filter(v => v > 0);
+    buzz.latSpread = latVals.length > 1 ? Math.max(...latVals) - Math.min(...latVals) : 0;
     buzz.order = buzz.pending.map(p => p.teamId); buzz.pending = []; buzz.declared = true;
     save();
     if (!buzz.order.length) return;
@@ -6102,10 +6144,11 @@ Réponds UNIQUEMENT par un tableau JSON valide sans texte autour, avec ce format
       h += `<div class="buzzOrderBar"><span class="muted">${esc(tr('buzzOrderLbl'))}:</span>` +
         buzz.order.map((tid, idx) => {
           const tm = S.teams.find(x => x.id === tid); if (!tm) return '';
-          const ms = buzz.rts[tid];
-          return `<span class="buzzBadge ${idx === 0 ? 'rank1' : ''}">#${idx + 1} ${esc(tm.name)}${ms != null && ms < 1e9 ? ' · ' + ms + ' ms' : ''}</span>`;
+          const ms = buzz.rts[tid], raw = buzz.rawRts && buzz.rawRts[tid];
+          return `<span class="buzzBadge ${idx === 0 ? 'rank1' : ''}">#${idx + 1} ${esc(tm.name)}${ms != null && ms < 1e9 ? ' · ' + ms + ' ms' + (raw != null && raw !== ms ? ' (' + raw + ')' : '') : ''}</span>`;
         }).join('') + `</div>`;
     }
+    if (buzz.latSpread > 100) h += `<div class="qnote" style="margin:6px 0">${esc(tr('latSpread'))} ${buzz.latSpread} ms</div>`;
     if (buzz.pending.length) h += `<div class="muted">⏳ ${esc(tr('collecting'))} (${buzz.pending.length})</div>`;
     return h;
   }

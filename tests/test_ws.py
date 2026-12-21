@@ -121,6 +121,25 @@ def test_team_react_forwarded_to_host():
             assert recv_until(h, "react")["emoji"] == "🔥"
 
 
+def test_latency_reported_to_host_and_buzz_carries_rtt():
+    with host("r-lat") as h:
+        recv_until(h, "presence")
+        state(h, open_=True, oid=1)
+        with c.websocket_connect("/ws/r-lat/team?team_id=t1&token=tok1") as t:
+            t.send_text(json.dumps({"type": "latency", "rtt": 120}))
+            m = recv_until(h, "latency")
+            assert m["team_id"] == "t1" and m["rtt"] == 120
+            # valeur aberrante ignorée ; le serveur lisse (EMA 0.6/0.4)
+            t.send_text(json.dumps({"type": "latency", "rtt": 999999}))
+            t.send_text(json.dumps({"type": "latency", "rtt": 400}))
+            m2 = recv_until(h, "latency")
+            assert m2["rtt"] == int(120 * 0.6 + 400 * 0.4)
+            # le buzz transporte aussi le rtt de la tablette
+            t.send_text(json.dumps({"type": "buzz", "rt": 350, "open_id": 1, "rtt": 180}))
+            b = recv_until(h, "buzz")
+            assert b["team_id"] == "t1" and b["rtt"] == 180
+
+
 def test_public_poll_flow():
     room = "r-poll"
     teams = [{"id": "t1", "name": "Equipe A"}, {"id": "t2", "name": "Equipe B"}]

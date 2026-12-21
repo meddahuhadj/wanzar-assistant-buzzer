@@ -190,6 +190,7 @@ class RoomMeta:
         self.open_ts = 0.0
         self.was_open = False
         self.buzzed = set()
+        self.rtts: Dict[str, int] = {}
         self.last = time.monotonic()
 
 
@@ -270,12 +271,13 @@ class WSManager:
 
     def presence(self, room: str) -> dict:
         clients = self.rooms.get(room, [])
+        meta = self.meta.get(room)
         teams = []
         seen = set()
         for c in clients:
             if c.role == "team" and c.team_id and c.team_id not in seen:
                 seen.add(c.team_id)
-                teams.append({"team_id": c.team_id})
+                teams.append({"team_id": c.team_id, "rtt": meta.rtts.get(c.team_id) if meta else None})
         return {
             "type": "presence",
             "room": room,
@@ -667,6 +669,14 @@ async def websocket_room_role(websocket: WebSocket, room: str, role: str, team_i
                     except Exception:
                         rt = 0
                     rt = max(0, min(rt, 60000))
+                    try:
+                        crtt = int(float(msg.get("rtt", -1)))
+                    except Exception:
+                        crtt = -1
+                    crtt = crtt if 0 <= crtt <= 5000 else None
+                    if crtt is not None:
+                        prev = meta.rtts.get(team_id)
+                        meta.rtts[team_id] = crtt if prev is None else int(prev * 0.6 + crtt * 0.4)
                     elapsed = int((time.monotonic() - meta.open_ts) * 1000) if meta.open_ts else None
                     suspect = False
                     if elapsed is not None and rt > elapsed + RT_SLACK_MS:
@@ -677,11 +687,21 @@ async def websocket_room_role(websocket: WebSocket, room: str, role: str, team_i
                         "type": "buzz",
                         "team_id": team_id,  # identité issue du jeton, jamais du message
                         "rt": rt,
+                        "rtt": crtt,
                         "open_id": oid,
                         "server_elapsed_ms": elapsed,
                         "suspect": suspect,
                         "ts": datetime.utcnow().isoformat(),
                     })
+                elif mtype == "latency":
+                    try:
+                        rtt = int(float(msg.get("rtt", -1)))
+                    except Exception:
+                        rtt = -1
+                    if 0 <= rtt <= 5000:
+                        prev = meta.rtts.get(team_id)
+                        meta.rtts[team_id] = rtt if prev is None else int(prev * 0.6 + rtt * 0.4)
+                        await ws_manager.send_to_role(room, "host", {"type": "latency", "team_id": team_id, "rtt": meta.rtts[team_id]})
                 elif mtype == "pong":
                     pass
                 elif mtype == "react":
