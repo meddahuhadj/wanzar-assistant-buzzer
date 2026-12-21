@@ -1,4 +1,4 @@
-const CACHE = 'wanzar-v41-3';
+﻿const CACHE = 'wanzar-v41-4';
 const EXT = CACHE + '-ext';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'wanzar-speaking.jpg', 'zellige-border.jpg'];
 
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (req.mode === 'navigate') {
-    // Réseau d'abord : jamais d'index.html périmé après un déploiement ; cache hors-ligne.
+    // RÃ©seau d'abord : jamais d'index.html pÃ©rimÃ© aprÃ¨s un dÃ©ploiement ; cache hors-ligne.
     e.respondWith(
       fetch(req)
         .then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; })
@@ -41,3 +41,4 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('index.html')))
   );
 });
+

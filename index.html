@@ -5254,9 +5254,14 @@ if (VIEW === 'display' || VIEW === 'team') {
 
   if (VIEW === 'display') {
     if (params.get('room') && window.WebSocket) {
-      const dws = new WebSocket(wsUrl(params.get('room'), 'display'));
-      dws.onmessage = ev => { try { const d=JSON.parse(ev.data); if(d.type==='state') onState(d.ps); } catch {} };
-      dws.onclose = () => { const b=$('#soundBanner'); if(b){b.hidden=false;b.textContent = trL('ar','srvInterrupted') + ' / ' + trL('fr','srvInterrupted');} };
+      let dws, dRetry = null;
+      const connectDisplayWs = () => {
+        clearTimeout(dRetry);
+        dws = new WebSocket(wsUrl(params.get('room'), 'display'));
+        dws.onmessage = ev => { try { const d=JSON.parse(ev.data); if(d.type==='state') onState(d.ps); else if (d.type==='ping' && dws.readyState===WebSocket.OPEN) dws.send(JSON.stringify({type:'pong',t:d.t})); } catch {} };
+        dws.onclose = () => { const b=$('#soundBanner'); if(b){b.hidden=false;b.textContent = trL('ar','srvInterrupted') + ' / ' + trL('fr','srvInterrupted');} dRetry = setTimeout(connectDisplayWs, 2500); };
+      };
+      connectDisplayWs();
     }
     let dCtx = null, dNext = 0; const dSrc = new Set();
     const banner = $('#soundBanner'); banner.hidden = false; banner.textContent = trL('ar', 'sndEnable') + ' / ' + trL('fr', 'sndEnable');
@@ -5351,6 +5356,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       let teamWs, retryTimer, wsRtt = null, pingAt = 0;
       const pingInt = setInterval(() => {
         if (teamWs && teamWs.readyState === WebSocket.OPEN) {
+          if (pingAt && Date.now() - pingAt > 10000) { pingAt = 0; try { teamWs.close(); } catch {} return; }
           pingAt = Date.now();
           try { teamWs.send(JSON.stringify({ type: 'ping', t: pingAt })); } catch {}
         }
@@ -5365,6 +5371,7 @@ if (VIEW === 'display' || VIEW === 'team') {
             else if(d.type==='denied') { denied=true; $('#teamName').textContent=trL('ar','needHost'); setLink(false); teamWs.close(); }
             else if(d.type==='ping') teamWs.send(JSON.stringify({type:'pong',t:d.t}));
             else if(d.type==='pong' && d.t) {
+              pingAt = 0;
               const r = Math.max(0, Date.now() - Number(d.t));
               wsRtt = wsRtt == null ? r : Math.round(wsRtt * 0.6 + r * 0.4);
               try { teamWs.send(JSON.stringify({ type: 'latency', rtt: wsRtt })); } catch {}
@@ -5531,33 +5538,47 @@ return Object.assign({
     if (location.protocol === 'file:') { $('#peerStat').textContent = '⚠️ Hébergez WANZAR v4.1 via le serveur'; return; }
     if (window.WebSocket) {
       if (!hostId) { hostId = 'wanzar-' + uid() + uid(); localStorage.setItem('wanzar2_host_id', hostId); }
-      wsHost = new WebSocket(wsUrl(hostId, 'host'));
       let wsOnline = new Set();
       window._wsOnline = wsOnline;
-      wsHost.onopen = () => { $('#peerStat').textContent = tr('srvConnected'); renderLinks(); publish(true); };
-      wsHost.onmessage = ev => {
-        try {
-          const d = JSON.parse(ev.data);
-          if (d.type === 'buzz') onBuzz(d.team_id, Number(d.rt)||0, d.open_id);
-          else if (d.type === 'react') onReact(d.team_id, d.emoji);
-          else if (d.type === 'latency') setTeamRtt(d.team_id, Number(d.rtt)||0);
-          else if (d.type === 'presence') {
-            const list = d.teams || d.online;
-            if (Array.isArray(list)) {
-              wsOnline.clear();
-              list.forEach(item => {
-                const id = typeof item === 'string' ? item : (item && (item.teamId || item.team_id || item.id));
-                const isOn = typeof item === 'string' ? true : (item && item.online !== false && item.connected !== false);
-                if (id && isOn) wsOnline.add(id);
-                if (id && item && typeof item === 'object' && item.rtt != null) setTeamRtt(id, Number(item.rtt) || 0);
-              });
+      let wsRetry = null, wsRetryN = 0, wsLastMsg = Date.now();
+      const connectHostWs = () => {
+        clearTimeout(wsRetry);
+        wsHost = new WebSocket(wsUrl(hostId, 'host'));
+        wsHost.onopen = () => { wsRetryN = 0; wsLastMsg = Date.now(); $('#peerStat').textContent = tr('srvConnected'); renderLinks(); publish(true); };
+        wsHost.onmessage = ev => {
+          wsLastMsg = Date.now();
+          try {
+            const d = JSON.parse(ev.data);
+            if (d.type === 'buzz') onBuzz(d.team_id, Number(d.rt)||0, d.open_id);
+            else if (d.type === 'react') onReact(d.team_id, d.emoji);
+            else if (d.type === 'latency') setTeamRtt(d.team_id, Number(d.rtt)||0);
+            else if (d.type === 'presence') {
+              const list = d.teams || d.online;
+              if (Array.isArray(list)) {
+                wsOnline.clear();
+                list.forEach(item => {
+                  const id = typeof item === 'string' ? item : (item && (item.teamId || item.team_id || item.id));
+                  const isOn = typeof item === 'string' ? true : (item && item.online !== false && item.connected !== false);
+                  if (id && isOn) wsOnline.add(id);
+                  if (id && item && typeof item === 'object' && item.rtt != null) setTeamRtt(id, Number(item.rtt) || 0);
+                });
+              }
+              renderLinks();
             }
-            renderLinks();
-          }
-        } catch {}
+          } catch {}
+        };
+        wsHost.onclose = () => {
+          $('#peerStat').textContent = tr('srvDisconnected');
+          wsRetry = setTimeout(connectHostWs, Math.min(15000, 2000 * (2 ** wsRetryN++)));
+        };
+        wsHost.onerror = () => { $('#peerStat').textContent = tr('srvError'); };
       };
-      wsHost.onclose = () => { $('#peerStat').textContent = tr('srvDisconnected'); };
-      wsHost.onerror = () => { $('#peerStat').textContent = tr('srvError'); };
+      connectHostWs();
+      setInterval(() => {
+        if (!wsHost || wsHost.readyState !== WebSocket.OPEN) return;
+        if (Date.now() - wsLastMsg > 20000) { try { wsHost.close(); } catch {} return; }
+        try { wsHost.send(JSON.stringify({ type: 'ping', t: Date.now() })); } catch {}
+      }, 5000);
       return;
     }
     if (!window.Peer) { $('#peerStat').textContent = tr('peerOff'); return; }
