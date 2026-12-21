@@ -838,20 +838,20 @@ body.pubmode{overflow-x:hidden}
         <label data-i18n="answerLbl"></label><input type="number" id="ruleAns" min="0" max="120">
       </div>
       <div class="box">
-        <h3>Mise en scène</h3>
-        <label for="animSel">Effets animés</label>
-        <select id="animSel"><option value="full">Complet</option><option value="reduced">Réduit</option><option value="off">Désactivé</option></select>
-        <label class="chk"><input type="checkbox" id="lightFxChk"><span>Effets lumineux</span></label>
-        <label class="chk"><input type="checkbox" id="lightModeChk"><span>Mode léger (coupe particules/parallaxe)</span></label>
-        <label class="chk"><input type="checkbox" id="stadiumChk"><span>Mode stade (confettis, secousse, foule)</span></label>
-        <label class="chk"><input type="checkbox" id="subsChk"><span>Sous-titres bilingues (AR/FR)</span></label>
-        <label class="chk"><input type="checkbox" id="introVoiceChk"><span>Message vocal d'ouverture (arabe)</span></label>
-        <label for="welcomeIn">Texte du message d'ouverture</label>
+        <h3 data-i18n="staging"></h3>
+        <label for="animSel" data-i18n="animLbl"></label>
+        <select id="animSel"><option value="full" data-i18n="animFull"></option><option value="reduced" data-i18n="animReduced"></option><option value="off" data-i18n="animOff"></option></select>
+        <label class="chk"><input type="checkbox" id="lightFxChk"><span data-i18n="lightFx"></span></label>
+        <label class="chk"><input type="checkbox" id="lightModeChk"><span data-i18n="lightMode"></span></label>
+        <label class="chk"><input type="checkbox" id="stadiumChk"><span data-i18n="stadiumMode"></span></label>
+        <label class="chk"><input type="checkbox" id="subsChk"><span data-i18n="subsBilingual"></span></label>
+        <label class="chk"><input type="checkbox" id="introVoiceChk"><span data-i18n="introVoice"></span></label>
+        <label for="welcomeIn" data-i18n="welcomeLbl"></label>
         <input type="text" id="welcomeIn" dir="rtl" placeholder="مرحباً بكم...">
-        <button class="btn" id="welcomeTest" type="button">🔊 Tester</button>
-        <label for="sfxVol">Volume des sons (0–100 %)</label>
+        <button class="btn" id="welcomeTest" type="button" data-i18n="testBtn"></button>
+        <label for="sfxVol" data-i18n="sfxVolLbl"></label>
         <input type="number" id="sfxVol" min="0" max="100" step="5">
-        <p class="muted">Raccourcis : L = mode léger (perf) · F = plein écran · P = révéler la réponse.</p>
+        <p class="muted" data-i18n="shortcutsHint"></p>
       </div>
       <div class="box">
         <h3 data-i18n="display"></h3>
@@ -859,7 +859,7 @@ body.pubmode{overflow-x:hidden}
         <p class="muted" style="margin-top:6px" data-i18n="displayHint"></p>
         <h3 style="margin-top:12px" data-i18n="buzzers"></h3>
         <p class="muted" id="peerStat"></p>
-        <button class="btn" id="warmBtn" type="button">🔥 Réveiller le serveur</button> <span class="muted" id="warmStat"></span>
+        <button class="btn" id="warmBtn" type="button" data-i18n="warmBtn"></button> <span class="muted" id="warmStat"></span>
         <button class="btn" id="testBuzzBtn" data-act="testBuzz" data-i18n="testBuzz"></button>
         <div id="linkList" style="margin-top:6px"></div>
       </div>
@@ -950,10 +950,13 @@ body.pubmode{overflow-x:hidden}
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const choiceLabel = c => {
-  if (c == null) return '';
-  if (typeof c !== 'object') return String(c);
-  const v = c.label ?? c.text ?? c.value ?? c.choice ?? c.answer;
-  return v == null ? '' : String(v);
+  const pick = v => {
+    if (v == null) return '';
+    if (typeof v !== 'object') return String(v);
+    const w = v.label ?? v.text ?? v.value ?? v.choice ?? v.answer ?? Object.values(v).find(x => typeof x === 'string');
+    return w == null ? '' : pick(w);
+  };
+  return pick(c);
 };
 const uid = () => Math.random().toString(36).slice(2, 8);
 const params = new URLSearchParams(location.search);
@@ -1022,6 +1025,12 @@ ar: {
   testBuzz: '🧪 اختبار الجرس', testOn: 'وضع اختبار الجرس: اطلب من كل فريق الضغط (بدون نقاط).', testAgain: '↺ اختبار جديد', testEnd: '■ إنهاء الاختبار',
     connected: (n, t) => `${n}/${t} متصلة الآن (من ${t} مشاركة)`, restoreAuto: '↺ آخر نسخة تلقائية', autoRestored: 'تمت استعادة النسخة التلقائية', noAuto: 'لا توجد نسخة تلقائية',
   shortcuts: 'اختصارات: N السؤال التالي · G اقرأ+جرس+مؤقت · B جرس · R تصفير · T مؤقت · P الإجابة · 1-7 نقاط · Shift+1-7 خطأ',
+  staging: '🎭 الإخراج المسرحي', animLbl: 'المؤثرات المتحركة', animFull: 'كاملة', animReduced: 'مخففة', animOff: 'معطّلة',
+  lightFx: 'المؤثرات الضوئية', lightMode: 'الوضع الخفيف (يقطع الجزيئات والتأثير البصري)', stadiumMode: 'وضع المدرجات (ورق احتفالي، اهتزاز، جمهور)',
+  subsBilingual: 'ترجمة ثنائية اللغة AR/FR', introVoice: 'رسالة صوتية افتتاحية (بالعربية)', welcomeLbl: 'نص رسالة الافتتاح', testBtn: '🔊 اختبار',
+  sfxVolLbl: 'مستوى الأصوات (0–100 %)', shortcutsHint: 'اختصارات: L = الوضع الخفيف (الأداء) · F = ملء الشاشة · P = كشف الإجابة.',
+  warmBtn: '🔥 إيقاظ الخادم', srvConnected: '✅ الخادم المركزي متصل', srvDisconnected: '⚠️ الخادم غير متصل', srvError: '⚠️ خطأ في الخادم المركزي',
+  srvUnreachable: '⚠️ لا يمكن الوصول إلى الخادم', srvInterrupted: 'انقطع الاتصال بالخادم',
   qtype_carte_3d: 'خرائط 3D : طائرة كاميرا تطير نحو موقع ؛ تحديد الولاية / المدينة / المعالم التاريخية',
   qtype_help_carte_3d: 'الموقع المستهدف: على الفرق تحديد الولاية أو المدينة أو المعلم التاريخي المعروض.',
   qtype_objet_3d: 'مجمّسات 3D: جسم أو معلم يدور مع كشف تدريجي (ضبابية ← وضوح، دوران، تقريب).',
@@ -1090,6 +1099,12 @@ fr: {
   testBuzz: '🧪 Test du buzzer', testOn: 'Mode test : demandez à chaque équipe d’appuyer (sans points).', testAgain: '↺ Nouveau test', testEnd: '■ Terminer le test',
   connected: (n, t) => `${n}/${t} connectées maintenant (sur ${t} inscrites)`, restoreAuto: '⏪ Dernière sauvegarde auto', autoRestored: 'Sauvegarde automatique restaurée', noAuto: 'Aucune sauvegarde automatique',
   shortcuts: 'Raccourcis : N suivante · G lire+buzzer+chrono · B buzzer · R reset · T chrono · P réponse · 1-7 points · Maj+1-7 faux',
+  staging: '🎭 Mise en scène', animLbl: 'Effets animés', animFull: 'Complet', animReduced: 'Réduit', animOff: 'Désactivé',
+  lightFx: 'Effets lumineux', lightMode: 'Mode léger (coupe particules/parallaxe)', stadiumMode: 'Mode stade (confettis, secousse, foule)',
+  subsBilingual: 'Sous-titres bilingues (AR/FR)', introVoice: 'Message vocal d\'ouverture (arabe)', welcomeLbl: 'Texte du message d\'ouverture', testBtn: '🔊 Tester',
+  sfxVolLbl: 'Volume des sons (0–100 %)', shortcutsHint: 'Raccourcis : L = mode léger (perf) · F = plein écran · P = révéler la réponse.',
+  warmBtn: '🔥 Réveiller le serveur', srvConnected: '✅ Serveur central connecté', srvDisconnected: '⚠️ Serveur déconnecté', srvError: '⚠️ Erreur serveur central',
+  srvUnreachable: '⚠️ injoignable', srvInterrupted: 'Connexion au serveur interrompue',
   qtype_carte_3d: 'Carte 3D : Vol de caméra vers un lieu ; les équipes doivent identifier la wilaya, la ville ou le site historique.',
   qtype_help_carte_3d: 'Lieu ciblé : les équipes doivent identifier la wilaya, la ville ou le site montré.',
   qtype_objet_3d: 'Objet 3D : Objet/monument tournant avec révélation progressive (flou → net, rotation, zoom).',
@@ -5370,7 +5385,7 @@ if (VIEW === 'display' || VIEW === 'team') {
     if (params.get('room') && window.WebSocket) {
       const dws = new WebSocket(wsUrl(params.get('room'), 'display'));
       dws.onmessage = ev => { try { const d=JSON.parse(ev.data); if(d.type==='state') onState(d.ps); } catch {} };
-      dws.onclose = () => { const b=$('#soundBanner'); if(b){b.hidden=false;b.textContent='Connexion au serveur interrompue';} };
+      dws.onclose = () => { const b=$('#soundBanner'); if(b){b.hidden=false;b.textContent = trL('ar','srvInterrupted') + ' / ' + trL('fr','srvInterrupted');} };
     }
     let dCtx = null, dNext = 0; const dSrc = new Set();
     const banner = $('#soundBanner'); banner.hidden = false; banner.textContent = trL('ar', 'sndEnable') + ' / ' + trL('fr', 'sndEnable');
@@ -5471,7 +5486,7 @@ if (VIEW === 'display' || VIEW === 'team') {
       }, 3000);
       const connectWs = () => {
         teamWs = new WebSocket(wsUrl(hostId, 'team', teamId, params.get('k') || ''));
-        teamWs.onopen = () => { setLink(true); $('#teamName').textContent = trL('fr','linkOn'); };
+        teamWs.onopen = () => { setLink(true); $('#teamName').textContent = trL(lastPS?.lang || 'ar','linkOn'); };
         teamWs.onmessage = ev => {
           try {
             const d=JSON.parse(ev.data);
@@ -5648,7 +5663,7 @@ return Object.assign({
       wsHost = new WebSocket(wsUrl(hostId, 'host'));
       let wsOnline = new Set();
       window._wsOnline = wsOnline;
-      wsHost.onopen = () => { $('#peerStat').textContent = '✅ Serveur central connecté'; renderLinks(); publish(true); };
+      wsHost.onopen = () => { $('#peerStat').textContent = tr('srvConnected'); renderLinks(); publish(true); };
       wsHost.onmessage = ev => {
         try {
           const d = JSON.parse(ev.data);
@@ -5670,8 +5685,8 @@ return Object.assign({
           }
         } catch {}
       };
-      wsHost.onclose = () => { $('#peerStat').textContent = '⚠️ Serveur déconnecté'; };
-      wsHost.onerror = () => { $('#peerStat').textContent = '⚠️ Erreur serveur central'; };
+      wsHost.onclose = () => { $('#peerStat').textContent = tr('srvDisconnected'); };
+      wsHost.onerror = () => { $('#peerStat').textContent = tr('srvError'); };
       return;
     }
     if (!window.Peer) { $('#peerStat').textContent = tr('peerOff'); return; }
@@ -5734,7 +5749,7 @@ return Object.assign({
       if (!r.ok) throw new Error(String(r.status));
       if (st) st.textContent = '✅ ' + Math.round(performance.now() - t0) + ' ms';
     } catch {
-      if (st) st.textContent = '⚠️ injoignable';
+      if (st) st.textContent = tr('srvUnreachable');
     }
     warmBtn.disabled = false;
   };
@@ -6357,6 +6372,7 @@ function normQ(o) {
     const verifie = o.verifie || false;
     const extra = {};
     ['lat','lon','zoom','label','choices','pairs','items','audio','duration','prompt'].forEach(k=>{ if(o[k]!==undefined && o[k]!=='' && o[k]!==null) extra[k]=o[k]; });
+    if (Array.isArray(extra.choices)) extra.choices = extra.choices.map(c => (c && typeof c === 'object') ? Object.assign({}, c, { label: choiceLabel(c) }) : c);
     return {
       round,
       category: CAT_ALIAS[String(o.category || '').trim().toLowerCase()] || 'all',

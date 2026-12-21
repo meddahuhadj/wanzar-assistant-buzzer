@@ -1,4 +1,4 @@
-const CACHE = 'wanzar-v41-2';
+const CACHE = 'wanzar-v41-3';
 const EXT = CACHE + '-ext';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'wanzar-speaking.jpg', 'zellige-border.jpg'];
 
