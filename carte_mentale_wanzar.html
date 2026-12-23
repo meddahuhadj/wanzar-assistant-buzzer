@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANZAR · Carte mentale du projet</title>
+<style>
+:root{
+  --night:#071320;--night-2:#0b2133;--card:rgba(10,30,46,.92);--line:rgba(231,185,91,.22);
+  --gold:#e7b95b;--gold-soft:#f0d29a;--turq:#19b9b2;--cream:#eaf3ff;--muted:#9db4cc;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:
+    radial-gradient(1200px 700px at 85% -10%,rgba(25,185,178,.10),transparent 60%),
+    radial-gradient(900px 600px at 5% 110%,rgba(231,185,91,.07),transparent 60%),
+    var(--night);
+  color:var(--cream);
+  font-family:"Segoe UI","Outfit",-apple-system,BlinkMacSystemFont,Tahoma,Arial,sans-serif;
+}
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 26px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(7,19,32,.96),rgba(7,19,32,.75));
+  position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(135deg,rgba(231,185,91,.24),rgba(25,185,178,.18));
+  border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.brand b{font-size:17px;letter-spacing:.08em}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line);background:rgba(11,33,51,.85);color:var(--cream);
+  padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;
+  transition:border-color .15s,background .15s,transform .1s;
+}
+.btn:hover{border-color:rgba(231,185,91,.55);background:rgba(14,42,64,.95)}
+.btn:active{transform:translateY(1px)}
+.hint{color:var(--muted);font-size:12.5px;padding:8px 26px 0;margin:0}
+.viewport{flex:1;min-height:0;overflow:auto;padding:16px 26px 40px}
+#canvas{position:relative;zoom:1;margin:26px 0 6px}
+.node{
+  position:absolute;background:var(--card);border:1px solid rgba(157,180,204,.25);
+  border-radius:11px;padding:8px 13px;font-size:12.5px;line-height:1.45;color:var(--cream);
+  cursor:default;user-select:none;box-shadow:0 8px 22px rgba(0,0,0,.35);
+  transition:border-color .15s,box-shadow .15s;
+}
+.node.has-kids{cursor:pointer}
+.node.has-kids:hover{border-color:rgba(231,185,91,.6);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.node .cnt{
+  display:inline-block;margin-inline-start:7px;min-width:19px;text-align:center;
+  background:rgba(231,185,91,.16);border:1px solid rgba(231,185,91,.4);
+  color:var(--gold-soft);border-radius:999px;font-size:11px;padding:0 5px;
+}
+.node.d0{
+  font-size:17px;font-weight:800;padding:14px 18px;width:270px;
+  background:linear-gradient(135deg,rgba(231,185,91,.18),rgba(25,185,178,.12)),var(--night-2);
+  border-color:rgba(231,185,91,.55);
+}
+.node.d1{font-size:14px;font-weight:700;width:250px;background:rgba(11,33,51,.94)}
+.node.d2,.node.d3{width:238px;color:#d7e6f6}
+.node .em{margin-inline-end:6px}
+svg#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 26px 0;color:var(--muted);font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+@media print{
+  .top,.hint,.legend{display:none}
+  body{background:#fff;color:#111}
+  .node{background:#fff;color:#111;border-color:#bbb;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">🏆</span>
+    <div><b>WANZAR ASSISTANT v4.1</b><small>Carte mentale du projet · Bibliothèque publique de Saïda · 2026/2027</small></div>
+  </div>
+  <div class="tools">
+    <button class="btn" id="expandAll" type="button">Tout déplier</button>
+    <button class="btn" id="collapseAll" type="button">Tout replier</button>
+    <button class="btn" id="zoomOut" type="button" aria-label="Zoom arrière">−</button>
+    <button class="btn" id="zoomIn" type="button" aria-label="Zoom avant">+</button>
+    <button class="btn" id="fitBtn" type="button">Ajuster</button>
+  </div>
+</header>
+<p class="hint">Cliquez sur une branche pour la replier ou la déplier · molette avec Ctrl ou boutons pour le zoom</p>
+<div class="legend" id="legend"></div>
+<div class="viewport" id="viewport">
+  <div id="canvas"><svg id="links" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+<script>
+const DATA = {
+  label: 'WANZAR ASSISTANT v4.1', emoji: '🏆',
+  children: [
+    { label: 'Objectif & contexte', emoji: '🎯', children: [
+      { label: 'Compétition culturelle inter-bibliothèques' },
+      { label: 'Wilaya de Saïda · saison 2026/2027' },
+      { label: 'Organisée par la Direction de la Culture et des Arts' },
+      { label: '6 bibliothèques participantes' },
+      { label: 'Public : catégories ناشئة · شباب · كبار' },
+      { label: 'Application PWA bilingue arabe / français' }
+    ]},
+    { label: 'Déroulement (7 phases)', emoji: '🎤', children: [
+      { label: '1 · Ouverture', children: [
+        { label: 'Présentation des équipes et des règles' },
+        { label: 'Connexion des tablettes équipes' }
+      ]},
+      { label: '2 · Échauffement · 10 pts', children: [
+        { label: 'Premier buzzer, réponse validée' }
+      ]},
+      { label: '3 · Trois indices · 30 / 20 / 10', children: [
+        { label: 'Le plus tôt = le plus de points' }
+      ]},
+      { label: '4 · Défi caméra · 15 pts', children: [
+        { label: 'Observation d’une image puis buzz' }
+      ]},
+      { label: '5 · Entracte', children: [
+        { label: 'Compte à rebours écran public' },
+        { label: 'Vote du public par QR code' }
+      ]},
+      { label: '6 · Départage · 25 pts', children: [
+        { label: 'Question décisive en cas d’égalité' }
+      ]},
+      { label: '7 · Clôture', children: [
+        { label: 'Palmarès final et certificats' },
+        { label: 'Générique de fin' }
+      ]}
+    ]},
+    { label: 'Mécanismes de jeu', emoji: '⚙️', children: [
+      { label: 'Buzzer sécurisé (vérifié par le serveur)' },
+      { label: 'Joker ×2 (une fois par équipe)' },
+      { label: 'Mise ×1 / ×2 / ×3 (risk-it)' },
+      { label: 'Chaîne 2ⁿ (quitte ou double)' },
+      { label: 'Bonus chrono +15 s' },
+      { label: 'Pénalité et verrouillage après erreur' },
+      { label: 'Fenêtre de buzz et écart de latence affiché' }
+    ]},
+    { label: 'Interfaces', emoji: '🖥️', children: [
+      { label: 'Console animateur', children: [
+        { label: 'Pilotage des manches, jokers, chrono' },
+        { label: 'Classement, palmarès, attestations' },
+        { label: 'Aperçu de l’écran public' }
+      ]},
+      { label: 'Écran public', children: [
+        { label: 'Question, indice, chrono, classement' },
+        { label: 'Entracte, vote QR, génériques' }
+      ]},
+      { label: 'Tablette équipe', children: [
+        { label: 'Buzzer par équipe (lien sécurisé)' }
+      ]},
+      { label: 'Téléphone public', children: [
+        { label: 'Vote pour sa bibliothèque préférée' }
+      ]}
+    ]},
+    { label: 'Technique', emoji: '🧱', children: [
+      { label: 'Front-end', children: [
+        { label: 'index.html monofichier (HTML/CSS/JS)' },
+        { label: 'PWA : service worker + manifeste' }
+      ]},
+      { label: 'Back-end', children: [
+        { label: 'FastAPI (backend/main.py)' },
+        { label: 'Relais WebSocket du buzzer' },
+        { label: 'API vote du public' }
+      ]},
+      { label: 'Intelligence', children: [
+        { label: 'WANZAR : assistant vocal (Gemini live)' },
+        { label: 'Lecture des questions et commentaires' }
+      ]},
+      { label: 'Banque de questions', children: [
+        { label: '233 questions intégrées' },
+        { label: 'Import JSON / CSV / TXT' },
+        { label: 'Génération IA par thème' }
+      ]}
+    ]},
+    { label: 'Déploiement', emoji: '🚀', children: [
+      { label: 'Front : Vercel (vercel.json)' },
+      { label: 'Back : Render (Docker, render.yaml)' },
+      { label: 'Mode démo / hors-ligne' },
+      { label: 'Aucune clé exposée côté client' }
+    ]},
+    { label: 'Qualité & sécurité', emoji: '✅', children: [
+      { label: 'Tests automatisés (pytest, 9 tests verts)' },
+      { label: 'Anti-triche : horodatage et latence' },
+      { label: 'Clé hôte (host_key) pour les actions sensibles' },
+      { label: 'Données stockées en local (localStorage)' }
+    ]},
+    { label: 'Documentation livrée', emoji: '📚', children: [
+      { label: 'Explicateur interactif (FR / AR)' },
+      { label: 'Cahier des charges + rapport technique (FR / AR)' },
+      { label: 'Dossier de livraison à la bibliothèque (FR / AR)' },
+      { label: 'Vidéo de démonstration (FR / AR, avec son)' }
+    ]}
+  ]
+};
+
+const PALETTE = ['#19b9b2','#e7b95b','#7bb8ff','#c792ea','#ff9e7a','#69d98b','#f2a7c3','#8fd3ff'];
+const W = { d0: 270, d1: 250, d2: 238, d3: 238 };
+const GAP_X = 74, GAP_Y = 12, GAP_BRANCH = 22;
+
+const canvas = document.getElementById('canvas');
+const svg = document.getElementById('links');
+const viewport = document.getElementById('viewport');
+let zoom = 1;
+
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hexA = (hex, a) => {
+  const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+};
+const countAll = kids => { let n = 0; for (const k of kids) n += 1 + countAll(k.children || []); return n; };
+const colX = depth => { let x = 0; for (let d = 0; d < depth; d++) x += (W['d' + Math.min(d, 3)] || 238) + GAP_X; return x; };
+
+function buildEl(node, depth, color) {
+  const el = document.createElement('div');
+  node._depth = depth;
+  el.className = 'node d' + Math.min(depth, 3);
+  el.style.width = (W['d' + Math.min(depth, 3)] || 238) + 'px';
+  if (depth === 1) el.style.borderColor = color;
+  else if (depth >= 2) el.style.borderColor = hexA(color, depth === 2 ? .55 : .3);
+  el.innerHTML = (node.emoji ? '<span class="em">' + node.emoji + '</span>' : '') + escapeHtml(node.label);
+  const kids = node.children || [];
+  if (kids.length) {
+    el.classList.add('has-kids');
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-expanded', String(!node.collapsed));
+    if (node.collapsed) el.innerHTML += '<span class="cnt">' + countAll(kids) + '</span>';
+    const toggle = () => { node.collapsed = !node.collapsed; render(); };
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
+  node._el = el;
+  canvas.appendChild(el);
+}
+
+function buildTree(node, depth, color) {
+  buildEl(node, depth, color);
+  if (node.collapsed) return;
+  for (const k of (node.children || [])) buildTree(k, depth + 1, color);
+}
+
+function layout(node, yTop) {
+  const kids = node.collapsed ? [] : (node.children || []);
+  if (!kids.length) { node._y = yTop; return node._el.offsetHeight; }
+  let cursor = yTop, block = 0;
+  const gap = node._depth === 0 ? 18 : GAP_Y;
+  for (const k of kids) {
+    cursor += layout(k, cursor) + gap;
+    block = cursor - yTop - gap;
+  }
+  node._y = yTop + (block - node._el.offsetHeight) / 2;
+  return Math.max(block, node._el.offsetHeight);
+}
+
+function placeAll(node) {
+  node._el.style.left = colX(node._depth) + 'px';
+  node._el.style.top = Math.round(node._y) + 'px';
+  if (node.collapsed) return;
+  for (const k of (node.children || [])) placeAll(k);
+}
+
+function drawLinks(node, color) {
+  if (node.collapsed) return;
+  const px = parseFloat(node._el.style.left) + node._el.offsetWidth;
+  const py = node._y + node._el.offsetHeight / 2;
+  for (const k of (node.children || [])) {
+    const cx = parseFloat(k._el.style.left);
+    const cy = k._y + k._el.offsetHeight / 2;
+    const mid = (px + cx) / 2;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M' + px + ' ' + py + ' C' + mid + ' ' + py + ', ' + mid + ' ' + cy + ', ' + cx + ' ' + cy);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', hexA(color, k._depth <= 2 ? .6 : .32));
+    p.setAttribute('stroke-width', k._depth <= 1 ? 2.2 : 1.4);
+    svg.appendChild(p);
+    drawLinks(k, color);
+  }
+}
+
+function drawRootLinks() {
+  const px = parseFloat(DATA._el.style.left) + DATA._el.offsetWidth;
+  const py = DATA._y + DATA._el.offsetHeight / 2;
+  for (const b of DATA.children) {
+    const cx = parseFloat(b._el.style.left);
+    const cy = b._y + b._el.offsetHeight / 2;
+    const mid = (px + cx) / 2;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M' + px + ' ' + py + ' C' + mid + ' ' + py + ', ' + mid + ' ' + cy + ', ' + cx + ' ' + cy);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', hexA(b._color, .6));
+    p.setAttribute('stroke-width', 2.2);
+    svg.appendChild(p);
+  }
+}
+
+function render() {
+  canvas.querySelectorAll('.node').forEach(n => n.remove());
+  svg.innerHTML = '';
+  buildEl(DATA, 0, '#e7b95b');
+  DATA.children.forEach((b, i) => { b._color = PALETTE[i % PALETTE.length]; buildTree(b, 1, b._color); });
+  let y = 0;
+  for (const b of DATA.children) y += layout(b, y) + GAP_BRANCH;
+  const totalH = Math.max(0, y - GAP_BRANCH);
+  DATA._y = Math.max(0, totalH / 2 - DATA._el.offsetHeight / 2);
+  placeAll(DATA);
+  for (const b of DATA.children) drawLinks(b, b._color);
+  drawRootLinks();
+  const nodes = [...canvas.querySelectorAll('.node')];
+  const right = Math.max(...nodes.map(n => parseFloat(n.style.left) + n.offsetWidth));
+  const bottom = Math.max(...nodes.map(n => parseFloat(n.style.top) + n.offsetHeight));
+  canvas.style.width = (right + 34) + 'px';
+  canvas.style.height = (bottom + 34) + 'px';
+  svg.setAttribute('width', right + 34);
+  svg.setAttribute('height', bottom + 34);
+  applyZoom();
+}
+
+const applyZoom = () => { canvas.style.zoom = zoom; };
+function centerRoot() {
+  const rootCenter = (DATA._y + DATA._el.offsetHeight / 2) * zoom;
+  viewport.scrollTop = Math.max(0, rootCenter - viewport.clientHeight / 2);
+}
+function fit() {
+  const avail = viewport.clientWidth - 52;
+  const cw = parseFloat(canvas.style.width) || 1000;
+  zoom = Math.min(1, Math.max(0.35, avail / cw));
+  applyZoom();
+}
+const walk = (n, fn) => { fn(n); for (const k of (n.children || [])) walk(k, fn); };
+
+document.getElementById('expandAll').onclick = () => { walk(DATA, n => { n.collapsed = false; }); render(); };
+document.getElementById('collapseAll').onclick = () => { walk(DATA, n => { if (n.children) n.collapsed = n !== DATA; }); render(); };
+document.getElementById('zoomIn').onclick = () => { zoom = Math.min(1.4, zoom + 0.1); applyZoom(); };
+document.getElementById('zoomOut').onclick = () => { zoom = Math.max(0.3, zoom - 0.1); applyZoom(); };
+document.getElementById('fitBtn').onclick = () => { fit(); centerRoot(); };
+viewport.addEventListener('wheel', e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  zoom = Math.min(1.4, Math.max(0.3, zoom + (e.deltaY < 0 ? 0.08 : -0.08)));
+  applyZoom();
+}, { passive: false });
+
+const LEGEND = [
+  ['🎯 Contexte', '#19b9b2'], ['🎤 Déroulement', '#e7b95b'], ['⚙️ Jeu', '#7bb8ff'], ['🖥️ Interfaces', '#c792ea'],
+  ['🧱 Technique', '#ff9e7a'], ['🚀 Déploiement', '#69d98b'], ['✅ Qualité', '#f2a7c3'], ['📚 Documentation', '#8fd3ff']
+];
+document.getElementById('legend').innerHTML = LEGEND.map(l => '<span><i style="background:' + l[1] + '"></i>' + l[0] + '</span>').join('');
+
+render();
+fit();
+centerRoot();
+window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

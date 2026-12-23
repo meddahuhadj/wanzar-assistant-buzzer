@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WANZAR — بنك الأسئلة التفاعلي (إجابة بالنقر)</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #f4b400;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1c2541, #0b132b);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border: 1px solid rgba(244, 180, 0, 0.3);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .badge {
+      background: rgba(244, 180, 0, 0.15);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .score {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .question {
+      font-size: 1.35rem;
+      line-height: 1.6;
+      margin: 16px 0 22px;
+      font-weight: 600;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .choices { grid-template-columns: 1fr; }
+    }
+    button.choice {
+      background: #0f172a;
+      color: var(--text);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-align: right;
+      transition: transform 0.12s, border-color 0.2s, background 0.2s;
+    }
+    button.choice:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    button.choice.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--ok);
+      color: #dcfce7;
+    }
+    button.choice.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--bad);
+      color: #fee2e2;
+    }
+    button.choice:disabled { cursor: default; }
+    .feedback {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      display: none;
+      line-height: 1.5;
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-next {
+      background: var(--accent);
+      color: #0b132b;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <span class="badge" id="meta">جولة الإحماء • ثقافة عامة</span>
+      <span class="score" id="score">النقاط: 0 | السؤال: 1 / 8</span>
+    </div>
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <span style="color: var(--muted); font-size: 0.9rem;">انقر على الإجابة الصحيحة</span>
+      <button class="btn-next" id="nextBtn">السؤال التالي ◀</button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        round: "إحماء",
+        category: "تاريخ ولاية سعيدة",
+        points: 10,
+        question: "ما هو الاسم التاريخي القديم لمدينة سعيدة في العهد الروماني؟",
+        choices: ["تيمقاد", "كاستيلوم (Castellum)", "سيرتا", "تيبازة"],
+        correct: 1,
+        note: "عُرفت سعيدة في العهد الروماني باسم كاستيلوم نظراً لموقعها الاستراتيجي."
+      },
+      {
+        round: "إحماء",
+        category: "جغرافيا",
+        points: 10,
+        question: "أي من هذه البلديات تنتمي إلى ولاية سعيدة؟",
+        choices: ["عين السلطان", "تنس", "بوسعادة", "أرزيو"],
+        correct: 0,
+        note: "عين السلطان، يوب، الدوي ثابت، سيدي بوبكر والمعمورة كلها بلديات بولاية سعيدة."
+      },
+      {
+        round: "تحدي",
+        category: "أدب وثقافة",
+        points: 15,
+        question: "من هو مؤلف رواية «نجمة» الشهيرة؟",
+        choices: ["محمد ديب", "كاتب ياسين", "مولود فرعون", "رشيد بوجدرة"],
+        correct: 1,
+        note: "نُشرت رواية نجمة لكاتب ياسين سنة 1956 وتُعد من روائع الأدب الجزائري."
+      },
+      {
+        round: "تحدي",
+        category: "علوم",
+        points: 15,
+        question: "ما هو الكوكب الأقرب إلى الشمس في المجموعة الشمسية؟",
+        choices: ["الزهرة", "المريخ", "عطارد", "المشتري"],
+        correct: 2,
+        note: "عطارد هو أقرب كوكب إلى الشمس وأصغرها حجماً."
+      },
+      {
+        round: "تحدي",
+        category: "تكنولوجيا",
+        points: 15,
+        question: "ما هي التقنية المستخدمة في منصة WANZAR لتحقيق استجابة فورية للجرس؟",
+        choices: ["WebSocket", "FTP", "SMTP", "POP3"],
+        correct: 0,
+        note: "WebSocket يسمح باتصال ثنائي الاتجاه وفوري بين الخادم والأجهزة."
+      },
+      {
+        round: "ثلاثة أدلة",
+        category: "تراث جزائري",
+        points: 20,
+        question: "مدينة جزائرية تلقب بـ «مدينة الجسور المعلقة»، ما هي؟",
+        choices: ["وهران", "قسنطينة", "تلمسان", "بجاية"],
+        correct: 1,
+        note: "تشتهر قسنطينة بجسورها المعلقة فوق وادي الرمال."
+      },
+      {
+        round: "ثلاثة أدلة",
+        category: "تاريخ",
+        points: 20,
+        question: "في أي سنة اندلعت الثورة التحريرية الجزائرية؟",
+        choices: ["1945", "1954", "1958", "1962"],
+        correct: 1,
+        note: "اندلعت الثورة التحريرية في الفاتح من نوفمبر 1954."
+      },
+      {
+        round: "سؤال الحسم",
+        category: "معارف عامة",
+        points: 25,
+        question: "ما هو أكبر محيط على سطح الكرة الأرضية؟",
+        choices: ["المحيط الأطلسي", "المحيط الهندي", "المحيط الهادئ", "المحيط المتجمد الشمالي"],
+        correct: 2,
+        note: "المحيط الهادئ يغطي قرابة ثلث مساحة سطح الأرض."
+      }
+    ];
+
+    let idx = 0, score = 0, answered = false;
+    const metaEl = document.getElementById('meta');
+    const scoreEl = document.getElementById('score');
+    const qEl = document.getElementById('question');
+    const choicesEl = document.getElementById('choices');
+    const fbEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function render() {
+      answered = false;
+      const q = QUESTIONS[idx];
+      metaEl.textContent = `${q.round} • ${q.category} (+${q.points} نقطة)`;
+      scoreEl.textContent = `النقاط: ${score} | السؤال: ${idx + 1} / ${QUESTIONS.length}`;
+      qEl.textContent = q.question;
+      fbEl.style.display = 'none';
+      nextBtn.style.display = 'none';
+      choicesEl.innerHTML = '';
+
+      q.choices.forEach((c, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.textContent = c;
+        btn.onclick = () => select(i, btn);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function select(i, btn) {
+      if (answered) return;
+      answered = true;
+      const q = QUESTIONS[idx];
+      const buttons = [...choicesEl.querySelectorAll('.choice')];
+      buttons.forEach(b => b.disabled = true);
+
+      if (i === q.correct) {
+        btn.classList.add('correct');
+        score += q.points;
+        fbEl.innerHTML = `✅ <strong>إجابة صحيحة!</strong> (+${q.points} نقطة)<br>${q.note}`;
+      } else {
+        btn.classList.add('wrong');
+        buttons[q.correct].classList.add('correct');
+        fbEl.innerHTML = `❌ <strong>إجابة خاطئة.</strong><br>${q.note}`;
+      }
+      scoreEl.textContent = `النقاط: ${score} | السؤال: ${idx + 1} / ${QUESTIONS.length}`;
+      fbEl.style.display = 'block';
+      nextBtn.style.display = 'inline-block';
+      nextBtn.textContent = idx < QUESTIONS.length - 1 ? 'السؤال التالي ◀' : 'إعادة الاختبار ↻';
+    }
+
+    nextBtn.onclick = () => {
+      idx = (idx + 1) % QUESTIONS.length;
+      if (idx === 0) score = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
