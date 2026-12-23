@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANZAR · Dossier de livraison · Bibliothèque publique de Saïda</title>
+<meta name="description" content="Cahier des charges, rapport technique et procès-verbal de réception de la plateforme WANZAR ASSISTANT v4.1, soumis à la Direction de la Bibliothèque publique de Saïda.">
+<style>
+:root{
+  --desk:#e7e2d6;
+  --paper:#fcfaf5;
+  --card:#ffffff;
+  --ink:#1c2531;
+  --muted:#5d6b7a;
+  --navy:#0e2748;
+  --navy2:#163a66;
+  --gold:#a87b12;
+  --gold-soft:#e9d9ae;
+  --teal:#0f766e;
+  --line:#ddd5c4;
+  --line2:#ece7db;
+  --green:#15803d;
+  --red:#b91c1c;
+  --amber:#92400e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--desk);
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+  line-height:1.65;
+  font-size:15px;
+}
+.page{
+  max-width:900px;margin:26px auto;background:var(--paper);
+  border:1px solid var(--line);box-shadow:0 18px 50px rgba(28,37,49,.18);
+  padding:54px 62px;
+}
+.cover{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:76vh}
+.cover-band{
+  position:relative;background:linear-gradient(135deg,#0b1f3a,#123257 60%,#0e2748);
+  color:#f4ecd8;padding:34px 54px 30px;overflow:hidden;
+}
+.cover-band::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20fill='none'%20stroke='%23e9d9ae'%20stroke-opacity='0.13'%3E%3Cpath%20d='M48%208%2055%2030%2077%2023%2062%2048%2077%2073%2055%2066%2048%2088%2041%2066%2019%2073%2034%2048%2019%2023%2041%2030Z'/%3E%3Ccircle%20cx='48'%20cy='48'%20r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;
+}
+.cover-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cover-top .mark{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--gold-soft);
+  border:1px solid rgba(233,217,174,.5);background:rgba(233,217,174,.08);
+}
+.cover-top .word{font-family:Georgia,serif;letter-spacing:.28em;font-weight:700;font-size:1rem}
+.cover-top .edition{font-size:.7rem;letter-spacing:.14em;border:1px solid rgba(233,217,174,.4);border-radius:999px;padding:3px 11px;color:var(--gold-soft)}
+.cover-top .kind{margin-inline-start:auto;font-size:.68rem;letter-spacing:.2em;color:rgba(244,236,216,.75)}
+.cover-body{position:relative;z-index:1;padding:44px 54px 18px}
+.cover-kicker{font-size:.72rem;letter-spacing:.24em;color:var(--gold);font-weight:700;margin:0 0 10px}
+.cover h1{
+  font-family:Georgia,"Palatino Linotype",serif;font-size:clamp(1.9rem,4.2vw,2.9rem);
+  line-height:1.22;margin:0 0 10px;color:var(--navy);
+}
+.cover .sub{font-size:1.05rem;color:var(--muted);margin:0;max-width:60ch}
+.cover .ar{margin:14px 0 0;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.25rem;color:var(--navy2);direction:rtl;text-align:right}
+.cover-meta{margin:26px 54px 0;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;font-size:.85rem}
+.cover-meta dt{font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0}
+.cover-meta dd{margin:1px 0 8px;font-weight:600;color:var(--navy)}
+.cover-foot{margin:auto 54px 0;padding:20px 0 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)}
+
+h1,h2,h3,h4{font-family:Georgia,"Palatino Linotype",serif;color:var(--navy);line-height:1.3}
+h2{font-size:1.4rem;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--gold-soft)}
+h3{font-size:1.06rem;margin:24px 0 6px}
+h4{font-size:.95rem;margin:18px 0 4px}
+p{margin:8px 0}
+.lead{color:var(--muted);font-size:.92rem;margin:2px 0 12px}
+.part-head{
+  margin:38px 0 4px;padding:12px 16px;border-radius:10px;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));color:#f4ecd8;
+  display:flex;align-items:center;gap:12px;font-family:Georgia,serif;
+}
+.part-head .n{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  border:1px solid rgba(233,217,174,.55);color:var(--gold-soft);font-size:.85rem;
+}
+.part-head b{font-size:1.02rem;letter-spacing:.04em}
+.part-head span{margin-inline-start:auto;font-size:.7rem;letter-spacing:.16em;color:rgba(244,236,216,.7)}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.82rem}
+th,td{text-align:start;padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#f4ecd8;font-size:.7rem;letter-spacing:.06em;font-weight:700}
+tbody tr:nth-child(even){background:#f6f2e8}
+td b{color:var(--navy)}
+.req td:first-child{white-space:nowrap;font-weight:700;color:var(--navy)}
+.table-wrap{overflow-x:auto}
+
+ul.clean{margin:8px 0;padding:0;list-style:none}
+ul.clean li{position:relative;padding-inline-start:18px;margin:5px 0}
+ul.clean li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+ol.num{padding-inline-start:20px;margin:8px 0}
+ol.num li{margin:6px 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.84em;background:#f1ecdf;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+pre{
+  direction:ltr;text-align:left;background:#101a28;color:#e9eef7;border-radius:8px;
+  padding:12px 14px;overflow:auto;font-family:Consolas,"Cascadia Mono",monospace;font-size:.8rem;line-height:1.55;
+}
+pre .c{color:#8aa0b8}
+
+.note{border:1px solid var(--line);border-inline-start:4px solid var(--teal);background:#f3f7f5;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:.88rem}
+.note.gold{border-inline-start-color:var(--gold);background:#faf6ea}
+.note.warn{border-inline-start-color:var(--amber);background:#fbf5ec}
+.note b{color:var(--navy)}
+
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:.7rem;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:#fff}
+.tag.ok{color:var(--green);border-color:#bcd9c4;background:#f0f7f1}
+.tag.warn{color:var(--amber);border-color:#e5d3b3;background:#fbf5ec}
+.tag.info{color:var(--teal);border-color:#bcd8d4;background:#eef6f4}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;text-align:center}
+.kpi b{display:block;font-size:1.4rem;color:var(--teal);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.66rem;color:var(--muted)}
+
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin:12px 0}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.86rem}
+.check i{
+  flex:0 0 auto;width:17px;height:17px;border-radius:5px;display:grid;place-items:center;margin-top:2px;
+  background:#eef6f1;border:1px solid #a9cdb4;color:var(--green);font-style:normal;font-size:.66rem;font-weight:900;
+}
+
+.letter{font-size:.93rem}
+.letter p{margin:10px 0;text-align:justify}
+.letter .objet{margin:14px 0;padding:9px 12px;background:#f6f2e8;border:1px solid var(--line);border-radius:6px;font-weight:600}
+.letter .place{text-align:end;color:var(--muted);font-size:.85rem;margin-bottom:18px}
+.sig{margin-top:26px;display:flex;justify-content:flex-end}
+.sig-block{width:250px;text-align:center;font-size:.8rem;color:var(--muted)}
+.sig-block .line{border-bottom:1px dotted var(--muted);height:56px;margin-bottom:6px}
+
+.signatures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.sign-box{border:1px solid var(--line);border-radius:8px;padding:12px;min-height:150px;font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.sign-box b{color:var(--navy);font-size:.8rem}
+.sign-box .fill{flex:1;border-bottom:1px dotted var(--line)}
+
+.toc{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff;margin:16px 0}
+.toc h3{margin:0 0 8px;font-size:1rem}
+.toc ol{list-style:none;margin:0;padding:0;font-size:.86rem}
+.toc li{margin:3px 0}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--teal);text-decoration:underline}
+.toc .part-lbl{margin-top:10px;font-size:.68rem;letter-spacing:.16em;color:var(--gold);font-weight:800;text-transform:uppercase}
+
+.choices{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:7px}.choices li{font-size:.9rem}.fillbox{border:1px dashed var(--line);border-radius:8px;min-height:110px;padding:12px;color:var(--muted);font-size:.8rem;background:#fff}
+.annex{font-size:.88rem}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:8px}
+.gloss dd{margin:0 0 4px;color:var(--muted)}
+.doc-foot{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+
+.toolbar{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;
+  background:#fff;color:var(--navy);font:inherit;font-size:.8rem;font-weight:600;
+  padding:8px 14px;cursor:pointer;text-decoration:none;transition:all .15s;
+}
+.btn:hover{border-color:var(--gold);box-shadow:0 4px 12px rgba(28,37,49,.10)}
+.btn.gold{background:linear-gradient(135deg,#e9d9ae,#c9a94e);border:0;color:#2a2008}
+.btn .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:760px){
+  .page{padding:26px 18px;margin:10px}
+  .cover{padding:0}
+  .cover-band{padding:22px 20px}
+  .cover-body{padding:26px 20px 8px}
+  .cover-meta{margin:20px 20px 0;grid-template-columns:1fr}
+  .cover-foot{margin:0 20px;padding-bottom:18px}
+  .signatures{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .checklist{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  body{background:#fff;font-size:11.5pt}
+  .page{max-width:none;margin:0;border:0;box-shadow:none;padding:0}
+  .cover{min-height:245mm}
+  .toolbar,.toc-actions{display:none!important}
+  .break-before{break-before:page}
+  .part-head{break-after:avoid}
+  h2,h3,h4{break-after:avoid}
+  table,tr,.note,.signatures,.sign-box{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .cover-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="page cover" id="cover">
+  <div class="cover-band">
+    <div class="cover-top">
+      <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7.5" y="7.5" width="9" height="9"/><rect x="7.5" y="7.5" width="9" height="9" transform="rotate(45 12 12)"/></svg></span>
+      <span class="word">WANZAR</span>
+      <span class="edition">SAÏDA · 2026/2027</span>
+      <span class="kind">DOSSIER DE LIVRAISON</span>
+    </div>
+  </div>
+
+  <div class="cover-body">
+    <p class="cover-kicker">Document remis à la Direction de la Bibliothèque publique de Saïda</p>
+    <h1>Cahier des charges<br>et Rapport technique</h1>
+    <p class="sub">Plateforme numérique <b>WANZAR ASSISTANT v4.1</b> pour la gestion de la compétition inter-bibliothèques de Saïda : console d’animation, écran public, tablettes de buzzer, vote du public et serveur temps réel.</p>
+    <p class="ar" lang="ar" dir="rtl">دفتر الشروط والتقرير التقني لمنصة وزّار لإدارة المسابقة بين المكتبات</p>
+  </div>
+
+  <dl class="cover-meta">
+    <div><dt>Maître d’ouvrage</dt><dd>Bibliothèque publique de Saïda</dd></div>
+    <div><dt>Maître d’œuvre / développeur</dt><dd>Le développeur de l’application WANZAR</dd></div>
+    <div><dt>Référence</dt><dd>WZ-BS-2026-001</dd></div>
+    <div><dt>Version du document</dt><dd>1.0</dd></div>
+    <div><dt>Date</dt><dd>Décembre 2026</dd></div>
+    <div><dt>Statut</dt><dd>Soumis à réception</dd></div>
+    <div><dt>Diffusion</dt><dd>Direction de la Bibliothèque · Développeur</dd></div>
+    <div><dt>Langue</dt><dd>Français (interface AR/FR)</dd></div>
+  </dl>
+
+  <div class="cover-foot">
+    <span>Document établi par le développeur de la solution.</span>
+    <span>Version imprimable A4 · PDF</span>
+  </div>
+</div>
+
+<div class="page break-before">
+
+  <h2 style="margin-top:0" id="lettre">Note de transmission</h2>
+  <div class="letter">
+    <p class="place">Saïda, décembre 2026</p>
+    <p><b>À l’attention de la Direction de la Bibliothèque publique de Saïda.</b></p>
+    <div class="objet">Objet : Remise du dossier de livraison de la plateforme WANZAR ASSISTANT v4.1.</div>
+    <p>Madame, Monsieur le Directeur,</p>
+    <p>J’ai l’honneur de vous remettre le dossier relatif à la plateforme numérique <b>WANZAR ASSISTANT v4.1</b>, développée pour la compétition inter-bibliothèques de Saïda (édition 2026/2027). Ce dossier comprend le cahier des charges, le rapport technique et le procès-verbal de réception.</p>
+    <p>La solution livrée réunit une console d’animation pour l’animateur, un écran public synchronisé, des tablettes de buzzer pour les équipes, un vote du public par QR code et un serveur temps réel qui sécurise les échanges. Elle a fait l’objet de vérifications techniques documentées dans le rapport joint, notamment une suite de neuf tests automatisés du serveur, tous réussis.</p>
+    <p>Je vous prie de bien vouloir examiner ce dossier et de me faire part de vos observations ou réserves. Les corrections éventuelles seront apportées avant la mise en service générale. Une courte session de prise en main de l’animateur peut être organisée avec vos services.</p>
+    <p>Je vous prie d’agréer, Madame, Monsieur le Directeur, l’expression de ma considération respectueuse.</p>
+    <div class="sig">
+      <div class="sig-block">
+        <div class="line"></div>
+        Le développeur
+      </div>
+    </div>
+  </div>
+
+  <h2 id="identite">Fiche d’identité du projet</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th style="width:32%">Intitulé</th><td>WANZAR ASSISTANT v4.1 — plateforme de gestion et d’animation de la compétition inter-bibliothèques de Saïda</td></tr>
+        <tr><th>Maître d’ouvrage</th><td>Bibliothèque publique de Saïda</td></tr>
+        <tr><th>Maître d’œuvre</th><td>Le développeur de l’application WANZAR</td></tr>
+        <tr><th>Objet du document</th><td>Cahier des charges, rapport technique et dossier de réception</td></tr>
+        <tr><th>Référence</th><td>WZ-BS-2026-001</td></tr>
+        <tr><th>Version</th><td>1.0</td></tr>
+        <tr><th>Date</th><td>Décembre 2026</td></tr>
+        <tr><th>Statut</th><td>Soumis à réception par le maître d’ouvrage</td></tr>
+        <tr><th>Environnement</th><td>Application web (PWA), navigateurs modernes, tablettes et vidéoprojecteur ; serveur hébergé en ligne</td></tr>
+        <tr><th>Diffusion</th><td>Direction de la Bibliothèque publique de Saïda · Développeur</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="toolbar toc-actions">
+    <button type="button" class="btn gold" onclick="window.print()">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+      Imprimer / Enregistrer en PDF
+    </button>
+    <a class="btn" href="#reception">Aller au procès-verbal de réception</a>
+  </div>
+
+  <div class="toc">
+    <h3>Sommaire</h3>
+    <ol>
+      <li class="part-lbl">Documents liminaires</li>
+      <li><a href="#lettre">Note de transmission</a></li>
+      <li><a href="#identite">Fiche d’identité du projet</a></li>
+      <li class="part-lbl">Partie A · Cahier des charges</li>
+      <li><a href="#a1">A1. Objet et contexte</a></li>
+      <li><a href="#a2">A2. Acteurs du projet</a></li>
+      <li><a href="#a3">A3. Besoins et objectifs</a></li>
+      <li><a href="#a4">A4. Périmètre</a></li>
+      <li><a href="#a5">A5. Exigences fonctionnelles</a></li>
+      <li><a href="#a6">A6. Exigences non fonctionnelles</a></li>
+      <li><a href="#a7">A7. Contraintes et prérequis d’exploitation</a></li>
+      <li><a href="#a8">A8. Critères d’acceptation</a></li>
+      <li><a href="#a9">A9. Livrables et pièces jointes</a></li>
+      <li class="part-lbl">Partie B · Rapport technique</li>
+      <li><a href="#b1">B1. Résumé de la solution</a></li>
+      <li><a href="#b2">B2. Architecture et composants</a></li>
+      <li><a href="#b3">B3. Technologies mises en œuvre</a></li>
+      <li><a href="#b4">B4. Sécurité et protection des données</a></li>
+      <li><a href="#b5">B5. Qualité et vérifications</a></li>
+      <li><a href="#b6">B6. Déploiement et exploitation</a></li>
+      <li><a href="#b7">B7. Limites connues</a></li>
+      <li><a href="#b8">B8. Maintenance et évolutions</a></li>
+      <li class="part-lbl">Partie C · Réception</li>
+      <li><a href="#reception">Procès-verbal de réception</a></li>
+      <li class="part-lbl">Annexes</li>
+      <li><a href="#glossaire">Glossaire</a></li>
+      <li><a href="#pieces">Pièces jointes</a></li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="page break-before">
+
+  <div class="part-head" id="partieA"><span class="n">A</span><b>Cahier des charges</b><span>MAÎTRE D’OUVRAGE</span></div>
+
+  <h2 id="a1">A1. Objet et contexte</h2>
+  <p class="lead">Ce que décrit cette partie : les besoins exprimés du point de vue de la Bibliothèque.</p>
+  <p>La <b>Bibliothèque publique de Saïda</b> organise une compétition inter-bibliothèques réunissant des équipes venues de plusieurs bibliothèques de la wilaya, devant un public, dans le cadre de l’édition <b>2026/2027</b>. L’animation d’une telle manifestation exige d’afficher les questions, de mesurer équitablement les temps de réponse, de tenir les scores et le classement, de gérer les pauses et de faire participer le public.</p>
+  <p>La plateforme <b>WANZAR ASSISTANT</b> a été développée pour couvrir ces besoins : elle relie une console d’animation, un écran public projeté, une tablette par équipe et une page de vote pour le public. Le présent cahier des charges formalise les attentes vis-à-vis de cette plateforme ; le rapport technique (partie B) rend compte de la solution effectivement livrée.</p>
+  <div class="note gold"><b>Référence du contenu.</b> Le barème et les épreuves décrits dans ce document correspondent au fonctionnement réel de l’application WANZAR ASSISTANT v4.1 livrée à la Bibliothèque.</div>
+
+  <h2 id="a2">A2. Acteurs du projet</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Acteur</th><th>Qualité</th><th>Rôle principal</th></tr></thead>
+      <tbody>
+        <tr><td><b>Direction de la Bibliothèque publique de Saïda</b></td><td>Maître d’ouvrage</td><td>Exprime les besoins, reçoit les livrables, contrôle et accepte la réception.</td></tr>
+        <tr><td><b>Développeur de l’application WANZAR</b></td><td>Maître d’œuvre</td><td>Conçoit, développe, documente, vérifie et livre la solution ; assure les corrections.</td></tr>
+        <tr><td><b>Animateur de la compétition</b></td><td>Utilisateur</td><td>Pilote la console : questions, buzzer, scores, multiplicateurs, entracte, palmarès.</td></tr>
+        <tr><td><b>Équipes participantes</b></td><td>Utilisateurs</td><td>Répondent depuis leur tablette avec le buzzer sécurisé.</td></tr>
+        <tr><td><b>Public</b></td><td>Utilisateur</td><td>Suit l’écran public et participe au vote pendant l’entracte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a3">A3. Besoins et objectifs</h2>
+  <ul class="clean">
+    <li><b>Animer une compétition complète</b> en six manches : ouverture, échauffement, trois indices, défi caméra, départage, clôture, avec entracte.</li>
+    <li><b>Garantir l’équité</b> du buzzer entre les équipes : un seul appui par équipe et par question, temps de réaction plausibles, identité vérifiée.</li>
+    <li><b>Afficher au public</b> les questions, indices, chronomètre, classement et moments de pause.</li>
+    <li><b>Tenir les scores</b> avec validation des réponses, pénalités, joker, mise et chaîne de multiplicateurs.</li>
+    <li><b>Disposer d’une banque de questions</b> riche et de formats variés (énigmes, images, sons, cartes 3D…).</li>
+    <li><b>Faire participer le public</b> par un vote simple, sans collecte de données personnelles.</li>
+    <li><b>Accompagner l’animateur</b> avec un assistant vocal et un mode répétition.</li>
+    <li><b>Fonctionner en arabe et en français</b>, sur un déploiement web accessible depuis la salle.</li>
+  </ul>
+
+  <h2 id="a4">A4. Périmètre</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:50%">Inclus dans la prestation</th><th>Hors périmètre</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Application web complète (console, écran public, tablette équipe, vote), serveur temps réel, banque de questions, PWA, documentation et dossier d’explication du déroulé, démonstration vidéo.</td>
+          <td>Fourniture du matériel (tablettes, vidéoprojecteur, sonorisation), connexion Internet de la salle, comptes utilisateurs et paiement, application mobile native, archivage long terme des résultats.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a5">A5. Exigences fonctionnelles</h2>
+  <p class="lead">Priorités : P1 indispensable · P2 importante · P3 confort. Statut à la livraison.</p>
+  <div class="table-wrap">
+    <table class="req">
+      <thead><tr><th>ID</th><th>Exigence</th><th>Prio</th><th>Critère d’acceptation</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td>F-01</td><td>Animation d’une compétition en 6 manches avec barème 10 · 30/20/10 · 15 · 25</td><td>P1</td><td>Toutes les manches sont accessibles et les valeurs de points conformes.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-02</td><td>Écran public synchronisé avec la console</td><td>P1</td><td>Toute action de l’animateur se reflète à l’écran.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-03</td><td>Buzzer sur tablette, un appui par équipe et par question, identité par jeton</td><td>P1</td><td>Les doublons et appuis falsifiés sont neutralisés.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-04</td><td>Scores en direct, pénalités, joker ×2, mise ×1/×2/×3, chaîne de multiplicateurs</td><td>P1</td><td>Les gains affichés correspondent au calcul appliqué.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-05</td><td>Banque de questions (233 intégrées + 105 importables) et 10 types animés</td><td>P1</td><td>Les questions se chargent, s’importent et s’exportent ; chaque type s’affiche.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-06</td><td>Vote du public par QR code pendant l’entracte</td><td>P2</td><td>Le vote s’ouvre, se ferme et les résultats s’affichent.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-07</td><td>Assistant IA vocal pour l’animateur (optionnel)</td><td>P2</td><td>Fonctionne avec une clé Gemini fournie par l’exploitant.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-08</td><td>Entracte, palmarès, diplômes imprimables, générique</td><td>P2</td><td>Compte à rebours public ; podium et diplômes générés.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-09</td><td>Interface bilingue arabe/français (RTL/LTR)</td><td>P1</td><td>La langue se change à chaud ; l’arabe s’affiche en RTL.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-10</td><td>PWA installable sur tablette avec cache hors-ligne</td><td>P2</td><td>Le service worker s’enregistre en HTTPS et met la coquille en cache.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-11</td><td>Sauvegarde locale automatique et export/import JSON</td><td>P2</td><td>Une copie est enregistrée périodiquement ; l’export et la restauration fonctionnent.</td><td><span class="tag ok">Livré</span></td></tr>
+        <tr><td>F-12</td><td>API d’administration protégée (équipes, questions, journaux, réglages)</td><td>P2</td><td>Accès refusé sans clé d’administration.</td><td><span class="tag ok">Livré</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a6">A6. Exigences non fonctionnelles</h2>
+  <div class="table-wrap">
+    <table class="req">
+      <thead><tr><th>ID</th><th>Exigence</th><th>Critère d’acceptation</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td>N-01</td><td>Sécurité</td><td>Clés et jetons, accès administrateur protégé, limites de taille, anti-triche documenté.</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>N-02</td><td>Performance</td><td>Application statique sans framework ; reconnexion automatique.</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>N-03</td><td>Compatibilité</td><td>Navigateurs modernes ; tablettes et ordinateurs ; PWA en HTTPS.</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>N-04</td><td>Disponibilité</td><td>Serveur en ligne redémarré par l’exploitant avant la manifestation (bouton de réveil prévu).</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>N-05</td><td>Accessibilité</td><td>Raccourcis clavier, libellés, réglage du niveau d’animation.</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>N-06</td><td>Vie privée</td><td>Aucune donnée personnelle collectée ; votes anonymes en mémoire.</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>N-07</td><td>Maintenabilité</td><td>Documentation, code organisé, tests serveur automatisés.</td><td><span class="tag ok">Conforme</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a7">A7. Contraintes et prérequis d’exploitation</h2>
+  <ul class="clean">
+    <li><b>Hébergement HTTPS</b> de l’application (obligatoire pour les tablettes et la PWA).</li>
+    <li><b>Connexion Internet</b> dans la salle, pour le serveur de relais ; un mode local reste possible pour l’écran.</li>
+    <li><b>Matériel</b> : un ordinateur pour l’animateur, un écran ou vidéoprojecteur, une tablette par équipe (six équipes prévues).</li>
+    <li><b>Tablettes contrôlées</b> par l’organisation : l’anti-triche est borné par la mesure faite sur l’appareil.</li>
+    <li><b>Clé Gemini</b> (facultative) pour l’assistant vocal de l’animateur.</li>
+    <li><b>Formation de l’animateur</b> : environ une heure de prise en main suffit ; le mode répétition permet de s’entraîner sans rien diffuser.</li>
+    <li><b>Réveil du serveur</b> avant la cérémonie si l’hébergement gratuit est utilisé (démarrage à froid).</li>
+  </ul>
+
+  <h2 id="a8">A8. Critères d’acceptation</h2>
+  <p class="lead">Le maître d’ouvrage peut réceptionner la prestation si les points suivants sont vérifiés en séance de démonstration.</p>
+  <div class="checklist">
+    <div class="check"><i>✓</i><span>La console, l’écran public, la tablette et la page de vote se chargent.</span></div>
+    <div class="check"><i>✓</i><span>Un appui sur le buzzer remonte à l’animateur avec la bonne équipe.</span></div>
+    <div class="check"><i>✓</i><span>Les points, pénalités et multiplicateurs sont correctement calculés.</span></div>
+    <div class="check"><i>✓</i><span>Un appui falsifié ou en double est neutralisé.</span></div>
+    <div class="check"><i>✓</i><span>Le vote du public s’ouvre, se ferme et compte les voix.</span></div>
+    <div class="check"><i>✓</i><span>L’API d’administration refuse les accès non autorisés.</span></div>
+    <div class="check"><i>✓</i><span>La suite de tests du serveur passe intégralement.</span></div>
+    <div class="check"><i>✓</i><span>L’interface arabe s’affiche en RTL et la française en LTR.</span></div>
+    <div class="check"><i>✓</i><span>Le palmarès et les diplômes s’impriment.</span></div>
+    <div class="check"><i>✓</i><span>La documentation de déploiement et d’exploitation est remise.</span></div>
+  </div>
+
+  <h2 id="a9">A9. Livrables et pièces jointes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Livrable</th><th>Fichier</th><th>Observation</th></tr></thead>
+      <tbody>
+        <tr><td>Application web complète</td><td><code>index.html</code></td><td>Console, écran public, tablette, vote ; styles et scripts intégrés.</td></tr>
+        <tr><td>PWA</td><td><code>sw.js</code>, <code>manifest.webmanifest</code>, <code>icon.svg</code></td><td>Installation et cache hors-ligne.</td></tr>
+        <tr><td>Serveur temps réel</td><td><code>backend/main.py</code>, <code>render.yaml</code>, <code>Dockerfile</code>, <code>requirements.txt</code></td><td>Relais WebSocket, sécurité, API, vote public.</td></tr>
+        <tr><td>Tests automatiques</td><td><code>tests/test_ws.py</code></td><td>Neuf tests du serveur.</td></tr>
+        <tr><td>Banques de questions</td><td><code>saida_2026_bank.json</code>, <code>saida_2026_sci_tech_bank.json</code></td><td>36 et 45 questions.</td></tr>
+        <tr><td>Révision interactive</td><td><code>banque_questions_interactive.html</code></td><td>Outil de QCM autonome.</td></tr>
+        <tr><td>Explication du déroulé</td><td><code>deroulement_competition.html</code> et version arabe</td><td>Support pédagogique interactif.</td></tr>
+        <tr><td>Démo vidéo</td><td><code>demo_deroulement_competition.mp4</code></td><td>Présentation animée du déroulé.</td></tr>
+        <tr><td>Documentation</td><td><code>README_DEPLOIEMENT.md</code>, <code>cahier_des_charges_et_rapport_technique_projet.html</code> (+ AR)</td><td>Déploiement, conception et rapports détaillés.</td></tr>
+        <tr><td>Dossier de livraison</td><td>Le présent document</td><td>Pour réception par la Direction.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>Accompagnement.</b> Une prise en main de l’animateur, la documentation d’exploitation et une période de correction des anomalies constatées sont incluses dans la prestation.</div>
+
+</div>
+
+<div class="page break-before">
+
+  <div class="part-head" id="partieB"><span class="n">B</span><b>Rapport technique</b><span>MAÎTRE D’ŒUVRE</span></div>
+
+  <h2 id="b1">B1. Résumé de la solution</h2>
+  <p class="lead">Ce que contient la plateforme et dans quel état elle est livrée.</p>
+  <p>WANZAR ASSISTANT v4.1 est une application web autonome (un seul fichier <code>index.html</code>, sans étape de compilation) accompagnée d’un serveur temps réel en Python (FastAPI). La console de l’animateur diffuse l’état de la compétition à l’écran public et aux tablettes ; le serveur relaie les messages, vérifie l’identité des tablettes et borne les temps de réaction du buzzer. L’ensemble est bilingue arabe/français, installable comme PWA et accompagné de banques de questions et de supports de démonstration.</p>
+  <div class="kpis">
+    <div class="kpi"><b>6</b><span>manches de compétition</span></div>
+    <div class="kpi"><b>10</b><span>types de questions animées</span></div>
+    <div class="kpi"><b>9/9</b><span>tests serveur réussis</span></div>
+    <div class="kpi"><b>2</b><span>langues d’interface (AR/FR)</span></div>
+  </div>
+
+  <h2 id="b2">B2. Architecture et composants</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Composant</th><th>Rôle</th><th>Technologie</th></tr></thead>
+      <tbody>
+        <tr><td><b>Console animateur</b></td><td>Pilote la compétition, gère scores, questions, entracte, palmarès.</td><td>Page web (HTML/CSS/JS)</td></tr>
+        <tr><td><b>Écran public</b></td><td>Affiche question, indices, chrono, classement, animations et vote.</td><td>Page web synchronisée</td></tr>
+        <tr><td><b>Tablette équipe</b></td><td>Bouton buzzer sécurisé, score, état, réactions.</td><td>Page web avec jeton d’équipe</td></tr>
+        <tr><td><b>Page de vote</b></td><td>Vote du public pendant l’entracte.</td><td>Page web</td></tr>
+        <tr><td><b>Serveur de relais</b></td><td>WebSocket par salle, présence, anti-triche, API REST, vote.</td><td>Python, FastAPI, Uvicorn</td></tr>
+        <tr><td><b>Base de données</b></td><td>Équipes, compétitions, questions, journaux, réglages.</td><td>SQLAlchemy (SQLite ou PostgreSQL)</td></tr>
+        <tr><td><b>PWA</b></td><td>Cache de la coquille et installation sur tablette.</td><td>Service worker, manifest</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les échanges passent par un WebSocket entre le serveur et les terminaux ; l’écran public ouvert sur le même poste que la console est synchronisé directement par le navigateur. Un repli pair-à-pair (PeerJS) existe si le WebSocket n’est pas disponible. L’état de la compétition est conservé dans le navigateur de l’animateur avec sauvegarde automatique.</p>
+
+  <h2 id="b3">B3. Technologies mises en œuvre</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Domaine</th><th>Technologies</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>HTML, CSS, JavaScript natif (module ES), animations CSS/SVG, Web Audio</td></tr>
+        <tr><td>Échanges</td><td>WebSocket, pair-à-pair PeerJS (repli), <code>postMessage</code> pour l’écran</td></tr>
+        <tr><td>Serveur</td><td>Python, FastAPI, Uvicorn, Pydantic</td></tr>
+        <tr><td>Données</td><td>SQLAlchemy, SQLite (par défaut), PostgreSQL (production)</td></tr>
+        <tr><td>Services optionnels</td><td>Gemini Live (assistant vocal), Jitsi Meet (visioconférence), QR code du vote</td></tr>
+        <tr><td>Hébergement</td><td>Vercel (application statique), Render (serveur Python)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="b4">B4. Sécurité et protection des données</h2>
+  <ul class="clean">
+    <li><b>Clé d’animateur</b> générée dans le navigateur : le premier animateur connecté réserve la salle, les autres clés sont refusées.</li>
+    <li><b>Jeton par tablette</b> vérifié par le serveur ; les jetons ne sont jamais rediffusés aux écrans ou aux tablettes.</li>
+    <li><b>Identité du buzzer issue du jeton</b>, jamais du message envoyé.</li>
+    <li><b>Anti-triche</b> : un appui par équipe et par question, ouverture périmée ignorée, temps minimum de 100 ms et temps borné par le serveur, appui douteux marqué « suspect ».</li>
+    <li><b>API d’administration</b> protégée par clé, CORS limité aux domaines autorisés, limites de taille de message et de nombre de connexions.</li>
+    <li><b>Aucune donnée personnelle</b> collectée ; les votes du public restent anonymes en mémoire et sont purgés.</li>
+    <li><b>Clé Gemini</b> stockée uniquement dans le navigateur de l’animateur.</li>
+  </ul>
+  <div class="note warn"><b>Mesures d’exploitation.</b> L’adresse de la console d’animation ne doit pas être diffusée. Les tablettes doivent rester sous contrôle des organisateurs. En cas de redémarrage du serveur, reconnecter la console avant la reprise.</div>
+
+  <h2 id="b5">B5. Qualité et vérifications</h2>
+  <p>Les vérifications suivantes ont été exécutées sur la version livrée.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Vérification</th><th>Moyen</th><th>Résultat</th></tr></thead>
+      <tbody>
+        <tr><td>Tests automatiques du serveur</td><td><code>pytest</code> sur <code>tests/test_ws.py</code> (9 tests)</td><td><span class="tag ok">9 réussis</span></td></tr>
+        <tr><td>Syntaxe de l’application</td><td><code>node --check</code> sur le script extrait</td><td><span class="tag ok">Valide</span></td></tr>
+        <tr><td>Syntaxe du serveur</td><td><code>python -m py_compile</code></td><td><span class="tag ok">Valide</span></td></tr>
+        <tr><td>Chargement de la console</td><td>Capture automatisée du navigateur (1440×1200)</td><td><span class="tag ok">Affichage complet</span></td></tr>
+        <tr><td>Documentation et supports</td><td>Rendus HTML vérifiés, versions FR et AR</td><td><span class="tag ok">Conformes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Couverture des neuf tests serveur</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Domaine testé</th><th>Ce qui est vérifié</th></tr></thead>
+      <tbody>
+        <tr><td>Accès administrateur</td><td>Refus sans clé ou avec mauvaise clé, succès avec la bonne.</td></tr>
+        <tr><td>Réservation de salle</td><td>Clé d’animateur obligatoire, une seule clé réserve la salle.</td></tr>
+        <tr><td>Jetons d’équipe</td><td>Bon jeton accepté, mauvais refusé, jetons jamais rediffusés.</td></tr>
+        <tr><td>Buzzer</td><td>Appui à 0 ms corrigé et marqué, usurpation ignorée, doublons et anciennes ouvertures ignorés.</td></tr>
+        <tr><td>Temps de réaction</td><td>Un temps supérieur au temps serveur est borné et marqué suspect.</td></tr>
+        <tr><td>Réactions</td><td>Transmission des emojis autorisés uniquement.</td></tr>
+        <tr><td>Latence</td><td>Valeurs aberrantes ignorées, lissage, transport dans le buzz.</td></tr>
+        <tr><td>Vote du public</td><td>Clé de salle exigée, votes comptés, équipe inconnue et vote après fermeture refusés.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="b6">B6. Déploiement et exploitation</h2>
+  <ol class="num">
+    <li><b>Application</b> : déployée comme site statique sur Vercel (HTTPS). Si nécessaire, l’adresse du serveur se règle avec le paramètre <code>?ws=</code>.</li>
+    <li><b>Serveur</b> : service web Python sur Render, avec contrôle de santé <code>/health</code> et variables <code>ADMIN_KEY</code>, <code>ALLOWED_ORIGINS</code>, <code>MIN_RT_MS</code>.</li>
+    <li><b>Avant la manifestation</b> : réveiller le serveur, tester un buzz par tablette, ouvrir l’écran public, vérifier les liens d’équipe, exporter une sauvegarde.</li>
+    <li><b>Sauvegardes</b> : copie automatique locale toutes les minutes et export JSON manuel depuis la console.</li>
+  </ol>
+<pre><span class="c"># démarrage local du serveur</span>
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+<span class="c"># vérification</span>
+python -m pytest ../tests -q</pre>
+
+  <h2 id="b7">B7. Limites connues</h2>
+  <ul class="clean">
+    <li>Le temps de réaction est mesuré par la tablette : un appareil modifié peut tricher légèrement au-dessus de 100 ms ; les tablettes doivent être contrôlées.</li>
+    <li>L’état de sécurité des salles est en mémoire : un redémarrage du serveur impose la reconnexion de l’animateur.</li>
+    <li>L’hébergement gratuit peut provoquer un démarrage à froid du serveur.</li>
+    <li>La console d’animation n’a pas de mot de passe supplémentaire : son adresse ne doit pas circuler.</li>
+    <li>Certaines fonctions (polices, QR, visioconférence, assistant IA) dépendent d’Internet et de services tiers.</li>
+    <li>Pas encore de tests automatiques de bout en bout sur l’interface : vérifications manuelles en navigateur.</li>
+  </ul>
+
+  <h2 id="b8">B8. Maintenance et évolutions</h2>
+  <ul class="clean">
+    <li><b>Corrections</b> : anomalies constatées par le maître d’ouvrage pendant la période d’accompagnement.</li>
+    <li><b>Exploitation courante</b> : procédure décrite au B6 et dans <code>README_DEPLOIEMENT.md</code>.</li>
+    <li><b>Évolutions envisagées</b> : authentification renforcée de la console, persistance serveur de l’état, tests de bout en bout, mode totalement hors-ligne, statistiques et archivage par édition, unification des traductions AR/FR.</li>
+    <li><b>Support</b> : contacter le développeur pour toute intervention sur le serveur ou l’application.</li>
+  </ul>
+
+</div>
+
+<div class="page break-before">
+
+  <div class="part-head" id="reception"><span class="n">C</span><b>Réception</b><span>MAÎTRE D’OUVRAGE</span></div>
+
+  <h2 style="margin-top:18px">Procès-verbal de réception</h2>
+  <p class="lead">Référence : WZ-BS-2026-001 · Version examinée : 1.0 · Date de la séance : ______________</p>
+
+  <p>Le maître d’ouvrage, la <b>Direction de la Bibliothèque publique de Saïda</b>, représentée par <b>______________________________</b>, après examen du dossier de livraison et démonstration de la plateforme WANZAR ASSISTANT v4.1, constate les éléments suivants :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:52%">Point de contrôle</th><th>Conforme</th><th>Réserve</th><th>Non conforme</th></tr></thead>
+      <tbody>
+        <tr><td>1. Chargement des quatre interfaces (console, écran, tablette, vote)</td><td></td><td></td><td></td></tr>
+        <tr><td>2. Réception d’un buzz avec la bonne équipe</td><td></td><td></td><td></td></tr>
+        <tr><td>3. Calcul des points, pénalités et multiplicateurs</td><td></td><td></td><td></td></tr>
+        <tr><td>4. Neutralisation des appuis falsifiés ou en double</td><td></td><td></td><td></td></tr>
+        <tr><td>5. Ouverture, fermeture et comptage du vote public</td><td></td><td></td><td></td></tr>
+        <tr><td>6. Protection de l’API d’administration</td><td></td><td></td><td></td></tr>
+        <tr><td>7. Suite de tests du serveur intégralement réussie</td><td></td><td></td><td></td></tr>
+        <tr><td>8. Affichage arabe RTL et français LTR</td><td></td><td></td><td></td></tr>
+        <tr><td>9. Impression du palmarès et des diplômes</td><td></td><td></td><td></td></tr>
+        <tr><td>10. Remise de la documentation et des supports</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Observations et réserves éventuelles</h3>
+  <div class="fillbox">(à compléter par le maître d’ouvrage)</div>
+
+  <h3>Décision</h3>
+  <ul class="choices">
+    <li>☐ Réception <b>sans réserve</b>.</li>
+    <li>☐ Réception <b>avec réserves</b> (détaillées ci-dessus : corrections à apporter).</li>
+    <li>☐ Réception <b>ajournée</b> (motifs : ______________________________).</li>
+  </ul>
+
+  <div class="signatures">
+    <div class="sign-box">
+      <b>Pour la Bibliothèque publique de Saïda</b>
+      <span>Nom et fonction :</span>
+      <span>Date :</span>
+      <span class="fill">Signature et cachet</span>
+    </div>
+    <div class="sign-box">
+      <b>Le développeur</b>
+      <span>Nom :</span>
+      <span>Date :</span>
+      <span class="fill">Signature</span>
+    </div>
+    <div class="sign-box">
+      <b>Coordinateur / Animateur</b>
+      <span>Nom et fonction :</span>
+      <span>Date :</span>
+      <span class="fill">Signature</span>
+    </div>
+  </div>
+
+  <h2 id="glossaire" style="margin-top:34px">Annexe · Glossaire</h2>
+  <dl class="gloss annex">
+    <dt>Buzzer</dt><dd>Système de pression sur tablette qui signale qu’une équipe souhaite répondre.</dd>
+    <dt>Console</dt><dd>Interface de l’animateur qui pilote la compétition.</dd>
+    <dt>Écran public</dt><dd>Affichage projeté au public : question, indices, chronomètre, classement.</dd>
+    <dt>Entracte</dt><dd>Pause entre les manches, avec compte à rebours et vote du public.</dd>
+    <dt>Jeton (token)</dt><dd>Code secret propre à chaque tablette d’équipe qui prouve son identité.</dd>
+    <dt>Joker</dt><dd>Bonus de ×2 sur une bonne réponse, utilisable une fois par équipe.</dd>
+    <dt>Mise (risk-it)</dt><dd>Choix ×1, ×2 ou ×3 qui multiplie les points de la question, ainsi que les pénalités.</dd>
+    <dt>PWA</dt><dd>Application web installable, avec mise en cache pour fonctionner partiellement hors-ligne.</dd>
+    <dt>RTL / LTR</dt><dd>Sens d’écriture de droite à gauche (arabe) ou de gauche à droite (français).</dd>
+    <dt>WebSocket</dt><dd>Canal de communication permanent entre le serveur et les terminaux.</dd>
+  </dl>
+
+  <h2 id="pieces">Annexe · Pièces jointes au dossier</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Pièce</th><th>Fichier</th></tr></thead>
+      <tbody>
+        <tr><td>Application</td><td><code>index.html</code> (+ <code>sw.js</code>, <code>manifest.webmanifest</code>, <code>icon.svg</code>)</td></tr>
+        <tr><td>Serveur</td><td><code>backend/main.py</code>, <code>render.yaml</code>, <code>Dockerfile</code>, <code>requirements.txt</code></td></tr>
+        <tr><td>Tests</td><td><code>tests/test_ws.py</code></td></tr>
+        <tr><td>Banques de questions</td><td><code>saida_2026_bank.json</code>, <code>saida_2026_sci_tech_bank.json</code></td></tr>
+        <tr><td>Support de révision</td><td><code>banque_questions_interactive.html</code></td></tr>
+        <tr><td>Explication du déroulé</td><td><code>deroulement_competition.html</code>, <code>deroulement_competition_ar.html</code></td></tr>
+        <tr><td>Démo vidéo</td><td><code>demo_deroulement_competition.mp4</code></td></tr>
+        <tr><td>Documentation détaillée</td><td><code>cahier_des_charges_et_rapport_technique_projet.html</code> (+ version arabe)</td></tr>
+        <tr><td>Déploiement</td><td><code>README_DEPLOIEMENT.md</code>, <code>vercel.json</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-foot">
+    <span>WANZAR ASSISTANT v4.1 · SAÏDA 2026/2027</span>
+    <span>Dossier de livraison WZ-BS-2026-001 · v1.0 · Décembre 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>

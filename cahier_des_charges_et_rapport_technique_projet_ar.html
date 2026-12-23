@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وزّار · دفتر الشروط والتقرير التقني للمشروع</title>
+<meta name="description" content="دفتر شروط وتقرير تقني لمشروع WANZAR ASSISTANT v4.1: لوحة المنشّط، الشاشة العامة، لوحات الفرق، الخادم الفوري، PWA والنشر.">
+<style>
+:root{
+  --bg:#071320;
+  --bg2:#0a1c30;
+  --surface:rgba(15,42,75,.55);
+  --surface2:rgba(9,26,50,.72);
+  --line:rgba(148,197,255,.18);
+  --gold:#e7b95b;
+  --gold-soft:#f7dca2;
+  --turq:#19b9b2;
+  --turq2:#61e6de;
+  --ink:#eaf3ff;
+  --muted:#9db4d0;
+  --green:#35e4a2;
+  --red:#ef5965;
+  --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 12% -10%,rgba(25,185,178,.15),transparent 60%),
+    radial-gradient(1000px 520px at 92% 0%,rgba(231,185,91,.10),transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+  background-attachment:fixed;
+  line-height:1.8;
+}
+.bg-zellige{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20fill='none'%20stroke='%23e7b95b'%20stroke-opacity='0.10'%3E%3Cpath%20d='M48%208%2055%2030%2077%2023%2062%2048%2077%2073%2055%2066%2048%2088%2041%2066%2019%2073%2034%2048%2019%2023%2041%2030Z'/%3E%3Ccircle%20cx='48'%20cy='48'%20r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;
+}
+.shell{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:24px 18px 80px}
+
+h1,h2,.part-title,.sec-title{font-family:"Amiri","Scheherazade New","Arabic Typesetting","Traditional Arabic","Segoe UI",serif}
+
+.hero{padding:12px 0 26px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.brand .mark{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--gold);
+  border:1px solid rgba(231,185,91,.45);
+  background:linear-gradient(145deg,rgba(231,185,91,.18),rgba(25,185,178,.12));
+}
+.brand b{color:var(--ink);letter-spacing:0}
+.brand .year{border:1px solid rgba(231,185,91,.35);border-radius:999px;padding:3px 10px;color:var(--gold-soft);background:rgba(231,185,91,.08);font-size:.68rem}
+h1{
+  font-weight:700;margin:18px 0 6px;
+  font-size:clamp(1.8rem,4vw,3rem);line-height:1.5;padding-bottom:.12em;
+  background:linear-gradient(90deg,#f7dca2,#7ff0e8 55%,#cfe0ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.subtitle{color:var(--muted);margin:0;max-width:85ch;font-size:.98rem;line-height:1.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-size:.72rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(148,163,184,.08);color:var(--muted)}
+.pill.ok{color:#8defc4;border-color:rgba(53,228,162,.4);background:rgba(53,228,162,.08)}
+.pill.gold{color:var(--gold-soft);border-color:rgba(231,185,91,.4);background:rgba(231,185,91,.08)}
+.pill.turq{color:var(--turq2);border-color:rgba(25,185,178,.4);background:rgba(25,185,178,.08)}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start;margin-top:26px}
+.toc{
+  position:sticky;top:20px;border:1px solid var(--line);border-radius:16px;
+  background:var(--surface2);padding:16px;font-size:.8rem;max-height:calc(100vh - 40px);overflow:auto;
+}
+.toc h2{font-size:.72rem;color:var(--gold);margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc a{color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:8px;display:block;transition:all .15s}
+.toc a:hover{color:var(--ink);background:rgba(148,197,255,.08)}
+.toc .part{color:var(--turq2);font-weight:800;margin-top:10px;font-size:.72rem}
+.toc .part:first-child{margin-top:0}
+.toc .sub{padding-inline-start:16px}
+
+main{padding-bottom:30px}
+.part-title{margin:34px 0 6px;font-size:1.9rem;color:var(--gold-soft);border-bottom:1px solid var(--line);padding-bottom:10px}
+.part-title:first-child{margin-top:0}
+.part-kicker{font-size:.74rem;color:var(--turq2);margin:0}
+section.card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:22px;margin-top:18px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+h2{font-size:1.3rem;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{font-size:.72rem;color:var(--gold);border:1px solid rgba(231,185,91,.4);border-radius:999px;padding:2px 9px;font-family:"Segoe UI",sans-serif;font-weight:700}
+h3{font-size:.98rem;margin:22px 0 8px;color:var(--turq2)}
+p{margin:8px 0}
+.lede{color:var(--muted);margin:2px 0 12px;font-size:.9rem}
+ul.clean{margin:8px 0;padding:0;list-style:none}
+ul.clean li{position:relative;padding-inline-start:20px;margin:6px 0;font-size:.9rem;color:#cfe0f5}
+ul.clean li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--turq),var(--gold));transform:rotate(45deg)}
+ol.num{margin:8px 0;padding-inline-start:20px;font-size:.9rem;color:#cfe0f5}
+ol.num li{margin:6px 0}
+b{color:var(--ink)}
+a{color:var(--turq2)}
+code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:.82em}
+code{background:rgba(148,197,255,.10);border:1px solid rgba(148,197,255,.16);border-radius:6px;padding:1px 6px;color:#cdeaff}
+pre{
+  direction:ltr;text-align:left;
+  background:#04101d;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;
+  font-family:Consolas,"Cascadia Mono",monospace;font-size:.8rem;line-height:1.6;color:#cdeaff;margin:12px 0;
+}
+pre .c{color:#5b7893}
+pre .k{color:#f7dca2}
+pre .s{color:#7ff0e8}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.82rem;line-height:1.7}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold-soft);font-size:.72rem;background:rgba(231,185,91,.06);border-bottom-color:rgba(231,185,91,.3)}
+td b{color:var(--ink)}
+tbody tr:hover{background:rgba(148,197,255,.04)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{margin:0}
+.table-wrap th:first-child,.table-wrap td:first-child{padding-inline-start:14px}
+.table-wrap th:last-child,.table-wrap td:last-child{padding-inline-end:14px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border:1px solid var(--line);border-radius:14px;background:rgba(9,26,50,.55);padding:14px}
+.tile b{display:block;font-size:.88rem;margin-bottom:4px}
+.tile span{font-size:.8rem;color:var(--muted);line-height:1.7}
+.tile .big{font-size:1.5rem;font-weight:800;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+
+.callout{border:1px solid rgba(25,185,178,.4);background:rgba(25,185,178,.08);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:.86rem}
+.callout.gold{border-color:rgba(231,185,91,.45);background:rgba(231,185,91,.07)}
+.callout.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.callout b{color:var(--gold-soft)}
+
+.badge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.ok{color:#8defc4;border-color:rgba(53,228,162,.45);background:rgba(53,228,162,.1)}
+.badge.p1{color:#fca5a5;border-color:rgba(239,89,101,.45);background:rgba(239,89,101,.1)}
+.badge.p2{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+.badge.p3{color:var(--muted)}
+
+.layers{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.layer{
+  border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.82rem;
+  background:linear-gradient(90deg,rgba(25,185,178,.12),rgba(9,26,50,.55));
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.layer b{color:var(--gold-soft)}
+.layer span{color:var(--muted)}
+.arrow{text-align:center;color:var(--muted);font-size:.8rem;line-height:1}
+
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:12px 0}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.84rem;color:#cfe0f5}
+.check i{
+  flex:0 0 auto;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;margin-top:3px;
+  background:rgba(53,228,162,.15);border:1px solid rgba(53,228,162,.5);color:#8defc4;font-style:normal;font-size:.7rem;font-weight:900;
+}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(9,26,50,.55);text-align:center}
+.kpi b{display:block;font-size:1.5rem;color:var(--turq2);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--muted)}
+
+.files{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.file{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.82rem;background:rgba(9,26,50,.45);flex-wrap:wrap}
+.file .ext{font-size:.62rem;font-weight:800;color:#241a08;background:linear-gradient(135deg,#f7dca2,#e7b95b);border-radius:6px;padding:2px 7px}
+.file span{color:var(--muted)}
+
+.doc-footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;text-align:center;color:var(--muted);font-size:.72rem}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(9,26,50,.65);color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;
+  padding:8px 14px;cursor:pointer;transition:all .15s;text-decoration:none;
+}
+.btn:hover{border-color:rgba(148,197,255,.45);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,#f7dca2,#e7b95b);color:#241a08;border:0}
+.btn .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none}
+  .grid2,.grid3,.checklist{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media print{
+  :root{--ink:#111;--muted:#444;--line:#ccc;--gold:#8a6500;--gold-soft:#6b4e00;--turq2:#005f5a;--surface:#fff;--surface2:#fff}
+  body{background:#fff;color:#111}
+  .bg-zellige,.toc,.toolbar,.hero .meta{display:none!important}
+  .shell{max-width:none;padding:0}
+  .layout{display:block;margin-top:0}
+  section.card{border:1px solid #ccc;box-shadow:none;background:#fff;break-inside:avoid-page;margin-top:14px;padding:16px}
+  h1{background:none;color:#111;-webkit-text-fill-color:#111}
+  .part-title{color:#111;border-color:#999}
+  th{background:#f2f2f2;color:#111}
+  pre{background:#f7f7f7;color:#111;border-color:#ccc}
+  pre .k,pre .s,pre .c{color:#111}
+  a{color:#111}
+  .badge,th,td,.tile,.kpi,.layer,.check i,.pill{border-color:#bbb;color:#111}
+  .callout{background:#f7f7f7;border-color:#bbb;color:#111}
+  .part-title{break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="bg-zellige" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <header class="hero">
+    <div class="brand">
+      <span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7.5" y="7.5" width="9" height="9"/><rect x="7.5" y="7.5" width="9" height="9" transform="rotate(45 12 12)"/></svg></span>
+      <b>WANZAR</b>
+      <span>توثيق المشروع</span>
+      <span class="year">سعيدة · 2026/2027</span>
+    </div>
+    <h1>دفتر الشروط والتقرير التقني للمشروع</h1>
+    <p class="subtitle">منصة المسابقة بين المكتبات <b>WANZAR ASSISTANT v4.1</b>: لوحة المنشّط، الشاشة العامة، لوحات الفرق، تصويت الجمهور والخادم الفوري. وثيقة أُعدّت انطلاقاً من الشيفرة المسلّمة (<code>index.html</code>، <code>backend/</code>، <code>tests/</code>، PWA وملفات النشر).</p>
+    <div class="meta">
+      <span class="pill gold">الوثيقة v1.0</span>
+      <span class="pill">ديسمبر 2026</span>
+      <span class="pill turq">المشروع: وزّار</span>
+      <span class="pill">المؤلف: فريق وزّار</span>
+      <span class="pill ok">الحالة: مسلّمة ومُتحقَّق منها</span>
+    </div>
+    <div class="toolbar">
+      <a class="btn" href="#part-cdc">دفتر الشروط</a>
+      <a class="btn" href="#part-rt">التقرير التقني</a>
+      <button type="button" class="btn gold" onclick="window.print()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+        طباعة / PDF
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="الفهرس">
+      <h2>الفهرس</h2>
+      <ol>
+        <li class="part">الجزء 1 · دفتر الشروط</li>
+        <li class="sub"><a href="#cdc-1">1. السياق والموضوع</a></li>
+        <li class="sub"><a href="#cdc-2">2. الأهداف</a></li>
+        <li class="sub"><a href="#cdc-3">3. الأطراف والأدوار</a></li>
+        <li class="sub"><a href="#cdc-4">4. النطاق</a></li>
+        <li class="sub"><a href="#cdc-5">5. المتطلبات الوظيفية</a></li>
+        <li class="sub"><a href="#cdc-6">6. المحتوى والبيانات</a></li>
+        <li class="sub"><a href="#cdc-7">7. المتطلبات غير الوظيفية</a></li>
+        <li class="sub"><a href="#cdc-8">8. القيود</a></li>
+        <li class="sub"><a href="#cdc-9">9. معايير القبول</a></li>
+        <li class="sub"><a href="#cdc-10">10. المخرجات</a></li>
+        <li class="part">الجزء 2 · التقرير التقني</li>
+        <li class="sub"><a href="#rt-1">1. الملخص والأرقام المفتاحية</a></li>
+        <li class="sub"><a href="#rt-2">2. البنية المعمارية العامة</a></li>
+        <li class="sub"><a href="#rt-3">3. الواجهة الأمامية</a></li>
+        <li class="sub"><a href="#rt-4">4. الخادم الخلفي</a></li>
+        <li class="sub"><a href="#rt-5">5. بروتوكول الزمن الحقيقي</a></li>
+        <li class="sub"><a href="#rt-6">6. البيانات وبنك الأسئلة</a></li>
+        <li class="sub"><a href="#rt-7">7. الأمن</a></li>
+        <li class="sub"><a href="#rt-8">8. PWA والنشر</a></li>
+        <li class="sub"><a href="#rt-9">9. الاختبارات والجودة</a></li>
+        <li class="sub"><a href="#rt-10">10. النتائج</a></li>
+        <li class="sub"><a href="#rt-11">11. الحدود المعروفة</a></li>
+        <li class="sub"><a href="#rt-12">12. التطورات الممكنة</a></li>
+        <li class="sub"><a href="#rt-13">13. الصيانة والتشغيل</a></li>
+      </ol>
+    </aside>
+
+    <main>
+
+      <p class="part-kicker" id="part-cdc">الجزء 1</p>
+      <h2 class="part-title">دفتر الشروط</h2>
+
+      <section class="card" id="cdc-1">
+        <h2><span class="num">1</span>السياق والموضوع</h2>
+        <p class="lede">المسابقة، المنصة، وهذه الوثيقة.</p>
+        <p><b>WANZAR ASSISTANT</b> هي المنصة التي تدير المسابقة بين مكتبات سعيدة (نسخة 2026/2027). تجمع في نظام واحد: <b>لوحة المنشّط</b>، <b>شاشة عامة</b> تُعرض، <b>لوحات ضغط</b> لستة فرق من المكتبات، <b>تصويت الجمهور</b> برمز QR، <b>مساعد صوتي ذكي</b> و<b>خادم فوري</b> للربط والأمان.</p>
+        <p>تصوغ هذه الوثيقة من جهة متطلبات المشروع (دفتر الشروط)، ومن جهة أخرى الحل التقني المسلَّم فعلاً في النسخة 4.1 والتحققات المنجزة (التقرير التقني). وهي تكمل <code>README_DEPLOIEMENT.md</code> وتغطي كل مكونات المستودع.</p>
+        <div class="callout gold"><b>المرجع.</b> الأرقام المذكورة (233 سؤالاً مدمجاً، 6 جولات، 10 أنواع أسئلة، 9 اختبارات خادم…) مصدرها الشيفرة وملفات هذا المستودع في النسخة <b>v4.1</b>.</div>
+      </section>
+
+      <section class="card" id="cdc-2">
+        <h2><span class="num">2</span>الأهداف</h2>
+        <ul class="clean">
+          <li><b>إدارة مسابقة مباشرة</b>: الأسئلة، الأدلة، المؤقت، الجرس، النقاط، المضاعفات، الاستراحة، الترتيب النهائي.</li>
+          <li><b>مزامنة الشاشة العامة</b> مع لوحة المنشّط في الزمن الحقيقي.</li>
+          <li><b>ضمان عدالة الجرس</b> بين الفرق (ضد الغش، زمن الاستجابة، الهوية بالرمز).</li>
+          <li><b>إشراك الجمهور</b> بتصويت بسيط، دون جمع بيانات شخصية.</li>
+          <li><b>توفير بنك أسئلة غني ومتحرك</b> (ألغاز، صور، أصوات، خرائط 3D…) ومساعد ذكي يساند المنشّط.</li>
+          <li><b>ثنائية اللغة عربي/فرنسي</b> (الواجهة افتراضياً بالعربية باتجاه RTL، والفرنسية كاملة).</li>
+          <li><b>العمل كتطبيق PWA</b> على اللوح، مع تخزين الهيكل في الذاكرة المؤقتة للقاعة.</li>
+          <li><b>أن تكون أيضاً دعماً تعليمياً</b>: شرح سير المسابقة (تطبيق عرض FR/AR مسلَّم بشكل منفصل).</li>
+        </ul>
+        <div class="grid3">
+          <div class="tile"><b>الموثوقية في القاعة</b><span>إعادة اتصال، نسخ احتياطي محلي، وضع التجربة.</span></div>
+          <div class="tile"><b>العدالة الرياضية</b><span>ضغطة واحدة لكل فريق، أزمنة معقولة، قياس التأخير.</span></div>
+          <div class="tile"><b>إتاحة للجمهور</b><span>عرض كبير، حركات، ترجمة AR/FR.</span></div>
+        </div>
+      </section>
+
+      <section class="card" id="cdc-3">
+        <h2><span class="num">3</span>الأطراف والأدوار</h2>
+        <p class="lede">خمسة أنماط استخدام، وتطبيق واحد.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الفاعل</th><th>الواجهة</th><th>المسؤوليات</th></tr></thead>
+            <tbody>
+              <tr><td><b>المنشّط</b></td><td>اللوحة <code>?view=console</code></td><td>يختار الأسئلة، يفتح الجرس، يعتمد الإجابات، يمنح النقاط والمضاعفات، يدير الاستراحة والترتيب النهائي.</td></tr>
+              <tr><td><b>الشاشة العامة</b></td><td><code>?view=display</code></td><td>تعرض السؤال، الأدلة، المؤقت، الترتيب، الاستراحة، الحركات المسرحية والتصويت.</td></tr>
+              <tr><td><b>الفرق</b></td><td><code>?view=team</code> (رابط موقَّع)</td><td>تضغط الجرس من لوحها، ترى نقاطها وحالتها، ترسل تفاعلات.</td></tr>
+              <tr><td><b>الجمهور</b></td><td><code>?view=vote</code> (QR)</td><td>يصوّت لفريقه المفضل أثناء الاستراحة.</td></tr>
+              <tr><td><b>المنظّم / الإدارة</b></td><td>واجهة REST <code>/api/*</code></td><td>يدير الفرق والمسابقات والأسئلة والسجلات والإعدادات بمفتاح الإدارة.</td></tr>
+              <tr><td><b>الخادم</b></td><td><code>backend/</code></td><td>ربط WebSocket، أمان الغرف، حفظ اختياري، تصويت الجمهور.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="cdc-4">
+        <h2><span class="num">4</span>النطاق</h2>
+        <div class="grid2">
+          <div class="tile"><b>المشمول</b><span>لوحة المنشّط، الشاشة العامة، لوحة الفريق، تصويت الجمهور · الخادم الفوري وواجهة REST · بنك الأسئلة والأنواع المتحركة · المساعد الذكي · PWA · النشر على Vercel/Render · اختبارات الخادم · التوثيق وتطبيقات شرح سير المسابقة.</span></div>
+          <div class="tile"><b>غير المشمول</b><span>حسابات المستخدمين والدفع · تطبيق جوال أصلي · أرشفة طويلة الأمد للنتائج · إنتاج الوسائط (صور/أصوات) · توفير اتصال إنترنت في القاعة.</span></div>
+        </div>
+        <p>المنصة أداة تنشيط وربط: المسابقة نفسها يقودها المنشّط من متصفحه.</p>
+      </section>
+
+      <section class="card" id="cdc-5">
+        <h2><span class="num">5</span>المتطلبات الوظيفية</h2>
+        <p class="lede">الأولويات: P1 لا بدّ منه · P2 مهم · P3 راحة. الحالة عند نهاية المشروع.</p>
+
+        <h3>أ · إدارة المسابقة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعرّف</th><th>المتطلب</th><th>الأولوية</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>EF-C01</td><td>ست جولات مرتبة: الافتتاح ← الإحماء ← ثلاثة أدلة ← التحدي البصري ← سؤال الحسم ← الختام</td><td><span class="badge p1">P1</span></td><td>شريط الجولات يتبع الترتيب ويمكن للمنشّط الانتقال بينها.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C02</td><td>اختيار الأسئلة حسب الجولة والفئة، ومتابعة الأسئلة المستعملة</td><td><span class="badge p1">P1</span></td><td>السؤال المستعمل لم يعد يُقترح؛ مرشّح الفئة يُطبَّق.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C03</td><td>منح النقاط: اعتماد، رفض مع عقوبة، تعديلات ±5، تراجع</td><td><span class="badge p1">P1</span></td><td>نقاط الفريق تُحدَّث وتُسجَّل عند كل إجراء.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C04</td><td>المضاعفات: جوكر ×2، مخاطرة ×1/×2/×3، سلسلة 2<sup>n</sup>، +15 ث للمؤقت</td><td><span class="badge p1">P1</span></td><td>الكسب المعروض يعكس المضاعفات؛ وتُستهلك أو تُصفَّر بعد السؤال.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C05</td><td>مؤقت السؤال والمؤقت العام للمسابقة</td><td><span class="badge p1">P1</span></td><td>تشغيل، إيقاف، تصفير، وعرض على الشاشة العامة.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C06</td><td>ترتيب مباشر وشارات (أسرع إصبع، بدون خطأ، عودة قوية)</td><td><span class="badge p2">P2</span></td><td>الترتيب المرتَّب ظاهر على اللوحة والشاشة العامة؛ الشارات تظهر حسب الأداء.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C07</td><td>استراحة مع عدّ تنازلي معروض</td><td><span class="badge p2">P2</span></td><td>تشغيل/إيقاف من المنشّط؛ الشاشة العامة تعرض الوقت المتبقي.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-C08</td><td>الترتيب النهائي، شهادات قابلة للطباعة، وشارة النهاية</td><td><span class="badge p2">P2</span></td><td>المنصة تُولَّد من النقاط؛ الشهادات تُطبع PDF.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>ب · الجرس واللوحات</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعرّف</th><th>المتطلب</th><th>الأولوية</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>EF-B01</td><td>فتح/إغلاق الجرس وأول ضغطة تفوز</td><td><span class="badge p1">P1</span></td><td>ترتيب الضغطات يُعرض؛ المنشّط يقفل الجرس أو يعيد فتحه.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-B02</td><td>ضغطة واحدة لكل فريق في كل فتحة، ونافذة جمع الضغطات</td><td><span class="badge p1">P1</span></td><td>الضغطة الثانية للفريق نفسه في الفتحة نفسها تُتجاهل.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-B03</td><td>ضد الغش: زمن رد فعل أدنى ومحدود من الخادم، وتعليم «مشبوه»</td><td><span class="badge p1">P1</span></td><td>ضغطة 0 مللي ثانية أو أطول من الزمن الفعلي على الخادم تُصحَّح وتُعلَّم.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-B04</td><td>قياس التأخير لكل فريق وتنعيمه (EMA)</td><td><span class="badge p2">P2</span></td><td>زمن الاستجابة يُعرض على اللوحة؛ القيم الشاذة تُتجاهل.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-B05</td><td>وضع اختبار الجرس وإعادة الاتصال التلقائية</td><td><span class="badge p2">P2</span></td><td>يمكن للفرق التجربة؛ اللوحات تعيد الاتصال دون تدخل.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-B06</td><td>تفاعلات الفرق برموز تعبيرية (قائمة بيضاء)</td><td><span class="badge p3">P3</span></td><td>تُنقل فقط الرموز المسموح بها إلى المنشّط.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>ج · العرض العام والمحتوى</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعرّف</th><th>المتطلب</th><th>الأولوية</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>EF-D01</td><td>عرض عام متزامن مع اللوحة</td><td><span class="badge p1">P1</span></td><td>كل إجراء للمنشّط يظهر على الشاشة العامة المفتوحة محلياً أو على جهاز آخر.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-D02</td><td>كشف الأدلة واحداً بعد واحد مع قيمة تنازلية (30/20/10)</td><td><span class="badge p1">P1</span></td><td>عدد الأدلة المعروضة يوافق القيمة المعلنة.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-D03</td><td>الإخراج المسرحي: سمة الزليج، الستارة، الورق الاحتفالي، وضع المدرجات، مؤثرات 3D</td><td><span class="badge p2">P2</span></td><td>الحركات تُعطَّل بإعداد «الإخراج» أو «تقليل الحركة».</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-D04</td><td>واجهة ثنائية اللغة عربي/فرنسي، RTL، ترجمة</td><td><span class="badge p1">P1</span></td><td>اللغة تُغيَّر فوراً؛ العرض العربي من اليمين إلى اليسار.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-D05</td><td>10 أنواع أسئلة متحركة (QCM 3D، لغز، كلمة مخفية، تسلسل زمني، صحيح/خطأ، صوت، ربط، خريطة 3D، مجسم 3D، عدّ تنازلي)</td><td><span class="badge p2">P2</span></td><td>لكل نوع عرضه ومساعدته السياقية.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-D06</td><td>صور وأصوات الأسئلة تُقدَّم محلياً (<code>camera/</code>)</td><td><span class="badge p2">P2</span></td><td>لا تعتمد صورة سؤال على رابط خارجي.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>د · الجمهور والذكاء الاصطناعي والتشغيل</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعرّف</th><th>المتطلب</th><th>الأولوية</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>EF-P01</td><td>فتح وإغلاق تصويت الجمهور من منشّط الغرفة</td><td><span class="badge p2">P2</span></td><td>مفتاح غرفة غير صالح يُرفض (403)؛ غرفة مجهولة تُرجع تصويتاً مغلقاً.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-P02</td><td>التصويت لكل فريق عبر رمز QR والنتائج معروضة</td><td><span class="badge p2">P2</span></td><td>الأصوات تتراكم لكل فريق؛ التصويت بعد الإغلاق يُرفض (409).</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-A01</td><td>المساعد الصوتي WANZAR (Gemini Live) عند الطلب</td><td><span class="badge p2">P2</span></td><td>زر الدوك يشغّل/يوقف المساعد؛ المفتاح يُخزَّن محلياً.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-A02</td><td>قراءة الأسئلة، التعليق على النتائج، والتحقق من إجابة فريق</td><td><span class="badge p3">P3</span></td><td>الإجراءات تعمل بمفتاح Gemini المضبوط؛ وبدونه تدعو الواجهة إلى إدخاله.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-X01</td><td>PWA قابلة للتثبيت مع هيكل يعمل دون اتصال</td><td><span class="badge p2">P2</span></td><td>خدمة العمل تحفظ التطبيق والموارد الخارجية التي شوهدت من قبل.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-X02</td><td>نسخ احتياطي تلقائي محلي وتصدير/استيراد JSON</td><td><span class="badge p2">P2</span></td><td>نسخة تُحفظ كل 60 ثانية؛ التصدير والاستعادة يعملان.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-X03</td><td>روابط الشاشة واللوحات تُولَّد من اللوحة</td><td><span class="badge p1">P1</span></td><td>لكل فريق رابط فريد قابل للنسخ مع رمزه.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+              <tr><td>EF-X04</td><td>وضع التجربة: لا يُرسل شيء إلى الشاشات أو اللوحات</td><td><span class="badge p2">P2</span></td><td>في وضع التجربة تبقى الإجراءات محلية في اللوحة.</td><td><span class="badge ok">مسلَّم</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="cdc-6">
+        <h2><span class="num">6</span>المحتوى والبيانات</h2>
+        <p class="lede">المحتوى الحقيقي للمسابقة كما هو مضبوط في التطبيق.</p>
+        <h3>6.1 الجولات والسلّم</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الجولة</th><th>الاسم الفرنسي</th><th>المبدأ</th><th>النقاط</th></tr></thead>
+            <tbody>
+              <tr><td><b>الافتتاح</b></td><td>Ouverture</td><td>تقديم، قواعد، تهيئة.</td><td>0</td></tr>
+              <tr><td><b>الإحماء</b></td><td>Échauffement</td><td>أسئلة سريعة، أول ضغطة تفوز.</td><td>10 / إجابة صحيحة</td></tr>
+              <tr><td><b>ثلاثة أدلة</b></td><td>Trois indices</td><td>لغز يُكشف دليلاً بعد دليل.</td><td>30 / 20 / 10</td></tr>
+              <tr><td><b>التحدي البصري</b></td><td>Défi caméra</td><td>ملاحظة صورة ثم الضغط.</td><td>15</td></tr>
+              <tr><td><b>سؤال الحسم</b></td><td>Départage</td><td>سؤال حاسم عند التعادل.</td><td>25</td></tr>
+              <tr><td><b>الختام</b></td><td>Clôture</td><td>الترتيب النهائي، الشهادات، شارة النهاية.</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>الاستراحة وقت توقف (بدون نقاط) بين الجولات، مع عدّ تنازلي عام وتصويت.</p>
+
+        <h3>6.2 الفرق وبنك الأسئلة</h3>
+        <div class="grid3">
+          <div class="tile"><b>6 فرق افتراضية</b><span>مكتبات سعيدة، عين السلطان، يوب، الدوي ثابت، سيدي بوبكر والمعمورة؛ لكل فريق رمز خاص.</span></div>
+          <div class="tile"><b>233 سؤالاً مدمجاً</b><span>البنك المُثرى المضمَّن في <code>index.html</code> (ENRICHED_BANK).</span></div>
+          <div class="tile"><b>81 سؤالاً في بنكي JSON</b><span><code>saida_2026_bank.json</code> (36) و<code>saida_2026_sci_tech_bank.json</code> (45)، قابلان للاستيراد.</span></div>
+        </div>
+        <p>يتبع كل سؤال المخطط <code>round, category, question, answer, clue1…3, points, note, image, group</code> مع نوع اختياري ووسائط محلية. يُتحقَّق من البنك عند التحميل: تُرفض المدخلات بلا سؤال أو جواب، وتُستبدل الصور الناقصة بصورة مولَّدة، وتُحذف المجموعات القديمة.</p>
+
+        <h3>6.3 أنواع الأسئلة المتحركة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المفتاح</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td><code>qcm_3d</code></td><td>اختيار متعدد ببطاقات متحركة ثلاثية الأبعاد.</td></tr>
+              <tr><td><code>puzzle_image</code></td><td>صورة مقسّمة إلى قطع تُعاد تركيبها.</td></tr>
+              <tr><td><code>mot_cache</code></td><td>كلمة مخفية تُكشف حرفاً بحرف.</td></tr>
+              <tr><td><code>chronologie</code></td><td>ترتيب زمني للأحداث.</td></tr>
+              <tr><td><code>vrai_faux_duel</code></td><td>صحيح/خطأ ببوابات متحركة.</td></tr>
+              <tr><td><code>audio_devine</code></td><td>مقطع صوتي يُطلب التعرف عليه.</td></tr>
+              <tr><td><code>association</code></td><td>ربط عمودين (شخصية ↔ حدث…).</td></tr>
+              <tr><td><code>carte_3d</code></td><td>طيران كاميرا نحو موقع؛ تحديد الولاية أو المدينة أو المعلم.</td></tr>
+              <tr><td><code>objet_3d</code></td><td>جسم أو معلم يدور مع كشف تدريجي.</td></tr>
+              <tr><td><code>compte_a_rebours_dramatique</code></td><td>حلقة 3D، تسارع صوتي، ونبض في الثواني الثلاث الأخيرة.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.4 التخزين المحلي</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المفتاح</th><th>المحتوى</th></tr></thead>
+            <tbody>
+              <tr><td><code>wanzar2_state</code></td><td>حالة المسابقة (الفرق، الجولة، السؤال الجاري، السجل…).</td></tr>
+              <tr><td><code>wanzar2_cfg</code></td><td>الإعدادات (اللغة، السمة، Jitsi، نموذج الذكاء الاصطناعي، إعدادات العرض).</td></tr>
+              <tr><td><code>wanzar41_bank_v42</code></td><td>بنك الأسئلة النشط.</td></tr>
+              <tr><td><code>wanzar2_host_key</code> / <code>wanzar2_host_id</code></td><td>المفتاح السري للمنشّط ومعرّف الغرفة.</td></tr>
+              <tr><td><code>wanzar40_autobackup</code></td><td>آخر نسخة احتياطية تلقائية.</td></tr>
+              <tr><td><code>gemini_api_key</code></td><td>مفتاح Gemini للمساعد (محلي في المتصفح).</td></tr>
+              <tr><td><code>wanzar_last_ps</code> (sessionStorage)</td><td>آخر حالة مستلمة، لاستئناف لوح الفريق.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="cdc-7">
+        <h2><span class="num">7</span>المتطلبات غير الوظيفية</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعرّف</th><th>المتطلب</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>ENF-01</td><td><b>الأداء</b></td><td>تطبيق ثابت يُقدَّم في ملف واحد؛ دون إطار عمل؛ إعادة اتصال بتراجع أسّي (2 ث ← 15 ث كحد أقصى).</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-02</td><td><b>الأمن</b></td><td>مفتاح المنشّط، رموز الفرق، مفتاح الإدارة، CORS، حدود الحجم ومقاومة الغش (التفصيل في التقرير §7).</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-03</td><td><b>التوافر</b></td><td>خدمة Render تعود بعد نوم؛ زر «إيقاظ» متاح في اللوحة.</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-04</td><td><b>التوافق</b></td><td>متصفحات حديثة على الحاسوب واللوح؛ PWA على HTTPS.</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-05</td><td><b>الإتاحة</b></td><td>وسوم ARIA على العناصر الحساسة، اختصارات لوحة المفاتيح (N، G، B، R، T، P، 1-7…)، إعدادات «تقليل الحركة».</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-06</td><td><b>ثنائية اللغة</b></td><td>العربية افتراضياً بالاتجاه RTL والفرنسية كاملة؛ تبديل فوري.</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-07</td><td><b>المرونة</b></td><td>الحالة محفوظة محلياً، نسخ تلقائي، إعادة اتصال اللوحات، تخزين الجلسة.</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-08</td><td><b>قابلية الصيانة</b></td><td>الواجهة ملف واحد مستقل؛ الخادم Python مقروء؛ اختبارات خادم آلية.</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+              <tr><td>ENF-09</td><td><b>الخصوصية</b></td><td>لا تُجمع بيانات شخصية؛ تصويت الجمهور في الذاكرة ويُحذف بعد 12 ساعة.</td><td><span class="badge ok">مُتحقَّق</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="cdc-8">
+        <h2><span class="num">8</span>القيود</h2>
+        <ul class="clean">
+          <li><b>HTTPS إلزامي</b> للوحات وPWA؛ في <code>file://</code> ينبّه التطبيق إلى ضرورة الاستضافة.</li>
+          <li><b>اعتمادات خارجية</b>: PeerJS (CDN unpkg)، خطوط Google، رمز QR (api.qrserver.com)، Jitsi Meet وGemini للوظائف الاختيارية.</li>
+          <li><b>الاستضافة</b>: الواجهة على Vercel والخادم FastAPI على Render (الخطة المجانية: نوم وبدء بارد).</li>
+          <li><b>العُدَد</b>: اللوحات مقدمة من المنظمين وتحت سيطرتهم؛ مقاومة الغش محدودة بالقياس على اللوح.</li>
+          <li><b>اللغات</b>: محتوى عربي وفرنسي؛ الواجهة افتراضياً بالعربية.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="cdc-9">
+        <h2><span class="num">9</span>معايير القبول</h2>
+        <p class="lede">يُقبل المشروع إذا تحققت كل النقاط التالية.</p>
+        <div class="checklist">
+          <div class="check"><i>✓</i><span>الواجهات الأربع (اللوحة، الشاشة، اللوح، التصويت) تُحمَّل وتتواصل.</span></div>
+          <div class="check"><i>✓</i><span>ضغطة الجرس تصل إلى المنشّط بهوية مستمدة من الرمز.</span></div>
+          <div class="check"><i>✓</i><span>النقاط والمضاعفات والعقوبات تُحسب بشكل صحيح.</span></div>
+          <div class="check"><i>✓</i><span>الضغطة المزوّرة (0 مللي ثانية، انتحال، تكرار) تُبطَل.</span></div>
+          <div class="check"><i>✓</i><span>تصويت الجمهور يُفتح ويُغلق وتُحصى الأصوات.</span></div>
+          <div class="check"><i>✓</i><span>واجهة REST ترفض الطلبات دون مفتاح الإدارة.</span></div>
+          <div class="check"><i>✓</i><span>مجموعة اختبارات الخادم تنجح كاملة.</span></div>
+          <div class="check"><i>✓</i><span>الواجهة والخادم صحيحان نحوياً.</span></div>
+          <div class="check"><i>✓</i><span>واجهة العربية تُعرض RTL والفرنسية LTR.</span></div>
+          <div class="check"><i>✓</i><span>PWA والنشر على Vercel/Render موثّقان ويعملان.</span></div>
+        </div>
+      </section>
+
+      <section class="card" id="cdc-10">
+        <h2><span class="num">10</span>المخرجات</h2>
+        <div class="files">
+          <div class="file"><span class="ext">HTML</span><b>index.html</b><span>التطبيق الكامل (اللوحة، الشاشة، اللوح، التصويت) + الأنماط والسكريبتات.</span></div>
+          <div class="file"><span class="ext">JS</span><b>sw.js</b> · <b>manifest.webmanifest</b> · <b>icon.svg</b><span>PWA وهيكل العمل دون اتصال.</span></div>
+          <div class="file"><span class="ext">PY</span><b>backend/main.py</b> · <b>render.yaml</b> · <b>Dockerfile</b> · <b>requirements.txt</b><span>خادم FastAPI الفوري والنشر على Render.</span></div>
+          <div class="file"><span class="ext">PY</span><b>tests/test_ws.py</b><span>9 اختبارات آلية للخادم.</span></div>
+          <div class="file"><span class="ext">JSON</span><b>saida_2026_bank.json</b> · <b>saida_2026_sci_tech_bank.json</b><span>بنكا الأسئلة (36 + 45).</span></div>
+          <div class="file"><span class="ext">HTML</span><b>banque_questions_interactive.html</b><span>أداة مراجعة مستقلة بنمط الاختيار من متعدد (نقرة على الجواب، نقاط، ملاحظات).</span></div>
+          <div class="file"><span class="ext">HTML</span><b>deroulement_competition.html</b> · <b>deroulement_competition_ar.html</b><span>تطبيقات شرح تفاعلي لسير المسابقة (FR/AR).</span></div>
+          <div class="file"><span class="ext">HTML</span><b>cahier_des_charges_et_rapport_technique_projet_ar.html</b><span>هذه الوثيقة (+ نسخة فرنسية، ووثائق تطبيق العرض).</span></div>
+          <div class="file"><span class="ext">MD</span><b>README_DEPLOIEMENT.md</b> · <b>vercel.json</b><span>توثيق النشر.</span></div>
+        </div>
+      </section>
+
+      <p class="part-kicker" id="part-rt" style="margin-top:44px;">الجزء 2</p>
+      <h2 class="part-title">التقرير التقني</h2>
+
+      <section class="card" id="rt-1">
+        <h2><span class="num">1</span>الملخص والأرقام المفتاحية</h2>
+        <p class="lede">ما هو مسلَّم فعلاً في WANZAR v4.1.</p>
+        <p>يتكوّن WANZAR ASSISTANT من <b>واجهة أمامية مستقلة</b> (ملف <code>index.html</code> واحد، 6 866 سطراً و774 كيلوبايت، دون خطوة بناء) و<b>خادم FastAPI</b> (<code>backend/main.py</code>، 742 سطراً) قابل للنشر على Render. تنشر لوحة المنشّط حالة المسابقة إلى الشاشة العامة واللوحات؛ ويعيد الخادم بثّ الرسائل، يتحقق من هوية اللوحات ويحدّ من أزمنة رد الفعل للجرس. كل ذلك ثنائي اللغة AR/FR، مغلَّف كـ PWA ومختبَر بمجموعة من 9 اختبارات خادم.</p>
+        <div class="kpis">
+          <div class="kpi"><b>6</b><span>جولات المسابقة</span></div>
+          <div class="kpi"><b>10</b><span>أنواع أسئلة متحركة</span></div>
+          <div class="kpi"><b>9/9</b><span>اختبارات خادم ناجحة</span></div>
+          <div class="kpi"><b>0</b><span>خطأ نحوي (واجهة/خادم)</span></div>
+        </div>
+        <div class="callout"><b>المبدأ الموجّه.</b> المسابقة تعيش في متصفح المنشّط؛ والخادم لا يفعل سوى ربط الرسائل وتأمينها. لذلك يبقى التطبيق قابلاً للاستخدام في وضع التجربة أو بشاشة محلية، حتى دون شبكة.</div>
+      </section>
+
+      <section class="card" id="rt-2">
+        <h2><span class="num">2</span>البنية المعمارية العامة</h2>
+        <p class="lede">ثلاث طبقات: العملاء، النقل، الخادم.</p>
+        <div class="layers">
+          <div class="layer"><b>العملاء</b><span>لوحة المنشّط · الشاشة العامة · لوحات الفرق · صفحة تصويت الجمهور</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer"><b>النقل</b><span>WebSocket (ربط Render) · <code>window.postMessage</code> للشاشة المحلية · PeerJS (بديل P2P)</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer"><b>الخادم</b><span>FastAPI · غرف فورية · واجهة REST · تصويت الجمهور · SQLAlchemy</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer"><b>التخزين</b><span>localStorage للمتصفح (حالة المسابقة) · SQLite/PostgreSQL (بيانات الواجهة)</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المكوّن</th><th>التقنية</th><th>الاستضافة</th><th>الدور</th></tr></thead>
+            <tbody>
+              <tr><td><b>الواجهة الأمامية</b></td><td>HTML + CSS + JavaScript أصلية (وحدة ES)</td><td>Vercel (ثابت)</td><td>الواجهات الأربع، العرض، الحالة، الحركات، الذكاء الاصطناعي.</td></tr>
+              <tr><td><b>الخادم الخلفي</b></td><td>Python 3.11/3.12 · FastAPI · Uvicorn</td><td>Render (خدمة ويب)</td><td>ربط WebSocket، الأمن، واجهة REST، التصويت.</td></tr>
+              <tr><td><b>قاعدة البيانات</b></td><td>SQLAlchemy · SQLite (افتراضي) أو PostgreSQL</td><td>Render / قرص محلي</td><td>الفرق، المسابقات، الأسئلة، السجلات، الإعدادات.</td></tr>
+              <tr><td><b>PWA</b></td><td>خدمة العمل + manifest</td><td>Vercel</td><td>تخزين الهيكل والموارد الخارجية التي شوهدت.</td></tr>
+              <tr><td><b>خدمات طرف ثالث</b></td><td>خطوط Google، PeerJS CDN، Gemini، Jitsi، QR server</td><td>خارجي</td><td>الخطوط، بديل P2P، المساعد الذكي، الاجتماع المرئي، رمز QR.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>عنوان الخادم</b>: <code>wss://wanzar-buzzer-be.onrender.com</code> افتراضياً، قابل للتغيير بمعامل الرابط <code>?ws=</code>. <b>معرّف الغرفة</b>: يُولَّد عند المنشّط (<code>wanzar-…</code>) ويُحفظ في متصفحه.</p>
+      </section>
+
+      <section class="card" id="rt-3">
+        <h2><span class="num">3</span>الواجهة الأمامية</h2>
+        <p class="lede">ملف واحد، أربع واجهات، حالة محلية.</p>
+        <h3>3.1 الواجهات</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الواجهة</th><th>المعامل</th><th>المحتوى</th></tr></thead>
+            <tbody>
+              <tr><td><b>اللوحة</b></td><td><code>?view=console</code> (افتراضي)</td><td>شريط الجولات، معاينة عامة، مسرح السؤال، النقاط، المساعد الذكي، الإعدادات (الفرق، Gemini، Jitsi، الصوت، العرض، الإخراج المسرحي، القواعد، البنك).</td></tr>
+              <tr><td><b>الشاشة العامة</b></td><td><code>?view=display</code></td><td>السؤال، الأدلة، المؤقت، الترتيب، الاستراحة، التصويت، الترتيب النهائي، الحركات.</td></tr>
+              <tr><td><b>لوح الفريق</b></td><td><code>?view=team&amp;host=…&amp;team=…&amp;k=…</code></td><td>زر الجرس، النقاط، حالة الضغط، الترتيب المصغّر، التفاعلات.</td></tr>
+              <tr><td><b>تصويت الجمهور</b></td><td><code>?view=vote&amp;room=…</code></td><td>اختيار الفريق المفضل أثناء الاستراحة.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>3.2 الحالة والحفظ</h3>
+        <p>حالة المسابقة (<code>S</code>) والإعدادات (<code>cfg</code>) كائنان JavaScript يُدمجان مع القيم الافتراضية، يُحمَّلان من <code>localStorage</code> ويُحفظان بعد كل إجراء. نسخة احتياطية تلقائية تعمل كل 60 ثانية. يُطبَّق عند التحميل إصلاح نصي (ترميز UTF-8/Windows-1252)، وتُتحقَّق بنوك الأسئلة وتُكمَّل وتُنقَّى تلقائياً.</p>
+        <h3>3.3 العرض والمزامنة</h3>
+        <ul class="clean">
+          <li><code>renderStage()</code> و<code>renderScores()</code> و<code>renderPublic()</code> تعيد بناء الواجهات من الحالة.</li>
+          <li><code>publish()</code> تنشر الحالة العامة (<code>buildPublic()</code>) عبر <code>postMessage</code> إلى نافذة العرض، واتصالات PeerJS، وWebSocket الخاص بالمضيف.</li>
+          <li>رموز الفرق تُضاف إلى رسالة الخادم (<code>reg</code>) لكنها <b>تُحذف</b> قبل بثّها إلى الشاشات واللوحات.</li>
+        </ul>
+        <h3>3.4 ثنائية اللغة</h3>
+        <p>قاموس <code>DICT</code> يحوي النصوص العربية والفرنسية؛ <code>trL(langue, clé)</code> يحلّ الترجمة و<code>tr()</code> يستعمل اللغة الحالية. العربية هي الافتراضية باتجاه RTL، والفرنسية كاملة. الترجمة المزدوجة اختيارية.</p>
+        <h3>3.5 الإخراج المسرحي والحركات</h3>
+        <p>محرك مؤثرات (<code>wzFx</code>) يحرّك الزليج، الورق الاحتفالي، الستارة، موجة المدرجات والكتاب 3D. إعدادات «كامل / مخفف / معطّل» و«الوضع الخفيف» و«وضع المدرجات» واحترام <code>prefers-reduced-motion</code> تتيح تعديل الشدة.</p>
+        <h3>3.6 المساعد الذكي</h3>
+        <p>يستعمل المساعد WANZAR نموذج Gemini Live (استيراد ديناميكي لـ <code>@google/genai</code> عبر esm.sh) والصوت الأصلي للنموذج المضبوط. يُدخل المنشّط المفتاح ويُخزَّن فقط في <code>localStorage</code>؛ لا يُبثّ ولا يُضمَّن في الحالة العامة. وبدون مفتاح تدعو الواجهة إلى ضبطه.</p>
+      </section>
+
+      <section class="card" id="rt-4">
+        <h2><span class="num">4</span>الخادم الخلفي</h2>
+        <p class="lede">FastAPI 4.1.0: ربط، أمان، واجهة، وتصويت.</p>
+        <h3>4.1 بنية الخدمة</h3>
+        <ul class="clean">
+          <li><b>التطبيق</b> <code>FastAPI(title="WANZAR API", version="4.1.0")</code> مع وسيط CORS وحاجز الإدارة.</li>
+          <li><b>نماذج SQLAlchemy</b>: <code>Team</code>، <code>Competition</code>، <code>Question</code>، <code>LogEntry</code>، <code>Setting</code>؛ قاعدة SQLite افتراضياً وPostgreSQL مدعومة.</li>
+          <li><b>مدير الغرف</b> <code>WSManager</code>: العملاء حسب الغرفة والدور (المضيف، الشاشة، الفريق)، البثّ، الإرسال المستهدف، الحضور، والحذف بعد 12 ساعة.</li>
+          <li><b>بيانات الغرفة</b> <code>RoomMeta</code>: مفتاح المضيف، رموز الفرق، فتحة الجرس الحالية، الفرق التي ضغطت، أزمنة التأخير المنعَّمة.</li>
+        </ul>
+        <h3>4.2 معاملات الأمان (القيم الافتراضية)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعامل</th><th>المتغير</th><th>الافتراضي</th><th>الدور</th></tr></thead>
+            <tbody>
+              <tr><td>أدنى زمن رد فعل</td><td><code>MIN_RT_MS</code></td><td>100 مللي ثانية</td><td>أدناه يُعتبر الضغط مستحيلاً ويُعلَّم مشبوهاً.</td></tr>
+              <tr><td>هامش التفاوت</td><td><code>RT_SLACK_MS</code></td><td>300 مللي ثانية</td><td>تفاوت بين قياس اللوح وقياس الخادم.</td></tr>
+              <tr><td>أقصى عملاء في الغرفة</td><td><code>MAX_ROOM_CLIENTS</code></td><td>40</td><td>حماية من الإشباع.</td></tr>
+              <tr><td>مدة حياة غرفة خاملة</td><td>-</td><td>12 ساعة</td><td>حذف حالة الأمان من الذاكرة.</td></tr>
+              <tr><td>أقصى حجم رسالة فريق</td><td>-</td><td>2 048 بايت</td><td>حد المعالجة.</td></tr>
+              <tr><td>أقصى حجم رسالة مضيف</td><td>-</td><td>4 ميغابايت</td><td>الصور وحالة المسابقة.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>4.3 واجهة HTTP</h3>
+        <p>19 مساراً HTTP، منها مسارَا صحة وثلاثة مسارات عامة للتصويت: <code>/api/teams/</code>، <code>/api/competitions/</code>، <code>/api/questions/</code>، <code>/api/log/</code>، <code>/api/settings/</code>، <code>/api/public/poll</code>، <code>/api/public/poll/{room}</code>، <code>/api/public/vote</code>. كل مسارات <code>/api/*</code> عدا <code>/api/health</code> و<code>/api/public/*</code> تتطلب الترويسة <code>X-Admin-Key</code>؛ وبدون المتغير <code>ADMIN_KEY</code> تُعطَّل الواجهة (503).</p>
+        <h3>4.4 تصويت الجمهور</h3>
+        <p>الاستطلاعات في الذاكرة (<code>public_polls</code>)، يفتحها ويغلقها منشّط الغرفة بمفتاحه، وتُحذف بعد 12 ساعة. تُحصى الأصوات بمعرّف الفريق، دون بيانات شخصية؛ والغرفة المجهولة تُرجع استطلاعاً مغلقاً.</p>
+      </section>
+
+      <section class="card" id="rt-5">
+        <h2><span class="num">5</span>بروتوكول الزمن الحقيقي</h2>
+        <p class="lede">المنفذ <code>/ws/{room}/{role}</code> بأدوار <code>host</code> و<code>display</code> و<code>team</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الرسالة</th><th>الاتجاه</th><th>المحتوى المفيد</th></tr></thead>
+            <tbody>
+              <tr><td><code>state</code></td><td>مضيف ← خادم ← آخرون</td><td>الحالة العامة <code>ps</code> + <code>reg</code> (الرموز؛ تُحذف قبل إعادة البثّ).</td></tr>
+              <tr><td><code>buzz_open</code> / <code>buzz_reset</code></td><td>مضيف ← خادم ← آخرون</td><td>فتح/إغلاق نافذة الضغط؛ تصفير قائمة الضغطات.</td></tr>
+              <tr><td><code>buzz</code></td><td>فريق ← خادم ← مضيف</td><td><code>rt</code>، <code>rtt</code>، <code>open_id</code>؛ ويضيف الخادم <code>team_id</code> (من الرمز)، <code>server_elapsed_ms</code>، <code>suspect</code>، <code>ts</code>.</td></tr>
+              <tr><td><code>latency</code></td><td>فريق ← خادم ← مضيف</td><td><code>rtt</code> المقاس، منعَّم بـ EMA (0,6 / 0,4).</td></tr>
+              <tr><td><code>react</code></td><td>فريق ← خادم ← مضيف</td><td>رمز تعبيري من القائمة البيضاء فقط.</td></tr>
+              <tr><td><code>hello</code> / <code>hello_ack</code></td><td>فريق ↔ خادم</td><td>إقرار قبول اللوح.</td></tr>
+              <tr><td><code>ping</code> / <code>pong</code></td><td>مضيف ↔ خادم</td><td>الحفاظ على الاتصال (كل 5 ثوانٍ، إغلاق بعد 20 ثانية دون رسالة).</td></tr>
+              <tr><td><code>presence</code></td><td>خادم ← مضيف</td><td>الفرق المتصلة وrtt، وعدد المضيفين والشاشات واللوحات.</td></tr>
+              <tr><td><code>denied</code></td><td>خادم ← عميل</td><td>رفض (مفتاح مضيف غير صالح، رمز فريق غير صالح…).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>تسلسل ضغطة الجرس</h3>
+        <ol class="num">
+          <li>يفتح المنشّط الجرس: يحفظ الخادم معرّف الفتحة ولحظتها.</li>
+          <li>يرسل اللوح رسالة <code>buzz</code> مع زمن رد فعله.</li>
+          <li>يتحقق الخادم من الهوية (الرمز)، يرفض التكرار والفتحات القديمة، يحدّ الزمن، يعلّم <code>suspect</code> عند الحاجة، ثم يرسل إلى المضيف.</li>
+          <li>يعتمد المنشّط: تنتقل الحالة إلى الشاشة العامة واللوحات بالنقاط الجديدة.</li>
+        </ol>
+      </section>
+
+      <section class="card" id="rt-6">
+        <h2><span class="num">6</span>البيانات وبنك الأسئلة</h2>
+        <ul class="clean">
+          <li><b>البنك المدمج</b>: 233 سؤالاً مُثرى في <code>index.html</code>؛ و<b>بنكا JSON</b>: 47 سؤالاً في تراث وثقافة سعيدة و58 في العلوم والتقنيات.</li>
+          <li><b>الوسائط</b>: مجلد <code>camera/</code> (صور مواقع، موسيقى، حيوانات، خرائط، مجسمات 3D، ملفات MP3) مع ملف الحقوق <code>credits.json</code>.</li>
+          <li><b>المخطط</b>: <code>round, category, question, answer, clues[], points, note, image, group, type, audio</code>.</li>
+          <li><b>الاستيراد</b>: CSV أو JSON من اللوحة؛ وتصدير السجل والنسخ الاحتياطية JSON/CSV.</li>
+          <li><b>دورة الحياة</b>: الأسئلة المستعملة تُحفظ، التصفير ممكن، والبنك الافتراضي قابل للاستعادة.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="rt-7">
+        <h2><span class="num">7</span>الأمن</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الإجراء</th><th>التنفيذ</th></tr></thead>
+            <tbody>
+              <tr><td><b>مفتاح المنشّط</b></td><td>يُولَّد في المتصفح (24 بايتاً عشوائياً بالنظام السداسي)، ويُخزَّن محلياً في <code>wanzar2_host_key</code>. أول مضيف يتصل يحجز الغرفة؛ وتُرفض المفاتيح الأخرى.</td></tr>
+              <tr><td><b>رموز الفرق</b></td><td>رمز لكل لوح، يتحقق منه الخادم؛ ولا تُعاد رموز الفرق أبداً إلى الشاشات أو اللوحات.</td></tr>
+              <tr><td><b>هوية الضغط</b></td><td><code>team_id</code> يأتي من الرمز على الخادم، وليس من رسالة العميل.</td></tr>
+              <tr><td><b>مقاومة الغش</b></td><td>ضغطة واحدة لكل فريق في كل فتحة؛ الفتحة القديمة تُتجاهل؛ الزمن محدود بزمن الخادم؛ الحد الأدنى 100 مللي ثانية؛ تعليم <code>suspect</code>.</td></tr>
+              <tr><td><b>مفتاح الإدارة</b></td><td><code>X-Admin-Key</code> مطلوب على واجهة REST، بمقارنة ثابتة الزمن (<code>hmac.compare_digest</code>).</td></tr>
+              <tr><td><b>CORS</b></td><td>الأصول محدودة بـ <code>ALLOWED_ORIGINS</code> (Vercel + المحلي افتراضياً).</td></tr>
+              <tr><td><b>حدود الموارد</b></td><td>حجم الرسائل، عدد العملاء لكل غرفة، حذف الغرف الخاملة، تحقق مخططات Pydantic، والرموز التعبيرية بقائمة بيضاء.</td></tr>
+              <tr><td><b>الخصوصية</b></td><td>لا حسابات ولا بيانات شخصية؛ أصوات الجمهور مجهولة في الذاكرة.</td></tr>
+              <tr><td><b>مفتاح الذكاء الاصطناعي</b></td><td>يُخزَّن فقط في المتصفح، ولا يُنشر أبداً في حالة المسابقة.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b>حدود أمنية معلومة.</b> لوحة المنشّط دون كلمة مرور إضافية: يجب عدم نشر عنوانها. رموز الفرق في رابط اللوح ويجب عدم مشاركته. جهاز معدَّل يمكنه تزييف زمن رد فعله قليلاً فوق 100 مللي ثانية: يجب أن تبقى اللوحات تحت سيطرة المنظمين.</div>
+      </section>
+
+      <section class="card" id="rt-8">
+        <h2><span class="num">8</span>PWA والنشر</h2>
+        <h3>8.1 PWA</h3>
+        <ul class="clean">
+          <li><code>sw.js</code> (الذاكرة <code>wanzar-v41-12</code>): التنقل بالشبكة أولاً (حتى لا يُعرض <code>index.html</code> قديم بعد النشر)، مع الذاكرة المؤقتة كاحتياط دون اتصال؛ والموارد الخارجية تُخزَّن عند الاستعمال في ذاكرة منفصلة.</li>
+          <li><code>manifest.webmanifest</code>: الاسم «WANZAR ASSISTANT v4.1»، عرض ملء الشاشة، اللغة العربية، الاتجاه RTL، أيقونات SVG وJPEG.</li>
+          <li>خدمة العمل تُسجَّل فقط في HTTPS (وليس في <code>file://</code>).</li>
+        </ul>
+        <h3>8.2 النشر</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الهدف</th><th>الوسيلة</th><th>نقاط الانتباه</th></tr></thead>
+            <tbody>
+              <tr><td><b>التطبيق (الواجهة)</b></td><td>Vercel، موقع ثابت (<code>vercel.json</code>: outputDirectory « . »)</td><td>HTTPS إلزامي للوحات وPWA.</td></tr>
+              <tr><td><b>الخادم</b></td><td>Render، خدمة ويب Python (<code>render.yaml</code>)، صحة <code>/health</code></td><td>الخطة المجانية: نوم، والإيقاظ قبل 30 دقيقة. المتغيرات: <code>ADMIN_KEY</code>، <code>ALLOWED_ORIGINS</code>، <code>MIN_RT_MS</code>.</td></tr>
+              <tr><td><b>الحاوية</b></td><td><code>backend/Dockerfile</code> (Python 3.12-slim، مستخدم غير جذري، المنفذ 8000)</td><td>بديل للخدمة الأصلية.</td></tr>
+            </tbody>
+          </table>
+        </div>
+<pre>cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+python -m pytest ../tests -q
+
+<span class="s">https://&lt;app&gt;/?ws=wss://&lt;service&gt;.onrender.com</span></pre>
+      </section>
+
+      <section class="card" id="rt-9">
+        <h2><span class="num">9</span>الاختبارات والجودة</h2>
+        <p class="lede">تحققات نُفّذت على هذا المستودع.</p>
+        <h3>9.1 مجموعة اختبارات الخادم</h3>
+<pre>PS&gt; .venv\Scripts\python.exe -m pytest tests -q
+.........                                                                [100%]
+9 passed, 2 warnings in 7.97s</pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الاختبار</th><th>ما يتحقق منه</th><th>النتيجة</th></tr></thead>
+            <tbody>
+              <tr><td><code>test_health_and_admin_guard</code></td><td><code>/health</code> يرجع 200؛ <code>/api/teams/</code> يرجع 401 دون مفتاح أو بمفتاح خاطئ، و200 بالمفتاح الصحيح.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_host_needs_key_and_room_is_reserved</code></td><td>مضيف بلا مفتاح يُرفض؛ أول مفتاح يحجز الغرفة؛ مفتاح آخر يُرفض.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_team_token_checked_and_never_leaked</code></td><td>الحالة المبثوثة لا تحوي <code>reg</code> ولا الرموز؛ الرمز الصحيح يُقبل والخطأ يُرفض.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_team_refused_when_host_absent_without_denied</code></td><td>دون مضيف متصل، يُرفض اللوح دون رسالة «denied» (سيعيد المحاولة).</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_buzz_clamped_identity_and_duplicates</code></td><td>0 مللي ثانية ← 100 ومشبوه؛ انتحال الهوية يُتجاهل؛ التكرار يُتجاهل؛ الفتحة القديمة تُتجاهل والجديدة تُقبل.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_rt_longer_than_server_elapsed_is_clamped</code></td><td>زمن 50 ثانية يُرد إلى زمن الخادم + الهامش ويُعلَّم مشبوهاً.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_team_react_forwarded_to_host</code></td><td>التفاعل يُنقل؛ الرمز خارج القائمة البيضاء يُتجاهل.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_latency_reported_to_host_and_buzz_carries_rtt</code></td><td>rtt الشاذ يُتجاهل، تنعيم EMA 0,6/0,4؛ والضغط يحمل rtt اللوح.</td><td><span class="badge ok">ناجح</span></td></tr>
+              <tr><td><code>test_public_poll_flow</code></td><td>مفتاح مضيف غير صالح ← 403؛ فتح عام؛ تصويت؛ فريق مجهول ← 404؛ إغلاق ← 409؛ غرفة مجهولة ← مغلق.</td><td><span class="badge ok">ناجح</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>9.2 تحققات أخرى</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التحقق</th><th>الوسيلة</th><th>النتيجة</th></tr></thead>
+            <tbody>
+              <tr><td>صحة الواجهة الأمامية</td><td><code>node --check</code> على وحدة السكريبت المستخرجة من <code>index.html</code></td><td><span class="badge ok">سليم</span></td></tr>
+              <tr><td>صحة الخادم</td><td><code>python -m py_compile backend/main.py</code></td><td><span class="badge ok">سليم</span></td></tr>
+              <tr><td>التحميل البصري للوحة</td><td>لقطة شاشة Chrome headless (1440×1200)</td><td><span class="badge ok">عرض كامل</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>تحذيرات المجموعة: إهمال <code>httpx</code> مع Starlette TestClient و<code>declarative_base()</code> في SQLAlchemy 2.0. لا أثر وظيفي، يُصحَّحان عند تحديث الاعتمادات القادم.</p>
+        <div class="callout warn"><b>التغطية.</b> المجموعة تغطي الخادم (WS، الأمن، التصويت). لا توجد بعد اختبارات واجهة end-to-end آلية ولا اختبار حمل: تبقى تحققات المتصفح يدوية (لقطات، سيناريوهات في القاعة).</div>
+      </section>
+
+      <section class="card" id="rt-10">
+        <h2><span class="num">10</span>النتائج</h2>
+        <div class="checklist">
+          <div class="check"><i>✓</i><span>9 اختبارات خادم من 9 ناجحة (7,97 ث).</span></div>
+          <div class="check"><i>✓</i><span>صحة الواجهة والخادم سليمة.</span></div>
+          <div class="check"><i>✓</i><span>اللوحة تُحمَّل وتُعرض بالعربية RTL مع بنك 233 سؤالاً.</span></div>
+          <div class="check"><i>✓</i><span>رموز الفرق لا تُعاد بثّها أبداً.</span></div>
+          <div class="check"><i>✓</i><span>الضغطات المزوّرة تُبطَل وتُعلَّم.</span></div>
+          <div class="check"><i>✓</i><span>تصويت الجمهور يحترم الفتح والإغلاق والتحقق من الفرق.</span></div>
+        </div>
+        <p>متطلبات P1 مغطاة، ومعظم P2/P3 كذلك. الحدود المتبقية موثقة أدناه.</p>
+      </section>
+
+      <section class="card" id="rt-11">
+        <h2><span class="num">11</span>الحدود المعروفة</h2>
+        <ul class="clean">
+          <li><b>قياس الزمن على اللوح</b>: جهاز معدَّل يمكنه التزييف قليلاً فوق 100 مللي ثانية؛ يجب أن تبقى اللوحات تحت سيطرة المنظمين.</li>
+          <li><b>أمان الغرف في الذاكرة</b>: بعد إعادة تشغيل الخادم، يتصل المنشّط من جديد وينشر الحالة؛ واللوحات تعيد المحاولة تلقائياً.</li>
+          <li><b>استضافة مجانية</b>: بدء بارد محتمل على Render؛ يُستحسن الإيقاظ قبل المسابقة.</li>
+          <li><b>لوحة دون كلمة مرور</b>: يجب عدم نشر عنوانها.</li>
+          <li><b>موارد خارجية</b>: الخطوط، PeerJS، QR، Jitsi وGemini تعتمد على الإنترنت؛ وPWA لا تحفظها إلا بعد أول استعمال.</li>
+          <li><b>لا اختبارات E2E ولا حمل</b> على الواجهة الأمامية.</li>
+          <li><b>حالة المسابقة محلية</b>: تعيش في متصفح المنشّط (localStorage)، لا في قاعدة الخادم؛ والنسخ التلقائي يحدّ من خطر الضياع.</li>
+          <li><b>قاموسان منفصلان</b> (AR/FR): قد تتباعد الترجمة إحداهما عن الأخرى.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="rt-12">
+        <h2><span class="num">12</span>التطورات الممكنة</h2>
+        <ul class="clean">
+          <li>مصادقة أقوى للمضيف (كلمة مرور أو رابط موقَّع).</li>
+          <li>حفظ حالة المسابقة على الخادم لتبقى بعد تغيير الجهاز.</li>
+          <li>اختبارات end-to-end للمتصفح (Playwright) واختبار حمل لغرف WebSocket.</li>
+          <li>وضع دون اتصال بالكامل: تضمين الخطوط وPeerJS وتفادي الخدمات الخارجية.</li>
+          <li>لوحة إحصاءات وأرشفة النتائج لكل نسخة.</li>
+          <li>تطبيق جوال أصلي أو مغلِّف قابل للتثبيت أفضل.</li>
+          <li>توحيد قاموسي AR/FR والتوسع إلى لغات أخرى.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="rt-13">
+        <h2><span class="num">13</span>الصيانة والتشغيل</h2>
+        <ul class="clean">
+          <li><b>الواجهة</b>: حرّر <code>index.html</code> (الأنماط في الأعلى والمنطق في الأسفل)؛ وبعد التعديل جرّب <code>node --check</code> على وحدة السكريبت.</li>
+          <li><b>الخادم</b>: <code>backend/main.py</code>؛ شغّل <code>uvicorn main:app --port 8000</code> من <code>backend/</code> وأعد تشغيل <code>pytest</code>.</li>
+          <li><b>النشر</b>: أنشئ خدمة Render من <code>render.yaml</code>، تحقق من <code>/health</code>، وانشر المجلد على Vercel. إذا تغيّر عنوان الخادم، افتح التطبيق بـ <code>?ws=wss://&lt;service&gt;.onrender.com</code>.</li>
+          <li><b>PWA</b>: التنقل بالشبكة أولاً؛ عند الشك بعد النشر أعد التحميل بقوة أو ارفع رقم الذاكرة المؤقتة في <code>sw.js</code>.</li>
+          <li><b>النسخ الاحتياطية</b>: صدّر الحالة JSON بانتظام من اللوحة؛ النسخة التلقائية المحلية لا تحمي من فقدان الجهاز.</li>
+        </ul>
+        <div class="callout gold"><b>نصيحة قبل المسابقة.</b> أيقظ الخادم، جرّب ضغطة على كل لوح، افتح الشاشة العامة، تحقق من روابط الفرق، وصدّر نسخة احتياطية من الحالة.</div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    WANZAR ASSISTANT v4.1 · سعيدة 2026/2027 · دفتر الشروط والتقرير التقني للمشروع · وثيقة HTML مستقلة قابلة للطباعة PDF.
+  </footer>
+</div>
+</body>
+</html>

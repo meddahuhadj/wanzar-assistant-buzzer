@@ -1,0 +1,666 @@
+[
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "text",
+    "question": "في أي جهة من الجزائر تقع ولاية سعيدة؟",
+    "answer": "غرب الجزائر (الهضاب العليا)",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا سعيدة",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(0,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%BA%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%20%28%D8%A7%D9%84%D9%87%D8%B6%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_geo_01",
+    "verifie": true
+  },
+  {
+    "round": "warmup",
+    "category": "all",
+    "type": "qcm_3d",
+    "question": "ما اسم الجبل المعروف في ولاية سعيدة؟",
+    "answer": "جبل الضاية",
+    "clues": [],
+    "points": 0,
+    "note": "تضاريس سعيدة",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(74,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%AC%D8%A8%D9%84%20%D8%A7%D9%84%D8%B6%D8%A7%D9%8A%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_geo_03",
+    "verifie": true,
+    "choices": [
+      {
+        "label": "A. جبل الضاية",
+        "correct": true
+      },
+      {
+        "label": "B. جبل تاهات",
+        "correct": false
+      },
+      {
+        "label": "C. جبل الشريعة",
+        "correct": false
+      },
+      {
+        "label": "D. جبل الوحش",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "mot_cache",
+    "question": "اكشف الكلمة: مدينة في غرب الجزائر، وهي مركز ولاية سعيدة.",
+    "answer": "سعيدة",
+    "clues": [],
+    "points": 0,
+    "note": "مدينة سعيدة",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(111,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_heritage_01",
+    "verifie": true
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "type": "mot_cache",
+    "question": "اكشف الكلمة: اسم المعركة التي خاضها الأمير عبد القادر سنة 1845.",
+    "answer": "سيدي إبراهيم",
+    "clues": [],
+    "points": 0,
+    "note": "معركة 1845",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(333,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%B3%D9%8A%D8%AF%D9%8A%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_02",
+    "verifie": true
+  },
+  {
+    "round": "warmup",
+    "category": "shabab",
+    "type": "qcm_3d",
+    "question": "في أي سنة وقعت معركة سيدي إبراهيم؟",
+    "answer": "1845",
+    "clues": [],
+    "points": 0,
+    "note": "سيدي إبراهيم 1845",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(10,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1845%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_03",
+    "verifie": true,
+    "choices": [
+      {
+        "label": "A. 1845",
+        "correct": true
+      },
+      {
+        "label": "B. 1830",
+        "correct": false
+      },
+      {
+        "label": "C. 1847",
+        "correct": false
+      },
+      {
+        "label": "D. 1871",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "qcm_3d",
+    "question": "ما اسم المدينة التي هي مركز ولاية سعيدة؟",
+    "answer": "سعيدة",
+    "clues": [],
+    "points": 0,
+    "note": "مركز الولاية",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(84,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_geo_07",
+    "verifie": true,
+    "choices": [
+      {
+        "label": "A. سعيدة",
+        "correct": true
+      },
+      {
+        "label": "B. سيدي بلعباس",
+        "correct": false
+      },
+      {
+        "label": "C. تيارت",
+        "correct": false
+      },
+      {
+        "label": "D. معسكر",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round": "warmup",
+    "category": "nachia",
+    "type": "chronologie",
+    "question": "رتّب هذه الأحداث الوطنية من الأقدم إلى الأحدث.",
+    "answer": "1830 ثم 1954 ثم 1962",
+    "clues": [],
+    "points": 0,
+    "note": "تواريخ الجزائر",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(121,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1830%20%D8%AB%D9%85%201954%20%D8%AB%D9%85%201962%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_hist_01",
+    "verifie": true,
+    "items": [
+      {
+        "text": "الاستقلال",
+        "year": 1962
+      },
+      {
+        "text": "احتلال الجزائر",
+        "year": 1830
+      },
+      {
+        "text": "ثورة التحرير",
+        "year": 1954
+      }
+    ]
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "text",
+    "question": "من هو الأمير الذي اتخذ من جبل الضاية ملجأ في مقاومته للاستعمار الفرنسي؟",
+    "answer": "الأمير عبد القادر",
+    "clues": [
+      "قاد المقاومة في الغرب الجزائري",
+      "وقّع معاهدة التافنة سنة 1837",
+      "كانت له عاصمة متنقلة تُسمى الزمالة"
+    ],
+    "points": 30,
+    "note": "الأمير عبد القادر وجبل الضاية",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(195,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_04",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "text",
+    "question": "ما اسم المعركة التي انتصر فيها الأمير عبد القادر على الفرنسيين سنة 1845؟",
+    "answer": "معركة سيدي إبراهيم",
+    "clues": [
+      "وقعت في سبتمبر",
+      "تحمل اسم أحد الأولياء",
+      "خاضها الأمير ضد جيش فرنسي"
+    ],
+    "points": 30,
+    "note": "سيدي إبراهيم 1845",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(232,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D9%85%D8%B9%D8%B1%D9%83%D8%A9%20%D8%B3%D9%8A%D8%AF%D9%8A%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_05",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "text",
+    "question": "أين توجد حمام ربي المشهورة بمياهها المعدنية؟",
+    "answer": "ولاية سعيدة",
+    "clues": [
+      "ينابيع مياه حارة",
+      "تقصدها العائلات للاستشفاء",
+      "تقع في الغرب الجزائري"
+    ],
+    "points": 30,
+    "note": "عين تيوت",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(269,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D9%88%D9%84%D8%A7%D9%8A%D8%A9%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_thermes_01",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "text",
+    "question": "ما اسم القبيلة الكبيرة التي استقرت في منطقة سعيدة ولها دور في مقاومة الاحتلال؟",
+    "answer": "أولاد سيدي الشيخ",
+    "clues": [
+      "من أشهر القبائل في الجنوب الغربي الجزائري",
+      "لها زاوية معروفة في الأبيض سيدي الشيخ",
+      "امتدت مواطنها بين سعيدة والبيض"
+    ],
+    "points": 30,
+    "note": "أولاد سيدي الشيخ",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(306,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A3%D9%88%D9%84%D8%A7%D8%AF%20%D8%B3%D9%8A%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_tribu_01",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "text",
+    "question": "في أي سنة بدأت الثورة التحريرية التي كانت سعيدة إحدى مناطقها؟",
+    "answer": "1954",
+    "clues": [
+      "في أول نوفمبر",
+      "بيان أول نوفمبر",
+      "اندلعت في كامل التراب الوطني"
+    ],
+    "points": 30,
+    "note": "ثورة التحرير",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(343,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1954%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_rev_01",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "text",
+    "question": "ما اسم اللباس الصوفي الفضفاض الذي يلبسه رجال سعيدة في المناسبات؟",
+    "answer": "البرنوس",
+    "clues": [
+      "مصنوع من الصوف",
+      "لونه غالبا أبيض أو بني",
+      "من رموز التراث المغاربي"
+    ],
+    "points": 30,
+    "note": "البرنوس",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(20,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D9%88%D8%B3%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_heritage_03",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "text",
+    "question": "في أي قرن تأسست مدينة سعيدة الحالية كمركز عسكري فرنسي؟",
+    "answer": "القرن التاسع عشر",
+    "clues": [
+      "بعد احتلال الجزائر سنة 1830",
+      "على الهضاب العليا قرب جبل الضاية",
+      "في عهد الاحتلال الفرنسي"
+    ],
+    "points": 30,
+    "note": "تأسيس سعيدة الحديثة",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(57,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A7%D9%84%D9%82%D8%B1%D9%86%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%20%D8%B9%D8%B4%D8%B1%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_hist_01",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "text",
+    "question": "ما اسم السبخة الشاسعة التي تمتد قرب سعيدة في الهضاب العليا؟",
+    "answer": "شط الشرقي",
+    "clues": [
+      "منطقة رطبة مهمة",
+      "موطن لطيور مهاجرة",
+      "تقع في الغرب الجزائري"
+    ],
+    "points": 30,
+    "note": "شط الشرقي",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(94,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%B4%D8%B7%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_geo_10",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "nachia",
+    "type": "text",
+    "question": "ما اسم الوادي الموسمي الذي يمر بالمنطقة الغربية قرب سعيدة؟",
+    "answer": "وادي الحاجة",
+    "clues": [
+      "من أودية الغرب الجزائري",
+      "يجري في الهضاب العليا",
+      "يمر بين سهول وهضاب"
+    ],
+    "points": 30,
+    "note": "وادي الحاجة",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(131,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D8%AC%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_geo_11",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "shabab",
+    "type": "text",
+    "question": "من هو مؤسس جمعية العلماء المسلمين الجزائريين؟",
+    "answer": "عبد الحميد بن باديس",
+    "clues": [
+      "من مدينة قسنطينة",
+      "من شعاراتها: الجزائر وطننا والإسلام ديننا والعربية لغتنا",
+      "توفي سنة 1940"
+    ],
+    "points": 30,
+    "note": "جمعية العلماء",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(168,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF%20%D8%A8%D9%86%20%D8%A8%D8%A7%D8%AF%D9%8A%D8%B3%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_cult_01",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "text",
+    "question": "ما اسم الاتفاقية التي وقعها الأمير عبد القادر مع الفرنسيين سنة 1837؟",
+    "answer": "معاهدة التافنة",
+    "clues": [
+      "وقعها مع الجنرال بيجو",
+      "سميت على اسم منطقة في الغرب الجزائري",
+      "سبقت استسلامه النهائي"
+    ],
+    "points": 30,
+    "note": "معاهدة التافنة 1837",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(205,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D9%85%D8%B9%D8%A7%D9%87%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%81%D9%86%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_06",
+    "verifie": true
+  },
+  {
+    "round": "clues",
+    "category": "kibar",
+    "type": "text",
+    "question": "ما اسم العاصمة المتنقلة للأمير عبد القادر التي احتلها الفرنسيون سنة 1843؟",
+    "answer": "الزمالة",
+    "clues": [
+      "كانت تضم عائلة الأمير وأتباعه",
+      "دخلها جيش دوق أومال",
+      "كانت بمثابة عاصمة متنقلة"
+    ],
+    "points": 30,
+    "note": "الزمالة 1843",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(242,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D8%A9%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_07",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "shabab",
+    "type": "carte_3d",
+    "question": "حدد موقع ولاية سعيدة على الخريطة.",
+    "answer": "غرب الجزائر، الهضاب العليا",
+    "clues": [],
+    "points": 0,
+    "note": "جغرافيا سعيدة",
+    "image": "camera/saida_geo_12.svg",
+    "group": "saida_geo_12",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "nachia",
+    "type": "carte_3d",
+    "question": "أين تقع ولاية سعيدة بالنسبة للجزائر العاصمة؟",
+    "answer": "غرب العاصمة (جنوب غرب)",
+    "clues": [],
+    "points": 0,
+    "note": "موقع سعيدة",
+    "image": "camera/saida_geo_13.svg",
+    "group": "saida_geo_13",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "kibar",
+    "type": "carte_3d",
+    "question": "حدد موقع جبل الضاية.",
+    "answer": "ولاية سعيدة",
+    "clues": [],
+    "points": 0,
+    "note": "جبل الضاية",
+    "image": "camera/saida_geo_14.svg",
+    "group": "saida_geo_14",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "nachia",
+    "type": "objet_3d",
+    "question": "ما اسم الأداة الحجرية التقليدية لطحن الحبوب في البيوت السعيدية؟",
+    "answer": "الرحى",
+    "clues": [],
+    "points": 0,
+    "note": "تراث سعيدة",
+    "image": "camera/saida_heritage_04.jpg",
+    "group": "saida_heritage_04",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "shabab",
+    "type": "objet_3d",
+    "question": "ما اسم اللباس الصوفي التقليدي المشهور في الغرب الجزائري؟",
+    "answer": "البرنوس",
+    "clues": [],
+    "points": 0,
+    "note": "اللباس التقليدي",
+    "image": "camera/saida_heritage_05.jpg",
+    "group": "saida_heritage_05",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "kibar",
+    "type": "objet_3d",
+    "question": "ما اسم المدينة الأثرية الرومانية المصنفة تراثا عالميا في ولاية سطيف؟",
+    "answer": "جميلة",
+    "clues": [],
+    "points": 0,
+    "note": "المواقع الأثرية",
+    "image": "camera/algerie_site_01.jpg",
+    "group": "algerie_site_01",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "shabab",
+    "type": "puzzle_image",
+    "question": "اكشف الصورة: ما اسم اللباس التقليدي النسوي المطرز المشهور في الجزائر العاصمة؟",
+    "answer": "الكاراكو",
+    "clues": [],
+    "points": 0,
+    "note": "اللباس التقليدي",
+    "image": "camera/algerie_heritage_01.jpg",
+    "group": "algerie_heritage_01",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "kibar",
+    "type": "puzzle_image",
+    "question": "اكشف الصورة: ما اسم المدينة العتيقة المصنفة تراثا عالميا في الجزائر العاصمة؟",
+    "answer": "قصبة الجزائر",
+    "clues": [],
+    "points": 0,
+    "note": "تراث عالمي",
+    "image": "camera/algerie_site_03.jpg",
+    "group": "algerie_site_03",
+    "verifie": true
+  },
+  {
+    "round": "camera",
+    "category": "shabab",
+    "type": "audio_devine",
+    "question": "استمع: ما اسم الآلة الوترية الشرقية المعروفة بسلطان الآلات؟",
+    "answer": "العود",
+    "clues": [],
+    "points": 0,
+    "note": "الموسيقى",
+    "image": "camera/algerie_musique_01.jpg",
+    "group": "algerie_musique_01",
+    "verifie": true,
+    "audio": "camera/audio/algerie_musique_01.mp3"
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "type": "text",
+    "question": "في أي سنة وقّع الأمير عبد القادر معاهدة التافنة؟",
+    "answer": "1837",
+    "clues": [],
+    "points": 0,
+    "note": "معاهدة التافنة",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(40,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1837%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_08",
+    "verifie": true
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "type": "qcm_3d",
+    "question": "في أي سنة استسلم الأمير عبد القادر للفرنسيين؟",
+    "answer": "1847",
+    "clues": [],
+    "points": 0,
+    "note": "استسلام الأمير",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(77,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1847%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_09",
+    "verifie": true,
+    "choices": [
+      {
+        "label": "A. 1847",
+        "correct": true
+      },
+      {
+        "label": "B. 1845",
+        "correct": false
+      },
+      {
+        "label": "C. 1852",
+        "correct": false
+      },
+      {
+        "label": "D. 1837",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round": "tiebreaker",
+    "category": "shabab",
+    "type": "qcm_3d",
+    "question": "في أي سنة سقطت مدينة قسنطينة في يد الفرنسيين؟",
+    "answer": "1837",
+    "clues": [],
+    "points": 0,
+    "note": "الاحتلال الفرنسي",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(114,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1837%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_hist_02",
+    "verifie": true,
+    "choices": [
+      {
+        "label": "A. 1837",
+        "correct": true
+      },
+      {
+        "label": "B. 1830",
+        "correct": false
+      },
+      {
+        "label": "C. 1847",
+        "correct": false
+      },
+      {
+        "label": "D. 1871",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round": "tiebreaker",
+    "category": "shabab",
+    "type": "chronologie",
+    "question": "رتّب هذه المحطات التاريخية للجزائر.",
+    "answer": "1837 ثم 1871 ثم 1962",
+    "clues": [],
+    "points": 0,
+    "note": "محطات تاريخية",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(225,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1837%20%D8%AB%D9%85%201871%20%D8%AB%D9%85%201962%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_hist_04",
+    "verifie": true,
+    "items": [
+      {
+        "text": "ثورة المقراني",
+        "year": 1871
+      },
+      {
+        "text": "معاهدة التافنة",
+        "year": 1837
+      },
+      {
+        "text": "استقلال الجزائر",
+        "year": 1962
+      }
+    ]
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "type": "chronologie",
+    "question": "رتّب هذه الأحداث الوطنية.",
+    "answer": "1830 ثم 1847 ثم 1956",
+    "clues": [],
+    "points": 0,
+    "note": "أحداث وطنية",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(262,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E1830%20%D8%AB%D9%85%201847%20%D8%AB%D9%85%201956%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_hist_05",
+    "verifie": true,
+    "items": [
+      {
+        "text": "احتلال الجزائر العاصمة",
+        "year": 1830
+      },
+      {
+        "text": "استسلام الأمير عبد القادر",
+        "year": 1847
+      },
+      {
+        "text": "مؤتمر الصومام",
+        "year": 1956
+      }
+    ]
+  },
+  {
+    "round": "tiebreaker",
+    "category": "shabab",
+    "type": "mot_cache",
+    "question": "اكشف الكلمة: مكان انعقاد مؤتمر الثورة سنة 1956.",
+    "answer": "الصومام",
+    "clues": [],
+    "points": 0,
+    "note": "مؤتمر الصومام",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(299,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A7%D9%84%D8%B5%D9%88%D9%85%D8%A7%D9%85%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_rev_02",
+    "verifie": true
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "type": "association",
+    "question": "اربط كل شخصية بحدث أو مكان.",
+    "answer": "الأمير عبد القادر=جبل الضاية، المقراني=1871، بوعمامة=1881",
+    "clues": [],
+    "points": 0,
+    "note": "شخصيات ومقاومات",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(336,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1%3D%D8%AC%D8%A8%D9%84%20%D8%A7%D9%84%D8%B6%D8%A7%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "saida_emir_10",
+    "verifie": true,
+    "pairs": [
+      {
+        "left": "الأمير عبد القادر",
+        "right": "جبل الضاية"
+      },
+      {
+        "left": "المقراني",
+        "right": "1871"
+      },
+      {
+        "left": "بوعمامة",
+        "right": "1881"
+      }
+    ]
+  },
+  {
+    "round": "tiebreaker",
+    "category": "kibar",
+    "type": "audio_devine",
+    "question": "استمع: ما اسم النشيد الوطني الجزائري؟",
+    "answer": "قسما",
+    "clues": [],
+    "points": 0,
+    "note": "النشيد الوطني",
+    "image": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='hsl(13,70%25,28%25)'/%3E%3Ctext x='400' y='210' font-size='64' text-anchor='middle' fill='%23fff' font-family='Amiri,Arial'%3EWANZAR%3C/text%3E%3Ctext x='400' y='280' font-size='30' text-anchor='middle' fill='%23f5efe0' font-family='Amiri,Arial'%3E%D9%82%D8%B3%D9%85%D8%A7%3C/text%3E%3Ctext x='400' y='330' font-size='20' text-anchor='middle' fill='%23c9bda8' font-family='Amiri,Arial'%3Ezellige%20%E2%80%A2%20Sa%C3%AFda%202026%3C/text%3E%3C/svg%3E",
+    "group": "algerie_musique_02",
+    "verifie": true,
+    "audio": "camera/audio/aud1.mp3"
+  }
+]

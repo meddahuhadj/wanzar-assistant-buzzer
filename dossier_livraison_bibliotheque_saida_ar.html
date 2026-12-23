@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وزّار · ملف التسليم · المكتبة العمومية بسعيدة</title>
+<meta name="description" content="دفتر الشروط والتقرير التقني ومحضر الاستلام لمنصة WANZAR ASSISTANT v4.1، مقدَّم إلى مديرية المكتبة العمومية بسعيدة.">
+<style>
+:root{
+  --desk:#e7e2d6;
+  --paper:#fcfaf5;
+  --card:#ffffff;
+  --ink:#1c2531;
+  --muted:#5d6b7a;
+  --navy:#0e2748;
+  --navy2:#163a66;
+  --gold:#a87b12;
+  --gold-soft:#e9d9ae;
+  --teal:#0f766e;
+  --line:#ddd5c4;
+  --line2:#ece7db;
+  --green:#15803d;
+  --red:#b91c1c;
+  --amber:#92400e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--desk);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  line-height:1.85;
+  font-size:15px;
+}
+.page{
+  max-width:900px;margin:26px auto;background:var(--paper);
+  border:1px solid var(--line);box-shadow:0 18px 50px rgba(28,37,49,.18);
+  padding:54px 62px;
+}
+.cover{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:76vh}
+.cover-band{
+  position:relative;background:linear-gradient(135deg,#0b1f3a,#123257 60%,#0e2748);
+  color:#f4ecd8;padding:34px 54px 30px;overflow:hidden;
+}
+.cover-band::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20fill='none'%20stroke='%23e9d9ae'%20stroke-opacity='0.13'%3E%3Cpath%20d='M48%208%2055%2030%2077%2023%2062%2048%2077%2073%2055%2066%2048%2088%2041%2066%2019%2073%2034%2048%2019%2023%2041%2030Z'/%3E%3Ccircle%20cx='48'%20cy='48'%20r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;
+}
+.cover-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cover-top .mark{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--gold-soft);
+  border:1px solid rgba(233,217,174,.5);background:rgba(233,217,174,.08);
+}
+.cover-top .word{font-family:Georgia,serif;letter-spacing:.28em;font-weight:700;font-size:1rem}
+.cover-top .edition{font-size:.72rem;border:1px solid rgba(233,217,174,.4);border-radius:999px;padding:3px 11px;color:var(--gold-soft)}
+.cover-top .kind{margin-inline-start:auto;font-size:.78rem;color:rgba(244,236,216,.8)}
+.cover-body{position:relative;z-index:1;padding:44px 54px 18px}
+.cover-kicker{font-size:.86rem;color:var(--gold);font-weight:700;margin:0 0 10px}
+.cover h1{
+  font-family:"Amiri","Scheherazade New","Arabic Typesetting","Traditional Arabic","Segoe UI",serif;
+  font-size:clamp(2rem,4.4vw,3rem);
+  line-height:1.45;margin:0 0 10px;color:var(--navy);padding-bottom:.08em;
+}
+.cover .sub{font-size:1.02rem;color:var(--muted);margin:0;max-width:62ch;line-height:1.95}
+.cover .frline{margin:16px 0 0;font-size:.88rem;color:var(--navy2);direction:ltr;text-align:center;border-top:1px solid var(--line);padding-top:12px}
+.cover-meta{margin:26px 54px 0;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;font-size:.85rem}
+.cover-meta dt{font-size:.72rem;color:var(--muted);margin:0}
+.cover-meta dd{margin:1px 0 8px;font-weight:600;color:var(--navy)}
+.cover-foot{margin:auto 54px 0;padding:20px 0 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)}
+
+h1,h2,h3,h4{font-family:"Amiri","Scheherazade New","Arabic Typesetting","Traditional Arabic","Segoe UI",serif;color:var(--navy);line-height:1.5}
+h2{font-size:1.45rem;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--gold-soft)}
+h3{font-size:1.1rem;margin:24px 0 6px}
+h4{font-size:.98rem;margin:18px 0 4px}
+p{margin:8px 0}
+.lead{color:var(--muted);font-size:.92rem;margin:2px 0 12px}
+.part-head{
+  margin:38px 0 4px;padding:12px 16px;border-radius:10px;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));color:#f4ecd8;
+  display:flex;align-items:center;gap:12px;font-family:inherit;
+}
+.part-head .n{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  border:1px solid rgba(233,217,174,.55);color:var(--gold-soft);font-size:.9rem;
+  font-family:"Amiri","Traditional Arabic",serif;
+}
+.part-head b{font-size:1.05rem}
+.part-head span{margin-inline-start:auto;font-size:.78rem;color:rgba(244,236,216,.75)}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.82rem;line-height:1.7}
+th,td{text-align:start;padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#f4ecd8;font-size:.74rem;font-weight:700}
+tbody tr:nth-child(even){background:#f6f2e8}
+td b{color:var(--navy)}
+.table-wrap{overflow-x:auto}
+.req td:first-child{white-space:nowrap;font-weight:700;color:var(--navy)}
+
+ul.clean{margin:8px 0;padding:0;list-style:none}
+ul.clean li{position:relative;padding-inline-start:18px;margin:5px 0}
+ul.clean li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+ol.num{padding-inline-start:22px;margin:8px 0}
+ol.num li{margin:6px 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.84em;background:#f1ecdf;border:1px solid var(--line);border-radius:5px;padding:1px 5px;unicode-bidi:isolate}
+pre{
+  direction:ltr;text-align:left;background:#101a28;color:#e9eef7;border-radius:8px;
+  padding:12px 14px;overflow:auto;font-family:Consolas,"Cascadia Mono",monospace;font-size:.8rem;line-height:1.55;
+}
+pre .c{color:#8aa0b8}
+
+.note{border:1px solid var(--line);border-inline-start:4px solid var(--teal);background:#f3f7f5;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:.88rem}
+.note.gold{border-inline-start-color:var(--gold);background:#faf6ea}
+.note.warn{border-inline-start-color:var(--amber);background:#fbf5ec}
+.note b{color:var(--navy)}
+
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:#fff}
+.tag.ok{color:var(--green);border-color:#bcd9c4;background:#f0f7f1}
+.tag.warn{color:var(--amber);border-color:#e5d3b3;background:#fbf5ec}
+.tag.info{color:var(--teal);border-color:#bcd8d4;background:#eef6f4}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;text-align:center}
+.kpi b{display:block;font-size:1.4rem;color:var(--teal);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.68rem;color:var(--muted)}
+
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin:12px 0}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.86rem}
+.check i{
+  flex:0 0 auto;width:17px;height:17px;border-radius:5px;display:grid;place-items:center;margin-top:3px;
+  background:#eef6f1;border:1px solid #a9cdb4;color:var(--green);font-style:normal;font-size:.66rem;font-weight:900;
+}
+
+.letter{font-size:.94rem}
+.letter p{margin:10px 0;text-align:justify}
+.letter .objet{margin:14px 0;padding:9px 12px;background:#f6f2e8;border:1px solid var(--line);border-radius:6px;font-weight:600}
+.letter .place{text-align:start;color:var(--muted);font-size:.85rem;margin-bottom:18px}
+.sig{margin-top:26px;display:flex;justify-content:flex-end}
+.sig-block{width:250px;text-align:center;font-size:.82rem;color:var(--muted)}
+.sig-block .line{border-bottom:1px dotted var(--muted);height:56px;margin-bottom:6px}
+
+.signatures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.sign-box{border:1px solid var(--line);border-radius:8px;padding:12px;min-height:150px;font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.sign-box b{color:var(--navy);font-size:.84rem}
+.sign-box .fill{flex:1;border-bottom:1px dotted var(--line)}
+
+.toc{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff;margin:16px 0}
+.toc h3{margin:0 0 8px;font-size:1.05rem}
+.toc ol{list-style:none;margin:0;padding:0;font-size:.88rem}
+.toc li{margin:3px 0}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--teal);text-decoration:underline}
+.toc .part-lbl{margin-top:10px;font-size:.74rem;color:var(--gold);font-weight:800}
+
+.choices{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:7px}
+.choices li{font-size:.9rem}
+.fillbox{border:1px dashed var(--line);border-radius:8px;min-height:110px;padding:12px;color:var(--muted);font-size:.8rem;background:#fff}
+.annex{font-size:.9rem}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:10px}
+.gloss dd{margin:0 0 4px;color:var(--muted)}
+.doc-foot{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)}
+
+.toolbar{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;
+  background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:600;
+  padding:8px 14px;cursor:pointer;text-decoration:none;transition:all .15s;
+}
+.btn:hover{border-color:var(--gold);box-shadow:0 4px 12px rgba(28,37,49,.10)}
+.btn.gold{background:linear-gradient(135deg,#e9d9ae,#c9a94e);border:0;color:#2a2008}
+.btn .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:760px){
+  .page{padding:26px 18px;margin:10px}
+  .cover{padding:0}
+  .cover-band{padding:22px 20px}
+  .cover-body{padding:26px 20px 8px}
+  .cover-meta{margin:20px 20px 0;grid-template-columns:1fr}
+  .cover-foot{margin:0 20px;padding-bottom:18px}
+  .signatures{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .checklist{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  body{background:#fff;font-size:11.5pt}
+  .page{max-width:none;margin:0;border:0;box-shadow:none;padding:0}
+  .cover{min-height:245mm}
+  .toolbar,.toc-actions{display:none!important}
+  .break-before{break-before:page}
+  .part-head{break-after:avoid}
+  h2,h3,h4{break-after:avoid}
+  table,tr,.note,.signatures,.sign-box{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .cover-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="page cover" id="cover">
+  <div class="cover-band">
+    <div class="cover-top">
+      <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7.5" y="7.5" width="9" height="9"/><rect x="7.5" y="7.5" width="9" height="9" transform="rotate(45 12 12)"/></svg></span>
+      <span class="word">WANZAR</span>
+      <span class="edition">سعيدة · 2026/2027</span>
+      <span class="kind">ملف التسليم</span>
+    </div>
+  </div>
+
+  <div class="cover-body">
+    <p class="cover-kicker">وثيقة مسلَّمة إلى مديرية المكتبة العمومية بسعيدة</p>
+    <h1>دفتر الشروط والتقرير التقني</h1>
+    <p class="sub">منصة رقمية <b>WANZAR ASSISTANT v4.1</b> لإدارة المسابقة بين المكتبات بسعيدة: لوحة التنشيط، الشاشة العامة، لوحات الضغط، تصويت الجمهور والخادم الفوري.</p>
+    <p class="frline" dir="ltr" lang="fr">Cahier des charges · Rapport technique · Dossier de réception</p>
+  </div>
+
+  <dl class="cover-meta">
+    <div><dt>صاحب المشروع</dt><dd>المكتبة العمومية بسعيدة</dd></div>
+    <div><dt>المطوّر (صاحب العمل)</dt><dd>مطوّر تطبيق وزّار</dd></div>
+    <div><dt>المرجع</dt><dd>WZ-BS-2026-001</dd></div>
+    <div><dt>نسخة الوثيقة</dt><dd>1.0</dd></div>
+    <div><dt>التاريخ</dt><dd>ديسمبر 2026</dd></div>
+    <div><dt>الحالة</dt><dd>مقدَّمة للاستلام</dd></div>
+    <div><dt>التوزيع</dt><dd>مديرية المكتبة · المطوّر</dd></div>
+    <div><dt>اللغة</dt><dd>العربية (واجهة AR/FR)</dd></div>
+  </dl>
+
+  <div class="cover-foot">
+    <span>وثيقة أعدّها مطوّر الحل.</span>
+    <span>نسخة قابلة للطباعة A4 · PDF</span>
+  </div>
+</div>
+
+<div class="page break-before">
+
+  <h2 style="margin-top:0" id="lettre">مذكرة الإرسال</h2>
+  <div class="letter">
+    <p class="place">سعيدة، ديسمبر 2026</p>
+    <p><b>إلى عناية مديرية المكتبة العمومية بسعيدة.</b></p>
+    <div class="objet">الموضوع: تسليم ملف منصة WANZAR ASSISTANT v4.1.</div>
+    <p>السلام عليكم ورحمة الله وبركاته،</p>
+    <p>يشرفني أن أسلّمكم الملف المتعلق بالمنصة الرقمية <b>WANZAR ASSISTANT v4.1</b>، المطوَّرة من أجل المسابقة بين المكتبات بسعيدة (نسخة 2026/2027). يتضمن هذا الملف دفتر الشروط، والتقرير التقني، ومحضر الاستلام.</p>
+    <p>تشمل الحل المسلَّم لوحة تنشيط للمنشّط، شاشة عامة متزامنة، لوحات ضغط للفرق، تصويت الجمهور عبر رمز QR، وخادماً فورياً يؤمّن التبادلات. وقد خضعت لتحققات تقنية موثّقة في التقرير المرفق، لا سيما مجموعة من تسع اختبارات آلية للخادم، كلها ناجحة.</p>
+    <p>أرجو منكم دراسة هذا الملف وإبلاغي بملاحظاتكم أو تحفظاتكم. وستُنجَز التصحيحات المحتملة قبل التشغيل العام. كما يمكن تنظيم جلسة قصيرة لتمكين المنشّط من استعمال المنصة، بالتنسيق مع مصالحكم.</p>
+    <p>وتقبلوا خالص تقديري واحترامي.</p>
+    <div class="sig">
+      <div class="sig-block">
+        <div class="line"></div>
+        المطوّر
+      </div>
+    </div>
+  </div>
+
+  <h2 id="identite">بطاقة هوية المشروع</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th style="width:34%">عنوان المشروع</th><td>WANZAR ASSISTANT v4.1 — منصة لإدارة وتنشيط المسابقة بين المكتبات بسعيدة</td></tr>
+        <tr><th>صاحب المشروع</th><td>المكتبة العمومية بسعيدة</td></tr>
+        <tr><th>المطوّر (صاحب العمل)</th><td>مطوّر تطبيق وزّار</td></tr>
+        <tr><th>موضوع الوثيقة</th><td>دفتر الشروط، التقرير التقني وملف الاستلام</td></tr>
+        <tr><th>المرجع</th><td>WZ-BS-2026-001</td></tr>
+        <tr><th>النسخة</th><td>1.0</td></tr>
+        <tr><th>التاريخ</th><td>ديسمبر 2026</td></tr>
+        <tr><th>الحالة</th><td>مقدَّمة للاستلام من طرف صاحب المشروع</td></tr>
+        <tr><th>بيئة التشغيل</th><td>تطبيق ويب (PWA)، متصفحات حديثة، لوحات وجهاز عرض؛ خادم مستضاف على الإنترنت</td></tr>
+        <tr><th>التوزيع</th><td>مديرية المكتبة العمومية بسعيدة · المطوّر</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="toolbar toc-actions">
+    <button type="button" class="btn gold" onclick="window.print()">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+      طباعة / حفظ PDF
+    </button>
+    <a class="btn" href="#reception">الانتقال إلى محضر الاستلام</a>
+  </div>
+
+  <div class="toc">
+    <h3>الفهرس</h3>
+    <ol>
+      <li class="part-lbl">الوثائق التمهيدية</li>
+      <li><a href="#lettre">مذكرة الإرسال</a></li>
+      <li><a href="#identite">بطاقة هوية المشروع</a></li>
+      <li class="part-lbl">الجزء أ · دفتر الشروط</li>
+      <li><a href="#a1">أ1. الموضوع والسياق</a></li>
+      <li><a href="#a2">أ2. أطراف المشروع</a></li>
+      <li><a href="#a3">أ3. الاحتياجات والأهداف</a></li>
+      <li><a href="#a4">أ4. النطاق</a></li>
+      <li><a href="#a5">أ5. المتطلبات الوظيفية</a></li>
+      <li><a href="#a6">أ6. المتطلبات غير الوظيفية</a></li>
+      <li><a href="#a7">أ7. القيود ومتطلبات التشغيل المسبقة</a></li>
+      <li><a href="#a8">أ8. معايير القبول</a></li>
+      <li><a href="#a9">أ9. المخرجات والوثائق المرفقة</a></li>
+      <li class="part-lbl">الجزء ب · التقرير التقني</li>
+      <li><a href="#b1">ب1. ملخص الحل</a></li>
+      <li><a href="#b2">ب2. البنية والمكونات</a></li>
+      <li><a href="#b3">ب3. التقنيات المستعملة</a></li>
+      <li><a href="#b4">ب4. الأمن وحماية البيانات</a></li>
+      <li><a href="#b5">ب5. الجودة والتحققات</a></li>
+      <li><a href="#b6">ب6. النشر والتشغيل</a></li>
+      <li><a href="#b7">ب7. الحدود المعروفة</a></li>
+      <li><a href="#b8">ب8. الصيانة والتطورات</a></li>
+      <li class="part-lbl">الجزء ج · الاستلام</li>
+      <li><a href="#reception">محضر الاستلام</a></li>
+      <li class="part-lbl">الملاحق</li>
+      <li><a href="#glossaire">المعجم</a></li>
+      <li><a href="#pieces">الوثائق المرفقة</a></li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="page break-before">
+
+  <div class="part-head" id="partieA"><span class="n">أ</span><b>دفتر الشروط</b><span>صاحب المشروع</span></div>
+
+  <h2 id="a1">أ1. الموضوع والسياق</h2>
+  <p class="lead">ما تصفه هذه الوثيقة: احتياجات المكتبة كما تعبّر عنها.</p>
+  <p>تنظّم <b>المكتبة العمومية بسعيدة</b> مسابقة بين المكتبات تجمع فرقاً من عدة مكتبات بالولاية، أمام الجمهور، في إطار نسخة <b>2026/2027</b>. ويتطلب تنشيط مثل هذا الحدث عرض الأسئلة، وقياس أزمنة الإجابة بعدالة، وضبط النقاط والترتيب، وإدارة فترات الاستراحة، وإشراك الجمهور.</p>
+  <p>طُوّرت منصة <b>WANZAR ASSISTANT</b> لتغطية هذه الاحتياجات: فهي تربط لوحة تنشيط، وشاشة عامة معروضة، ولوحاً لكل فريق، وصفحة تصويت للجمهور. ويصوغ دفتر الشروط هذا التوقعات من المنصة؛ أما التقرير التقني (الجزء ب) فيعرض الحل المسلَّم فعلاً.</p>
+  <div class="note gold"><b>مرجع المحتوى.</b> السلّم والمراحل الموصوفة في هذه الوثيقة تطابق التشغيل الفعلي لتطبيق WANZAR ASSISTANT v4.1 المسلَّم إلى المكتبة.</div>
+
+  <h2 id="a2">أ2. أطراف المشروع</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الطرف</th><th>الصفة</th><th>الدور الرئيسي</th></tr></thead>
+      <tbody>
+        <tr><td><b>مديرية المكتبة العمومية بسعيدة</b></td><td>صاحب المشروع</td><td>تعبر عن الاحتياجات، تتلقى المخرجات، تراقب وتقبل الاستلام.</td></tr>
+        <tr><td><b>مطوّر تطبيق وزّار</b></td><td>صاحب العمل</td><td>يصمم، يطوّر، يوثّق، يتحقق ويسلّم الحل؛ ويضمن التصحيحات.</td></tr>
+        <tr><td><b>منشّط المسابقة</b></td><td>مستعمل</td><td>يدير اللوحة: الأسئلة، الجرس، النقاط، المضاعفات، الاستراحة، الترتيب النهائي.</td></tr>
+        <tr><td><b>الفرق المشاركة</b></td><td>مستعمل</td><td>تجيب من لوحها بزر الضغط الآمن.</td></tr>
+        <tr><td><b>الجمهور</b></td><td>مستعمل</td><td>يتابع الشاشة العامة ويشارك في التصويت أثناء الاستراحة.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a3">أ3. الاحتياجات والأهداف</h2>
+  <ul class="clean">
+    <li><b>تنشيط مسابقة كاملة</b> في ست جولات: الافتتاح، الإحماء، ثلاثة أدلة، التحدي البصري، سؤال الحسم، الختام، مع استراحة.</li>
+    <li><b>ضمان عدالة الجرس</b> بين الفرق: ضغطة واحدة لكل فريق في كل سؤال، أزمنة رد فعل معقولة، وهوية مُتحقَّق منها.</li>
+    <li><b>العرض للجمهور</b>: الأسئلة، الأدلة، المؤقت، الترتيب ولحظات الاستراحة.</li>
+    <li><b>ضبط النقاط</b> مع اعتماد الإجابات، العقوبات، الجوكر، المخاطرة وسلسلة المضاعفات.</li>
+    <li><b>توفير بنك أسئلة</b> غني وصيغ متنوعة (ألغاز، صور، أصوات، خرائط 3D…).</li>
+    <li><b>إشراك الجمهور</b> بتصويت بسيط، دون جمع بيانات شخصية.</li>
+    <li><b>مساندة المنشّط</b> بمساعد صوتي ووضع تجربة.</li>
+    <li><b>العمل بالعربية والفرنسية</b>، عبر نشر ويب متاح من القاعة.</li>
+  </ul>
+
+  <h2 id="a4">أ4. النطاق</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:50%">مشمول في الخدمة</th><th>خارج النطاق</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>تطبيق ويب كامل (اللوحة، الشاشة العامة، لوح الفريق، التصويت)، الخادم الفوري، بنك الأسئلة، PWA، التوثيق وملف شرح سير المسابقة، وعرض فيديو توضيحي.</td>
+          <td>توفير العُدَد (اللوحات، جهاز العرض، الصوتيات)، اتصال الإنترنت بالقاعة، حسابات المستخدمين والدفع، تطبيق جوال أصلي، الأرشفة طويلة الأمد للنتائج.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a5">أ5. المتطلبات الوظيفية</h2>
+  <p class="lead">الأولويات: P1 لا بدّ منه · P2 مهم · P3 راحة. الحالة عند التسليم.</p>
+  <div class="table-wrap">
+    <table class="req">
+      <thead><tr><th>المعرّف</th><th>المتطلب</th><th>الأولوية</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td>F-01</td><td>تنشيط مسابقة في 6 جولات بسلّم 10 · 30/20/10 · 15 · 25</td><td>P1</td><td>كل الجولات متاحة وقيم النقاط مطابقة.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-02</td><td>شاشة عامة متزامنة مع اللوحة</td><td>P1</td><td>كل إجراء للمنشّط يظهر على الشاشة.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-03</td><td>الجرس على اللوح: ضغطة واحدة لكل فريق في كل سؤال، والهوية بالرمز</td><td>P1</td><td>التكرار والضغطات المزوّرة تُبطَل.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-04</td><td>النقاط مباشرة، العقوبات، الجوكر ×2، المخاطرة ×1/×2/×3، سلسلة المضاعفات</td><td>P1</td><td>المكاسب المعروضة توافق الحساب المطبَّق.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-05</td><td>بنك أسئلة (233 مدمجاً + 105 قابلاً للاستيراد) و10 أنواع متحركة</td><td>P1</td><td>الأسئلة تُحمَّل وتُستورد وتُصدَّر؛ كل نوع يُعرض.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-06</td><td>تصويت الجمهور برمز QR أثناء الاستراحة</td><td>P2</td><td>التصويت يُفتح ويُغلق وتُعرض النتائج.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-07</td><td>مساعد ذكي صوتي للمنشّط (اختياري)</td><td>P2</td><td>يعمل بمفتاح Gemini يوفره المشغّل.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-08</td><td>استراحة، ترتيب نهائي، شهادات قابلة للطباعة، شارة النهاية</td><td>P2</td><td>عدّ تنازلي عام؛ المنصة والشهادات تُولَّد.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-09</td><td>واجهة ثنائية اللغة عربي/فرنسي (RTL/LTR)</td><td>P1</td><td>اللغة تُغيَّر فوراً؛ العربية تُعرض RTL.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-10</td><td>PWA قابلة للتثبيت على اللوح مع ذاكرة دون اتصال</td><td>P2</td><td>خدمة العمل تُسجَّل في HTTPS وتخزّن الهيكل.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-11</td><td>نسخ احتياطي محلي تلقائي وتصدير/استيراد JSON</td><td>P2</td><td>نسخة تُحفظ دورياً؛ التصدير والاستعادة يعملان.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+        <tr><td>F-12</td><td>واجهة إدارة محمية (الفرق، الأسئلة، السجلات، الإعدادات)</td><td>P2</td><td>الوصول مرفوض دون مفتاح الإدارة.</td><td><span class="tag ok">مسلَّم</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a6">أ6. المتطلبات غير الوظيفية</h2>
+  <div class="table-wrap">
+    <table class="req">
+      <thead><tr><th>المعرّف</th><th>المتطلب</th><th>معيار القبول</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td>N-01</td><td>الأمن</td><td>المفاتيح والرموز، وصول إداري محمي، حدود الحجم، مقاومة الغش موثّقة.</td><td><span class="tag ok">مطابق</span></td></tr>
+        <tr><td>N-02</td><td>الأداء</td><td>تطبيق ثابت دون إطار عمل؛ إعادة اتصال تلقائية.</td><td><span class="tag ok">مطابق</span></td></tr>
+        <tr><td>N-03</td><td>التوافق</td><td>متصفحات حديثة؛ لوحات وحواسيب؛ PWA في HTTPS.</td><td><span class="tag ok">مطابق</span></td></tr>
+        <tr><td>N-04</td><td>التوافر</td><td>الخادم المتصل يُعاد تشغيله من طرف المشغّل قبل الحدث (زر إيقاظ متوفر).</td><td><span class="tag ok">مطابق</span></td></tr>
+        <tr><td>N-05</td><td>الإتاحة</td><td>اختصارات لوحة المفاتيح، تسميات، ضبط مستوى الحركة.</td><td><span class="tag ok">مطابق</span></td></tr>
+        <tr><td>N-06</td><td>الخصوصية</td><td>لا تُجمع بيانات شخصية؛ أصوات مجهولة في الذاكرة.</td><td><span class="tag ok">مطابق</span></td></tr>
+        <tr><td>N-07</td><td>قابلية الصيانة</td><td>توثيق، كود منظم، اختبارات خادم آلية.</td><td><span class="tag ok">مطابق</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a7">أ7. القيود ومتطلبات التشغيل المسبقة</h2>
+  <ul class="clean">
+    <li><b>استضافة HTTPS</b> للتطبيق (إلزامية للوحات وPWA).</li>
+    <li><b>اتصال إنترنت</b> في القاعة، لخادم الربط؛ ويبقى الوضع المحلي ممكناً للشاشة.</li>
+    <li><b>العُدَد</b>: حاسوب للمنشّط، شاشة أو جهاز عرض، لوح لكل فريق (ستة فرق متوقعة).</li>
+    <li><b>لوحات تحت سيطرة المنظمين</b>: مقاومة الغش محدودة بالقياس على الجهاز.</li>
+    <li><b>مفتاح Gemini</b> (اختياري) للمساعد الصوتي للمنشّط.</li>
+    <li><b>تكوين المنشّط</b>: تكفي ساعة واحدة للتمكين؛ ووضع التجربة يتيح التدرب دون بثّ أي شيء.</li>
+    <li><b>إيقاظ الخادم</b> قبل الحفل عند استعمال استضافة مجانية (بدء بارد).</li>
+  </ul>
+
+  <h2 id="a8">أ8. معايير القبول</h2>
+  <p class="lead">يمكن لصاحب المشروع استلام الخدمة إذا تحققت النقاط التالية في جلسة العرض.</p>
+  <div class="checklist">
+    <div class="check"><i>✓</i><span>تحميل اللوحة والشاشة العامة واللوح وصفحة التصويت.</span></div>
+    <div class="check"><i>✓</i><span>ضغطة الجرس تصل إلى المنشّط بالفريق الصحيح.</span></div>
+    <div class="check"><i>✓</i><span>النقاط والعقوبات والمضاعفات تُحسب بشكل صحيح.</span></div>
+    <div class="check"><i>✓</i><span>الضغطة المزوّرة أو المكررة تُبطَل.</span></div>
+    <div class="check"><i>✓</i><span>تصويت الجمهور يُفتح ويُغلق وتُحصى الأصوات.</span></div>
+    <div class="check"><i>✓</i><span>واجهة الإدارة ترفض الوصول غير المصرح به.</span></div>
+    <div class="check"><i>✓</i><span>مجموعة اختبارات الخادم تنجح كاملة.</span></div>
+    <div class="check"><i>✓</i><span>الواجهة العربية تُعرض RTL والفرنسية LTR.</span></div>
+    <div class="check"><i>✓</i><span>الترتيب النهائي والشهادات قابلة للطباعة.</span></div>
+    <div class="check"><i>✓</i><span>وثيقة النشر والتشغيل مسلَّمة.</span></div>
+  </div>
+
+  <h2 id="a9">أ9. المخرجات والوثائق المرفقة</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>المخرج</th><th>الملف</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>تطبيق الويب الكامل</td><td><code>index.html</code></td><td>اللوحة، الشاشة العامة، اللوح، التصويت؛ الأنماط والسكريبتات مدمجة.</td></tr>
+        <tr><td>PWA</td><td><code>sw.js</code>, <code>manifest.webmanifest</code>, <code>icon.svg</code></td><td>التثبيت والذاكرة دون اتصال.</td></tr>
+        <tr><td>الخادم الفوري</td><td><code>backend/main.py</code>, <code>render.yaml</code>, <code>Dockerfile</code>, <code>requirements.txt</code></td><td>ربط WebSocket، الأمن، الواجهة، تصويت الجمهور.</td></tr>
+        <tr><td>الاختبارات الآلية</td><td><code>tests/test_ws.py</code></td><td>تسعة اختبارات للخادم.</td></tr>
+        <tr><td>بنوك الأسئلة</td><td><code>saida_2026_bank.json</code>, <code>saida_2026_sci_tech_bank.json</code></td><td>36 و45 سؤالاً.</td></tr>
+        <tr><td>المراجعة التفاعلية</td><td><code>banque_questions_interactive.html</code></td><td>أداة أسئلة اختيار من متعدد مستقلة.</td></tr>
+        <tr><td>شرح سير المسابقة</td><td><code>deroulement_competition.html</code> والنسخة العربية</td><td>دعم تعليمي تفاعلي.</td></tr>
+        <tr><td>عرض فيديو توضيحي</td><td><code>demo_deroulement_competition.mp4</code></td><td>عرض متحرك لسير المسابقة.</td></tr>
+        <tr><td>التوثيق</td><td><code>README_DEPLOIEMENT.md</code>, <code>cahier_des_charges_et_rapport_technique_projet.html</code> (+ AR)</td><td>النشر، التصميم والتقارير المفصلة.</td></tr>
+        <tr><td>ملف التسليم</td><td>هذه الوثيقة</td><td>للاستلام من طرف المديرية.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>المواكبة.</b> تشمل الخدمة جلسة تمكين للمنشّط، ووثيقة التشغيل، وفترة لتصحيح العيوب المُلاحَظة.</div>
+
+</div>
+
+<div class="page break-before">
+
+  <div class="part-head" id="partieB"><span class="n">ب</span><b>التقرير التقني</b><span>المطوّر</span></div>
+
+  <h2 id="b1">ب1. ملخص الحل</h2>
+  <p class="lead">ماذا تحتوي المنصة وفي أي حالة سُلّمت.</p>
+  <p>WANZAR ASSISTANT v4.1 تطبيق ويب مستقل (ملف <code>index.html</code> واحد، دون خطوة بناء) مصحوب بخادم فوري بلغة Python (FastAPI). تنشر لوحة المنشّط حالة المسابقة إلى الشاشة العامة واللوحات؛ ويعيد الخادم بثّ الرسائل، يتحقق من هوية اللوحات ويحدّ من أزمنة رد الفعل للجرس. كل ذلك ثنائي اللغة عربي/فرنسي، وقابل للتثبيت كـ PWA، ومرفق ببنوك أسئلة ودعامات عرض.</p>
+  <div class="kpis">
+    <div class="kpi"><b>6</b><span>جولات المسابقة</span></div>
+    <div class="kpi"><b>10</b><span>أنواع أسئلة متحركة</span></div>
+    <div class="kpi"><b>9/9</b><span>اختبارات خادم ناجحة</span></div>
+    <div class="kpi"><b>2</b><span>لغتا الواجهة (AR/FR)</span></div>
+  </div>
+
+  <h2 id="b2">ب2. البنية والمكونات</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>المكوّن</th><th>الدور</th><th>التقنية</th></tr></thead>
+      <tbody>
+        <tr><td><b>لوحة المنشّط</b></td><td>تدير المسابقة، النقاط، الأسئلة، الاستراحة، الترتيب النهائي.</td><td>صفحة ويب (HTML/CSS/JS)</td></tr>
+        <tr><td><b>الشاشة العامة</b></td><td>تعرض السؤال، الأدلة، المؤقت، الترتيب، الحركات والتصويت.</td><td>صفحة ويب متزامنة</td></tr>
+        <tr><td><b>لوح الفريق</b></td><td>زر ضغط آمن، النقاط، الحالة، التفاعلات.</td><td>صفحة ويب مع رمز الفريق</td></tr>
+        <tr><td><b>صفحة التصويت</b></td><td>تصويت الجمهور أثناء الاستراحة.</td><td>صفحة ويب</td></tr>
+        <tr><td><b>خادم الربط</b></td><td>WebSocket لكل غرفة، الحضور، مقاومة الغش، واجهة REST، التصويت.</td><td>Python، FastAPI، Uvicorn</td></tr>
+        <tr><td><b>قاعدة البيانات</b></td><td>الفرق، المسابقات، الأسئلة، السجلات، الإعدادات.</td><td>SQLAlchemy (SQLite أو PostgreSQL)</td></tr>
+        <tr><td><b>PWA</b></td><td>تخزين الهيكل والتثبيت على اللوح.</td><td>خدمة العمل، manifest</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>تمر التبادلات عبر WebSocket بين الخادم والأجهزة؛ وتُزامَن الشاشة العامة المفتوحة على نفس الجهاز مع اللوحة مباشرة من المتصفح. ويوجد بديل للتوصيل المباشر بين الأجهزة (PeerJS) إذا لم يتوفر WebSocket. تُحفظ حالة المسابقة في متصفح المنشّط مع نسخ احتياطي تلقائي.</p>
+
+  <h2 id="b3">ب3. التقنيات المستعملة</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>المجال</th><th>التقنيات</th></tr></thead>
+      <tbody>
+        <tr><td>الواجهة</td><td>HTML، CSS، JavaScript أصلية (وحدة ES)، حركات CSS/SVG، Web Audio</td></tr>
+        <tr><td>التبادلات</td><td>WebSocket، PeerJS (بديل P2P)، <code>postMessage</code> للشاشة</td></tr>
+        <tr><td>الخادم</td><td>Python، FastAPI، Uvicorn، Pydantic</td></tr>
+        <tr><td>البيانات</td><td>SQLAlchemy، SQLite (افتراضي)، PostgreSQL (الإنتاج)</td></tr>
+        <tr><td>خدمات اختيارية</td><td>Gemini Live (المساعد الصوتي)، Jitsi Meet (الاجتماع المرئي)، رمز QR للتصويت</td></tr>
+        <tr><td>الاستضافة</td><td>Vercel (تطبيق ثابت)، Render (خادم Python)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="b4">ب4. الأمن وحماية البيانات</h2>
+  <ul class="clean">
+    <li><b>مفتاح المنشّط</b> يُولَّد في المتصفح: أول منشّط يتصل يحجز الغرفة، وتُرفض المفاتيح الأخرى.</li>
+    <li><b>رمز لكل لوح</b> يتحقق منه الخادم؛ ولا تُعاد رموز الفرق أبداً إلى الشاشات أو اللوحات.</li>
+    <li><b>هوية الجرس مستمدة من الرمز</b>، وليس من الرسالة المرسلة.</li>
+    <li><b>مقاومة الغش</b>: ضغطة واحدة لكل فريق في كل سؤال، تجاهل الفتحة القديمة، حد أدنى 100 مللي ثانية وزمن محدود من الخادم، والضغطة المشبوهة تُعلَّم «مشبوهة».</li>
+    <li><b>واجهة الإدارة</b> محمية بمفتاح، وCORS محدود بالنطاقات المصرح بها، وحدود لحجم الرسائل وعدد الاتصالات.</li>
+    <li><b>لا تُجمع بيانات شخصية</b>؛ أصوات الجمهور تبقى مجهولة في الذاكرة وتُحذف.</li>
+    <li><b>مفتاح Gemini</b> يبقى في متصفح المنشّط فقط.</li>
+  </ul>
+  <div class="note warn"><b>إجراءات التشغيل.</b> يجب عدم نشر عنوان لوحة التنشيط. ويجب أن تبقى اللوحات تحت سيطرة المنظمين. عند إعادة تشغيل الخادم، يُعاد اتصال اللوحة قبل الاستئناف.</div>
+
+  <h2 id="b5">ب5. الجودة والتحققات</h2>
+  <p>أُجريت التحققات التالية على النسخة المسلَّمة.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>التحقق</th><th>الوسيلة</th><th>النتيجة</th></tr></thead>
+      <tbody>
+        <tr><td>الاختبارات الآلية للخادم</td><td><code>pytest</code> على <code>tests/test_ws.py</code> (9 اختبارات)</td><td><span class="tag ok">9 ناجحة</span></td></tr>
+        <tr><td>صحة التطبيق</td><td><code>node --check</code> على السكريبت المستخرج</td><td><span class="tag ok">سليم</span></td></tr>
+        <tr><td>صحة الخادم</td><td><code>python -m py_compile</code></td><td><span class="tag ok">سليم</span></td></tr>
+        <tr><td>تحميل اللوحة</td><td>لقطة آلية للمتصفح (1440×1200)</td><td><span class="tag ok">عرض كامل</span></td></tr>
+        <tr><td>التوثيق والدعامات</td><td>عروض HTML متحقَّق منها، نسختا FR و AR</td><td><span class="tag ok">مطابقة</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>تغطية الاختبارات التسعة للخادم</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>المجال المختبَر</th><th>ما يُتحقَّق منه</th></tr></thead>
+      <tbody>
+        <tr><td>الوصول الإداري</td><td>الرفض دون مفتاح أو بمفتاح خاطئ، والنجاح بالمفتاح الصحيح.</td></tr>
+        <tr><td>حجز الغرفة</td><td>مفتاح المنشّط إلزامي، ومفتاح واحد فقط يحجز الغرفة.</td></tr>
+        <tr><td>رموز الفرق</td><td>الرمز الصحيح يُقبل، والخاطئ يُرفض، ولا تُعاد الرموز أبداً.</td></tr>
+        <tr><td>الجرس</td><td>ضغطة 0 مللي ثانية تُصحَّح وتُعلَّم، والانتحال يُتجاهل، والتكرار والفتحات القديمة تُتجاهل.</td></tr>
+        <tr><td>زمن رد الفعل</td><td>الزمن الأطول من زمن الخادم يُحدّ ويُعلَّم مشبوهاً.</td></tr>
+        <tr><td>التفاعلات</td><td>نقل الرموز التعبيرية المصرح بها فقط.</td></tr>
+        <tr><td>التأخير</td><td>القيم الشاذة تُتجاهل، تنعيم، ونقلها في رسالة الضغط.</td></tr>
+        <tr><td>تصويت الجمهور</td><td>مفتاح الغرفة إلزامي، الأصوات تُحصى، الفريق المجهول والتصويت بعد الإغلاق يُرفضان.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="b6">ب6. النشر والتشغيل</h2>
+  <ol class="num">
+    <li><b>التطبيق</b>: يُنشر كموقع ثابت على Vercel (HTTPS). عند الحاجة يُضبط عنوان الخادم بالمعامل <code>?ws=</code>.</li>
+    <li><b>الخادم</b>: خدمة ويب Python على Render، مع فحص الصحة <code>/health</code> والمتغيرات <code>ADMIN_KEY</code>، <code>ALLOWED_ORIGINS</code>، <code>MIN_RT_MS</code>.</li>
+    <li><b>قبل الحدث</b>: إيقاظ الخادم، تجربة ضغطة على كل لوح، فتح الشاشة العامة، التحقق من روابط الفرق، وتصدير نسخة احتياطية.</li>
+    <li><b>النسخ الاحتياطية</b>: نسخة محلية تلقائية كل دقيقة وتصدير JSON يدوي من اللوحة.</li>
+  </ol>
+<pre><span class="c"># تشغيل الخادم محلياً</span>
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+<span class="c"># التحقق</span>
+python -m pytest ../tests -q</pre>
+
+  <h2 id="b7">ب7. الحدود المعروفة</h2>
+  <ul class="clean">
+    <li>زمن رد الفعل يُقاس على اللوح: جهاز معدَّل يمكنه التزييف قليلاً فوق 100 مللي ثانية؛ ويجب مراقبة اللوحات.</li>
+    <li>أمان الغرف في الذاكرة: إعادة تشغيل الخادم تفرض إعادة اتصال المنشّط.</li>
+    <li>الاستضافة المجانية قد تُسبب بدءاً بارداً للخادم.</li>
+    <li>لوحة التنشيط دون كلمة مرور إضافية: يجب ألا يُنشر عنوانها.</li>
+    <li>بعض الوظائف (الخطوط، QR، الاجتماع المرئي، المساعد الذكي) تعتمد على الإنترنت وخدمات خارجية.</li>
+    <li>لا توجد بعد اختبارات آلية من البداية إلى النهاية للواجهة: التحققات يدوية في المتصفح.</li>
+  </ul>
+
+  <h2 id="b8">ب8. الصيانة والتطورات</h2>
+  <ul class="clean">
+    <li><b>التصحيحات</b>: العيوب التي يلاحظها صاحب المشروع خلال فترة المواكبة.</li>
+    <li><b>التشغيل الجاري</b>: الإجراء الموصوف في ب6 وفي <code>README_DEPLOIEMENT.md</code>.</li>
+    <li><b>تطورات مزمعة</b>: مصادقة أقوى للوحة، حفظ الحالة على الخادم، اختبارات من البداية إلى النهاية، وضع دون اتصال بالكامل، إحصاءات وأرشفة لكل نسخة، توحيد الترجمات AR/FR.</li>
+    <li><b>الدعم</b>: التواصل مع المطوّر لأي تدخل على الخادم أو التطبيق.</li>
+  </ul>
+
+</div>
+
+<div class="page break-before">
+
+  <div class="part-head" id="reception"><span class="n">ج</span><b>الاستلام</b><span>صاحب المشروع</span></div>
+
+  <h2 style="margin-top:18px">محضر الاستلام</h2>
+  <p class="lead">المرجع: WZ-BS-2026-001 · النسخة المدروسة: 1.0 · تاريخ الجلسة: ______________</p>
+
+  <p>صاحب المشروع، <b>مديرية المكتبة العمومية بسعيدة</b>، ممثلة بـ <b>______________________________</b>، بعد دراسة ملف التسليم وعرض منصة WANZAR ASSISTANT v4.1، تُثبت العناصر التالية:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:52%">نقطة المراقبة</th><th>مطابق</th><th>تحفّظ</th><th>غير مطابق</th></tr></thead>
+      <tbody>
+        <tr><td>1. تحميل الواجهات الأربع (اللوحة، الشاشة، اللوح، التصويت)</td><td></td><td></td><td></td></tr>
+        <tr><td>2. استقبال ضغطة مع الفريق الصحيح</td><td></td><td></td><td></td></tr>
+        <tr><td>3. حساب النقاط والعقوبات والمضاعفات</td><td></td><td></td><td></td></tr>
+        <tr><td>4. إبطال الضغطات المزوّرة أو المكررة</td><td></td><td></td><td></td></tr>
+        <tr><td>5. فتح وإغلاق وحصر تصويت الجمهور</td><td></td><td></td><td></td></tr>
+        <tr><td>6. حماية واجهة الإدارة</td><td></td><td></td><td></td></tr>
+        <tr><td>7. نجاح مجموعة اختبارات الخادم كاملة</td><td></td><td></td><td></td></tr>
+        <tr><td>8. عرض العربية RTL والفرنسية LTR</td><td></td><td></td><td></td></tr>
+        <tr><td>9. طباعة الترتيب النهائي والشهادات</td><td></td><td></td><td></td></tr>
+        <tr><td>10. تسليم التوثيق والدعامات</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>الملاحظات والتحفظات المحتملة</h3>
+  <div class="fillbox">(تُستكمل من طرف صاحب المشروع)</div>
+
+  <h3>القرار</h3>
+  <ul class="choices">
+    <li>☐ استلام <b>دون تحفظات</b>.</li>
+    <li>☐ استلام <b>مع تحفظات</b> (مفصّلة أعلاه: تصحيحات مطلوبة).</li>
+    <li>☐ تأجيل الاستلام (الأسباب: ______________________________).</li>
+  </ul>
+
+  <div class="signatures">
+    <div class="sign-box">
+      <b>عن المكتبة العمومية بسعيدة</b>
+      <span>الاسم والوظيفة:</span>
+      <span>التاريخ:</span>
+      <span class="fill">التوقيع والختم</span>
+    </div>
+    <div class="sign-box">
+      <b>المطوّر</b>
+      <span>الاسم:</span>
+      <span>التاريخ:</span>
+      <span class="fill">التوقيع</span>
+    </div>
+    <div class="sign-box">
+      <b>المنسق / المنشّط</b>
+      <span>الاسم والوظيفة:</span>
+      <span>التاريخ:</span>
+      <span class="fill">التوقيع</span>
+    </div>
+  </div>
+
+  <h2 id="glossaire" style="margin-top:34px">ملحق · المعجم</h2>
+  <dl class="gloss annex">
+    <dt>الجرس (buzzer)</dt><dd>نظام ضغط على اللوح يبيّن رغبة فريق في الإجابة.</dd>
+    <dt>اللوحة (console)</dt><dd>واجهة المنشّط التي تدير المسابقة.</dd>
+    <dt>الشاشة العامة</dt><dd>العرض الموجّه للجمهور: السؤال، الأدلة، المؤقت، الترتيب.</dd>
+    <dt>الاستراحة (entracte)</dt><dd>توقف بين الجولات، مع عدّ تنازلي وتصويت الجمهور.</dd>
+    <dt>الرمز (token)</dt><dd>كود سري خاص بكل لوح فريق يثبت هويته.</dd>
+    <dt>الجوكر (joker)</dt><dd>مكافأة ×2 على إجابة صحيحة، تُستعمل مرة واحدة لكل فريق.</dd>
+    <dt>المخاطرة (mise / risk-it)</dt><dd>اختيار ×1 أو ×2 أو ×3 يضاعف نقاط السؤال، وكذلك العقوبات.</dd>
+    <dt>PWA</dt><dd>تطبيق ويب قابل للتثبيت، مع تخزين يسمح بالعمل جزئياً دون اتصال.</dd>
+    <dt>RTL / LTR</dt><dd>اتجاه الكتابة من اليمين إلى اليسار (العربية) أو من اليسار إلى اليمين (الفرنسية).</dd>
+    <dt>WebSocket</dt><dd>قناة اتصال دائمة بين الخادم والأجهزة.</dd>
+  </dl>
+
+  <h2 id="pieces">ملحق · الوثائق المرفقة بالملف</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الوثيقة</th><th>الملف</th></tr></thead>
+      <tbody>
+        <tr><td>التطبيق</td><td><code>index.html</code> (+ <code>sw.js</code>, <code>manifest.webmanifest</code>, <code>icon.svg</code>)</td></tr>
+        <tr><td>الخادم</td><td><code>backend/main.py</code>, <code>render.yaml</code>, <code>Dockerfile</code>, <code>requirements.txt</code></td></tr>
+        <tr><td>الاختبارات</td><td><code>tests/test_ws.py</code></td></tr>
+        <tr><td>بنوك الأسئلة</td><td><code>saida_2026_bank.json</code>, <code>saida_2026_sci_tech_bank.json</code></td></tr>
+        <tr><td>دعم المراجعة</td><td><code>banque_questions_interactive.html</code></td></tr>
+        <tr><td>شرح سير المسابقة</td><td><code>deroulement_competition.html</code>, <code>deroulement_competition_ar.html</code></td></tr>
+        <tr><td>عرض فيديو توضيحي</td><td><code>demo_deroulement_competition.mp4</code></td></tr>
+        <tr><td>التوثيق المفصل</td><td><code>cahier_des_charges_et_rapport_technique_projet.html</code> (+ النسخة العربية)</td></tr>
+        <tr><td>النشر</td><td><code>README_DEPLOIEMENT.md</code>, <code>vercel.json</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-foot">
+    <span>WANZAR ASSISTANT v4.1 · سعيدة 2026/2027</span>
+    <span>ملف التسليم WZ-BS-2026-001 · v1.0 · ديسمبر 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>
