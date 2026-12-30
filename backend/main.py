@@ -1,6 +1,6 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 import asyncio
@@ -326,8 +326,15 @@ async def admin_guard(request, call_next):
     return await call_next(request)
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC_FILES = {"index.html", "sw.js", "manifest.webmanifest", "icon.svg", "wanzar-speaking.jpg", "zellige-border.jpg"}
+
+
 @app.get("/")
 async def root():
+    index = os.path.join(ROOT, "index.html")
+    if os.path.isfile(index):
+        return FileResponse(index)
     return {"message": "WANZAR ASSISTANT v4.1 Server running"}
 
 
@@ -735,6 +742,16 @@ async def websocket_legacy(websocket: WebSocket, team_id: str):
             await websocket.close()
         except Exception:
             pass
+
+
+@app.get("/{name}")
+async def static_file(name: str):
+    if name not in STATIC_FILES:
+        raise HTTPException(status_code=404, detail="Not found")
+    path = os.path.join(ROOT, name)
+    if not os.path.isfile(path):
+        raise HTTPException(status_code=404, detail="Not found")
+    return FileResponse(path)
 
 
 if __name__ == "__main__":

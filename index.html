@@ -985,7 +985,8 @@ const choiceLabel = c => {
 const uid = () => Math.random().toString(36).slice(2, 8);
 const params = new URLSearchParams(location.search);
 const VIEW = params.get('view') || 'console';
-const WS_BASE = (params.get('ws') || 'wss://wanzar-buzzer-be.onrender.com').replace(/\/+$/, '');
+const LOCAL_WS = location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname) ? 'ws://' + location.host : 'wss://wanzar-buzzer-be.onrender.com';
+const WS_BASE = (params.get('ws') || LOCAL_WS).replace(/\/+$/, '');
 const HTTP_BASE = WS_BASE.replace(/^ws/, 'http');
 const hostKey = (() => { try { let k = localStorage.getItem('wanzar2_host_key'); if (!k || k.length < 24) { k = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('wanzar2_host_key', k); } return k; } catch { return 'k' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); } })();
 const wsUrl = (room, role, team='', token='') => { const q = []; if (team) q.push('team_id=' + encodeURIComponent(team), 'token=' + encodeURIComponent(token)); if (role === 'host') q.push('hk=' + encodeURIComponent(hostKey)); return `${WS_BASE}/ws/${encodeURIComponent(room)}/${role}${q.length ? '?' + q.join('&') : ''}`; };
@@ -5582,7 +5583,7 @@ if (VIEW === 'vote') {
   loadVote(); setInterval(loadVote, 4000);
 }
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 
@@ -5665,7 +5666,7 @@ return Object.assign({
   });
 
   const baseUrl = () => location.href.split('?')[0].split('#')[0];
-  const teamLink = t => `${baseUrl()}?view=team&host=${hostId}&team=${t.id}&k=${t.token || ''}&transport=ws`;
+  const teamLink = t => `${baseUrl()}?view=team&host=${hostId}&team=${t.id}&k=${t.token || ''}&transport=ws${params.get('ws') ? '&ws=' + encodeURIComponent(params.get('ws')) : ''}`;
   function initPeer() {
     if (location.protocol === 'file:') { $('#peerStat').textContent = '⚠️ Hébergez WANZAR v4.1 via le serveur'; return; }
     if (window.WebSocket) {
@@ -6834,7 +6835,7 @@ function normQ(o) {
     LSset(BANK_KEY, bank); save(); renderAll(); publish();
     toast(tr('bankDefaultDone', bank.length));
   };
-  $('#dispOpen').onclick = () => { displayWin = window.open(baseUrl() + '?view=display&room=' + encodeURIComponent(hostId), 'wanzarDisplay', 'width=1366,height=768'); setTimeout(() => publish(true), 800); };
+  $('#dispOpen').onclick = () => { displayWin = window.open(baseUrl() + '?view=display&room=' + encodeURIComponent(hostId) + (params.get('ws') ? '&ws=' + encodeURIComponent(params.get('ws')) : ''), 'wanzarDisplay', 'width=1366,height=768'); setTimeout(() => publish(true), 800); };
   $('#aiBtn').onclick = async () => { $('#aiBtn').disabled = true; if (AI.running) await stopAI(); else await startAI(); $('#aiBtn').disabled = false; updateAIButton(); };
   $('#muteAiVoiceBtn').onclick = () => { stopPlayback(); try { speechSynthesis.cancel(); } catch {} toast('🔇'); };
   const ask = () => { const v = $('#askIn').value.trim(); if (!v) return; $('#askIn').value = ''; aiOrWarn(v); };

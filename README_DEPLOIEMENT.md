@@ -22,6 +22,16 @@
 Serveur : créer le service Render depuis `backend/render.yaml`. Vérifier `https://<service>.onrender.com/health`.
 Application : déployer ce dossier sur Vercel. Si l'adresse du serveur change, ouvrir l'application avec `?ws=wss://<service>.onrender.com`.
 
+## Mode hors-ligne (sans Internet, Wi-Fi local)
+Le serveur relais sert aussi l'application : une seule commande suffit sur le PC animateur.
+1. `cd backend && python main.py` (ou `..\.venv\Scripts\python.exe main.py`).
+2. Ouvrir `http://<IP-locale-du-PC>:8000/` sur la console ; le relais WebSocket utilise automatiquement `ws://<IP-locale-du-PC>:8000`.
+3. Distribuer aux tablettes les liens générés dans la console, et ouvrir l'écran public depuis la console — tout passe par le Wi-Fi local, sans Render ni Internet.
+4. Autoriser le port 8000 dans le pare-feu. Si l'application est servie séparément (par exemple sur le port 8080), ouvrir la console avec `?ws=ws://<IP-locale-du-PC>:8000` et définir `ALLOWED_ORIGINS=http://<IP-locale-du-PC>:8080` ; les liens générés conservent alors `?ws=`.
+5. Sans aucun réseau, le bouton « 🧪 Mode démo » de la console simule les buzzers sur un seul poste.
+
+Restent dépendants d'Internet : polices Google, QR du vote, PeerJS, Gemini et Jitsi. Les questions, images intégrées, buzzer, chrono, scores, palmarès et sauvegarde locale fonctionnent hors-ligne.
+
 ## Tests
 `cd backend && pip install -r requirements.txt pytest httpx websockets && ADMIN_KEY=secret pytest ../tests -q`
 
